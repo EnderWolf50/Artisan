@@ -603,7 +603,8 @@ public static unsafe class Crafting
         ret.TrainedPerfectionAvailable = ActionManagerEx.CanUseSkill(Skills.TrainedPerfection);
         ret.QuickInnoAvailable = ActionManagerEx.CanUseSkill(Skills.QuickInnovation);
         ret.QuickInnoLeft = !craft.Specialist ? 0 : ActionManagerEx.CanUseSkill(Skills.QuickInnovation) ? 1 : predictedStep?.QuickInnoLeft ?? 0;
-        ret.ExpedienceLeft = GetStatus(Buffs.Expedience)?.Param ?? 0;
+        // The Taiwan client can report Expedience with Param 0; the one-use status being present is what enables Daring Touch.
+        ret.ExpedienceLeft = GetStatus(Buffs.Expedience) != null ? 1 : 0;
         ret.PrevActionFailed = predictedStep?.PrevActionFailed ?? false;
         ret.PrevComboAction = predictedStep?.PrevComboAction ?? Skills.None;
         ret.MaterialMiracleCharges = MaterialMiracleCharges();
