@@ -549,6 +549,24 @@ namespace Artisan
             Notify.Success("Crafting List Created");
         }
 
+        // Upstream takes the text after the last ASCII colon. Traditional Chinese part type names
+        // contain a full-width colon themselves (CompanyCraftType 3 is 飛空艇：船體), so on that
+        // client fall back to the longest part type name the text ends with.
+        private static string GetWorkshopPartStep(CompanyCraftSequence project, string text)
+        {
+            var partStep = text.Split(":").Last();
+            if (Svc.ClientState.ClientLanguage != Dalamud.Game.ClientLanguage.TraditionalChinese
+                || project.CompanyCraftPart.Any(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep))
+                return partStep;
+
+            return project.CompanyCraftPart
+                .Where(x => x.RowId > 0)
+                .Select(x => x.Value.CompanyCraftType.Value.Name.GetText())
+                .Where(name => name.Length > 0 && text.EndsWith(name, StringComparison.Ordinal))
+                .OrderByDescending(name => name.Length)
+                .FirstOrDefault() ?? partStep;
+        }
+
         private unsafe void DrawWorkshopOverlay()
         {
             try
@@ -619,7 +637,7 @@ namespace Artisan
                         }
                         else
                         {
-                            string partStep = currentPartNode->NodeText.GetText().Split(":").Last();
+                            string partStep = GetWorkshopPartStep(project, currentPartNode->NodeText.GetText());
 
                             if (project.CompanyCraftPart.Any(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep))
                             {
@@ -653,7 +671,7 @@ namespace Artisan
                         }
                         else
                         {
-                            string partStep = currentPartNode->NodeText.GetText().Split(":").Last();
+                            string partStep = GetWorkshopPartStep(project, currentPartNode->NodeText.GetText());
 
                             if (project.CompanyCraftPart.Any(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep))
                             {
