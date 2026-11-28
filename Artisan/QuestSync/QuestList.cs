@@ -348,6 +348,8 @@ namespace Artisan.QuestSync
                         return "Kupo-Nüsse für alle Helfer!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "クポの実あるよ";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "有咕波果哦";
                 }
 
             }
@@ -362,6 +364,8 @@ namespace Artisan.QuestSync
                         return "Holladrio";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "ラリホー";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "啦哩吼";
                 }
             }
             if (questId == 4700)
@@ -372,6 +376,8 @@ namespace Artisan.QuestSync
                         return "dream bigger";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "ドリームマシマシ";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "夢想加倍";
                     case Dalamud.Game.ClientLanguage.German:
                         return "Traummaschine";
                     case Dalamud.Game.ClientLanguage.French:
@@ -390,6 +396,8 @@ namespace Artisan.QuestSync
                         return "Sei eins mit dem Wind!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "風のごとく！";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "乘風而起";
                 }
             }
             if (questId == 3104)
@@ -404,6 +412,8 @@ namespace Artisan.QuestSync
                         return "Große Flosse";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "おおなまずのまにまに";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "大鯰魚保佑";
                 }
             }
             if (questId == 1515)
@@ -418,6 +428,8 @@ namespace Artisan.QuestSync
                         return "Ab durch die Wolken!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "天を翔ける！";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "翱翔天際";
                 }
             }
             if (questId == 1507)
@@ -432,6 +444,8 @@ namespace Artisan.QuestSync
                         return "Hoch hinaus!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "もっと高く！";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "展翅高飛";
                 }
             }
             if (questId == 1501)
@@ -446,6 +460,8 @@ namespace Artisan.QuestSync
                         return "Mögen deine Schwingen nie brechen!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "折れぬ翼を！";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "不屈之翼";
                 }
             }
             if (questId == 1568)
@@ -460,6 +476,8 @@ namespace Artisan.QuestSync
                         return "Der unerfüllte Traum der Ixal!";
                     case Dalamud.Game.ClientLanguage.Japanese:
                         return "果てぬ夢を！";
+                    case Dalamud.Game.ClientLanguage.TraditionalChinese:
+                        return "追夢無限";
                 }
             }
 
