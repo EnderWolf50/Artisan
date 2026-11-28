@@ -12,7 +12,10 @@
 
 - `Artisan/GameInterop/Crafting.cs`: `BuildStepState` sets `ExpedienceLeft` from whether the Expedience status is present instead of from its `Param`. The reference fork reports that the Taiwan client can show Expedience with `Param` 0, which kept the solver from recommending Daring Touch. Only `ExpedienceLeft > 0` is ever tested and the simulator itself sets it to 1 or 0, so other clients behave as before. Ported from the reference's `e432692`, that line only.
 - `Artisan/QuestSync/QuestList.cs` (`ab66714`): `GetSayQuestString` gains a `TraditionalChinese` case for each of its nine quests, so the say-quest helper offers a phrase on the Taiwan client instead of nothing. Each phrase is the one the quest's Taiwan text tells the player to type (`在「說話」頻道下輸入「…」`, row 24 or 25 of the quest sheet in `.local/tw_strings.tsv`): 2295 有咕波果哦, 3909 啦哩吼, 4700 夢想加倍, 1497 乘風而起, 3104 大鯰魚保佑, 1515 翱翔天際, 1507 展翅高飛, 1501 不屈之翼, 1568 追夢無限. Neither the reference fork nor the Simplified Chinese fork MeowZWR/Artisan (branch `cn`) has these.
-- `Artisan/UI/RecipeWindowUI.cs` (`96aa37f`): the FC workshop helper in `SubmarinePartsMenu` takes the part type from the text after the last ASCII `:`. Taiwan part type names contain a full-width colon themselves (`CompanyCraftType` row 3 is 飛空艇：船體), so on the Taiwan client only, when that text matches no part of the project, the new `GetWorkshopPartStep` picks the longest part type name the node text ends with. Other clients keep the upstream match. Neither Chinese fork changes this split.
+
+Taiwan fixes taken back out:
+
+- `96aa37f`, reverted by `34b22aa` on 2026-11-29 until the problem shows in game. The FC workshop helper in `Artisan/UI/RecipeWindowUI.cs` (`SubmarinePartsMenu`) takes the part type from the text after the last ASCII `:`, but Taiwan part type names contain a full-width colon themselves (`CompanyCraftType` row 3 is 飛空艇：船體). The commit matched the longest part type name the node text ends with, on the Taiwan client only. Neither Chinese fork changes this split.
 
 Reference fork changes not taken:
 
@@ -33,14 +36,14 @@ dotnet restore Artisan/Artisan.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_
 dotnet build Artisan/Artisan.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-11-28, commit `96aa37f1411205061890f07ff3e51014661c8c8f`. The commit that updates this record changes documentation only, so its source is identical to that commit.
+Last verified build: 2026-11-29, commit `34b22aac2f89c92b8e09ca16b4c47cd0eb46d6ee`, through `scripts/build_plugins.py` in the home repo. The commit that updates this record changes documentation only, so its source is identical to that commit.
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 4.0.4.8.
-- Package: `Artisan/bin/Release/Artisan/latest.zip`.
-- `latest.zip` SHA-256: `b5798459359149515b4f9113aeb3b87df9521d25852af3ec31ab649b6b0bbfd6`.
+- `AssemblyVersion`: 4.0.4.8 in the DLL. The published manifest says 4.0.4.801 (Taiwan patch 1; see the home repo's `AGENTS.md`, Registry).
+- Package: `.local/packages/Artisan/latest.zip` in the home repo, the build's `Artisan/bin/Release/Artisan/latest.zip` with that manifest version.
+- `latest.zip` SHA-256: `72050a9095a15e7a066e8230be88482f08f138005fde138e4facfe975179d602`.
 
-The reference fork ships `Version` 4.0.4.28 at its `api13-tw` tip, so a client with that build installed sees 4.0.4.8 as older.
+The reference fork ships `Version` 4.0.4.28 at its `api13-tw` tip, so a client with that build installed sees 4.0.4.801 as newer.
 
 Signature scan against the Taiwan `ffxiv_dx11.exe` (`scripts/sigscan.py` in the home repo): 6 patterns, 5 match once each (`Artisan/GameInterop/Crafting.cs`, `Artisan/GameInterop/PreCrafting.cs` three, `Artisan/RawInformation/Character/CharacterInfo.cs`). The one without a match, `StaticRetainerContainer` in `Artisan/Tasks/TaskSelectRetainer.cs`, is never scanned: the `SeAddressBase` constructor returns before calling `GetStaticAddressFromSig`.
 
@@ -53,7 +56,7 @@ Pending in the Taiwan client:
 - The plugin loads and constructs its hooks.
 - After Hasty Touch grants Expedience, the solver recommends Daring Touch.
 - Plugin-defined offsets: `RecipeNoteIngredientEntry`, `RecipeNoteRecipeEntry`, `RecipeNoteRecipeData` and `CraftingEventHandler` in `Artisan/GameInterop/CSExt.cs`, and the `recipeNoteAgent + 0x398` item read in `Artisan/ContextMenus/CraftingListContextMenu.cs`. They are unchanged from the reference fork's base, which the reference fork runs on the Taiwan client, and the reference fork changed none of them.
-- The FC workshop helper's "Create crafting list for this phase" button on a multi-part project (an airship or submersible) creates the list for the part shown. The fallback assumes the part text ends with the part type name; this has not been seen in game.
+- The FC workshop helper's "Create crafting list for this phase" button on a multi-part project (an airship or submersible). With the upstream split it may not find the part; if so, reapply `96aa37f`.
 - The say-quest helper offers the Taiwan phrase, and saying it advances each of the nine quests.
 - Raphael solutions, crafting lists, retainer restocking and repair.
 
