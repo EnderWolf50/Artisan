@@ -8,7 +8,7 @@ aff41f0986	Artisan/Artisan.cs	49	preserve	-	Artisan
 4add55ce7f	Artisan/Artisan.cs	72	translate	P0	/artisan lists <ID> → Opens specific list by ID.\n	!ID=編號#Addon:1897:0	/artisan lists <ID> → 依 ID 開啟指定清單。\n	
 779f674663	Artisan/Artisan.cs	73	translate	P0	/artisan lists <ID> start → Starts specific list by ID.\n	!ID=編號#Addon:1897:0	/artisan lists <ID> start → 依 ID 開始執行指定清單。\n	
 3cc825dfbb	Artisan/Artisan.cs	74	translate	P0	/artisan macros → Open Macros.\n		/artisan macros → 開啟巨集。\n	glossary: macro=巨集
-dbbf989428	Artisan/Artisan.cs	75	translate	P0	/artisan macros <ID> → Opens specific macro by ID.\n	!ID=編號#Addon:1897:0	/artisan macros <ID> → 依 ID 開啟指定巨集。\n	glossary: macro=巨集
+dbbf989428	Artisan/Artisan.cs	75	translate	P0	/artisan macros <ID> → Opens specific macro by ID.\n	!ID=編號#Addon:1897:0;macro=巨集#glossary	/artisan macros <ID> → 依 ID 開啟指定巨集。\n	glossary: macro=巨集
 55bad722da	Artisan/Artisan.cs	76	translate	P0	/artisan endurance → Open Endurance.\n	!Endurance=體力#Addon:9380:0	/artisan endurance → 開啟 Endurance。\n	
 5d89c0b681	Artisan/Artisan.cs	77	translate	P0	/artisan endurance start|stop → Starts or stops endurance mode.\n		/artisan endurance start|stop → 啟動或停止 Endurance 模式。\n	
 f37cdf786a	Artisan/Artisan.cs	78	translate	P0	/artisan settings → Open Settings.\n		/artisan settings → 開啟設定。\n	
@@ -23,7 +23,7 @@ d453ff486d	Artisan/Artisan.cs	305	translate	P0	List ID does not exist.	!ID=編�
 cf21e3aac5	Artisan/Artisan.cs	311	translate	P0	Unable to parse ID as a number.	!ID=編號#Addon:1897:0	無法將 ID 解析為數字。	
 13977feff9	Artisan/Artisan.cs	317	translate	P0	Unable to open list whilst processing.		處理清單期間無法開啟清單。	
 27456a91fd	Artisan/Artisan.cs	322	preserve	-	macros			
-693f51d278	Artisan/Artisan.cs	336	translate	P0	Macro ID does not exist.	!ID=編號#Addon:1897:0	巨集 ID 不存在。	glossary: macro=巨集
+693f51d278	Artisan/Artisan.cs	336	translate	P0	Macro ID does not exist.	!ID=編號#Addon:1897:0;macro=巨集#glossary	巨集 ID 不存在。	glossary: macro=巨集
 de1d3dac3c	Artisan/Artisan.cs	342	translate	P0	Unable to parse ID as a number.	!ID=編號#Addon:1897:0	無法將 ID 解析為數字。	
 16ed7970eb	Artisan/Artisan.cs	348	translate	P0	Unable to open edit macros whilst crafting.		製作期間無法開啟編輯巨集。	glossary: macro=巨集
 52d0fb920e	Artisan/Artisan.cs	353	preserve	-	endurance			
@@ -188,7 +188,7 @@ a910433eb2	Artisan/CraftingList/CraftingList.cs	257	translate	P0	You haven't unl
 7cf12f78b9	Artisan/CraftingList/CraftingList.cs	338	translate	P0	Insufficient level to craft this item. Moving on.	Insufficient Level=等級不足#Addon:12720:0;!Moving On=追星#Quest:66712:0	等級不足，無法製作此道具，將繼續下一個項目。	
 373a15dc25	Artisan/CraftingList/CraftingList.cs	410	preserve	-	ListQS99WaitStart			
 eb5a1ceab3	Artisan/CraftingList/CraftingList.cs	416	preserve	-	ListQSCountWaitStart			
-2fd50c26fb	Artisan/CraftingList/CraftingList.cs	421	translate	P0	For some reason tried to quick synth 0 of {0}. Skipping.		因不明原因嘗試簡易製作 0 個 {0}。正在略過。	glossary: quick synth=簡易製作
+2fd50c26fb	Artisan/CraftingList/CraftingList.cs	421	translate	P0	For some reason tried to quick synth 0 of {0}. Skipping.	quick synth=簡易製作#glossary	因不明原因嘗試簡易製作 0 個 {0}。正在略過。	glossary: quick synth=簡易製作
 b7c14ec358	Artisan/CraftingList/CraftingList.cs	435	preserve	-	SettingIngredients			
 90a27117fc	Artisan/CraftingList/CraftingList.cs	436	preserve	-	ListCraft			
 d1c1016845	Artisan/CraftingList/CraftingList.cs	437	preserve	-	ListNormalWaitStart			
@@ -311,18 +311,18 @@ e38cbfe9b1	Artisan/CraftingList/Teamcraft.cs	121	translate	P1	List Name		清單�
 94c28e7b99	Artisan/CraftingList/Teamcraft.cs	123	translate	P1	Guide to importing lists.\n\n	!Guide=查看說明#Addon:14263:0	清單匯入指南。\n\n	
 8c05b9905d	Artisan/CraftingList/Teamcraft.cs	124	translate	P1	Step 1. Open a list on Teamcraft with the items you wish to craft.\n\n		步驟 1：在 Teamcraft 開啟包含您想製作道具的清單。\n\n	
 b6a66e1205	Artisan/CraftingList/Teamcraft.cs	125	translate	P1	"Step 2. Find the pre crafts section and click the ""Copy as Text"" button.\n\n"		步驟 2：找到半成品區塊並點擊「Copy as Text」按鈕。\n\n	
-22a4139aac	Artisan/CraftingList/Teamcraft.cs	126	translate	P1	Step 3. Paste into the Pre-Craft Items box in this window.\n\n	!Craft=開始製作#Addon:14304:0;Items=物品#Addon:3650:0	步驟 3：貼上到此視窗中的半成品物品欄。\n\n	glossary: sub-craft=半成品
+22a4139aac	Artisan/CraftingList/Teamcraft.cs	126	translate	P1	Step 3. Paste into the Pre-Craft Items box in this window.\n\n	!Craft=開始製作#Addon:14304:0;Items=物品#Addon:3650:0;pre-craft=半成品#glossary	步驟 3：貼上到此視窗中的半成品物品欄。\n\n	glossary: sub-craft=半成品
 1a60f5e0c0	Artisan/CraftingList/Teamcraft.cs	127	translate	P1	Step 4. Repeat Step 2 & 3 but for the final items section.\n\n		步驟 4：對最終成品區塊重複步驟 2 與步驟 3。\n\n	
 9eae37c6e6	Artisan/CraftingList/Teamcraft.cs	128	translate	P1	Step 5. Give your list a name and click import.		步驟 5：為清單命名並點擊匯入。	
 87ce46e98d	Artisan/CraftingList/Teamcraft.cs	129	internal-id	-				
-10d9b91447	Artisan/CraftingList/Teamcraft.cs	130	translate	P1	Pre-craft Items	Items=物品#Addon:3650:0	半成品物品	glossary: sub-craft=半成品
+10d9b91447	Artisan/CraftingList/Teamcraft.cs	130	translate	P1	Pre-craft Items	Items=物品#Addon:3650:0;pre-craft=半成品#glossary	半成品物品	glossary: sub-craft=半成品
 3bd438eb35	Artisan/CraftingList/Teamcraft.cs	131	internal-id	-				
-4618a3bda8	Artisan/CraftingList/Teamcraft.cs	134	translate	P1	Import as Quick Synth		以簡易製作匯入	glossary: quick synth=簡易製作
-a64bed46a4	Artisan/CraftingList/Teamcraft.cs	136	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.		因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
+4618a3bda8	Artisan/CraftingList/Teamcraft.cs	134	translate	P1	Import as Quick Synth	quick synth=簡易製作#glossary	以簡易製作匯入	glossary: quick synth=簡易製作
+a64bed46a4	Artisan/CraftingList/Teamcraft.cs	136	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.	quick synth=簡易製作#glossary	因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
 8c956aedf4	Artisan/CraftingList/Teamcraft.cs	137	translate	P1	Final Items	Items=物品#Addon:3650:0	最終成品物品	
 c23a4eae05	Artisan/CraftingList/Teamcraft.cs	138	internal-id	-				
-9b92a1a233	Artisan/CraftingList/Teamcraft.cs	140	translate	P1	Import as Quick Synth		以簡易製作匯入	glossary: quick synth=簡易製作
-40a591211b	Artisan/CraftingList/Teamcraft.cs	142	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.		因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
+9b92a1a233	Artisan/CraftingList/Teamcraft.cs	140	translate	P1	Import as Quick Synth	quick synth=簡易製作#glossary	以簡易製作匯入	glossary: quick synth=簡易製作
+40a591211b	Artisan/CraftingList/Teamcraft.cs	142	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.	quick synth=簡易製作#glossary	因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
 71269d9c9a	Artisan/CraftingList/Teamcraft.cs	146	translate	P1	Import		匯入	
 a4cdad3469	Artisan/CraftingList/Teamcraft.cs	156	preserve	-				
 a196160a29	Artisan/CraftingList/Teamcraft.cs	157	preserve	-				
@@ -404,7 +404,7 @@ f7d549eb06	Artisan/CraftingLogic/RecipeConfig.cs	237	internal-id	-
 006bb88f5d	Artisan/CraftingLogic/RecipeConfig.cs	241	translate	P1	Default ({0})		預設（{0}）	
 7736bbc8dc	Artisan/CraftingLogic/RecipeConfig.cs	247	translate	P1	Disable		停用	
 407604ae7b	Artisan/CraftingLogic/RecipeConfig.cs	254	preserve	-	{0}			
-6b54cebf05	Artisan/CraftingLogic/RecipeConfig.cs	268	translate	P1	Solver:		求解器：	glossary: solver=求解器
+6b54cebf05	Artisan/CraftingLogic/RecipeConfig.cs	268	translate	P1	Solver:	solver=求解器#glossary	求解器：	glossary: solver=求解器
 4e3024d836	Artisan/CraftingLogic/RecipeConfig.cs	272	internal-id	-				
 723971a4b1	Artisan/CraftingLogic/RecipeConfig.cs	279	translate	P1	{0} is unsupported - {1}		不支援 {0} - {1}	
 bd95b43d56	Artisan/CraftingLogic/RecipeConfig.cs	310	parser	-	Expert Recipe Solver			
@@ -414,17 +414,17 @@ bedf6bdee4	Artisan/CraftingLogic/RecipeConfig.cs	312	parser	-	Standard Recipe So
 f3e9abbd54	Artisan/CraftingLogic/RecipeConfig.cs	316	translate	P1	Unable to generate a simulator without a Raphael solution generated.		尚未產生 Raphael 解答時無法產生模擬結果。	
 8212ff3c85	Artisan/CraftingLogic/RecipeConfig.cs	321	translate	P1	Please run this recipe in the simulator for results.		請在模擬器中執行此配方以查看結果。	
 f3afa337c7	Artisan/CraftingLogic/RecipeConfig.cs	364	translate	P1	Click to open in simulator		點擊以在模擬器中開啟	
-f644509f67	Artisan/CraftingLogic/Simulator.cs	20	translate	P1	Craft in progress	!Craft=開始製作#Addon:14304:0	製作進行中	
-d9c0d4c3d4	Artisan/CraftingLogic/Simulator.cs	22	translate	P1	Craft failed due to durability	!Craft=開始製作#Addon:14304:0	因耐久不足導致製作失敗	
-d9252c221b	Artisan/CraftingLogic/Simulator.cs	24	translate	P1	Craft failed due to minimum quality not being met	!Craft=開始製作#Addon:14304:0	因未達最低品質導致製作失敗	
-f766f571c0	Artisan/CraftingLogic/Simulator.cs	26	translate	P1	Craft has completed 1st quality breakpoint	!Craft=開始製作#Addon:14304:0;!1st=第1名#Addon:4582:0	製作已達成第 1 品質門檻	glossary: breakpoint=品質門檻
-15e8357b39	Artisan/CraftingLogic/Simulator.cs	28	translate	P1	Craft has completed 2nd quality breakpoint	!Craft=開始製作#Addon:14304:0;!2nd=第2名#Addon:4583:0	製作已達成第 2 品質門檻	glossary: breakpoint=品質門檻
-eb8a79456c	Artisan/CraftingLogic/Simulator.cs	30	translate	P1	Craft has completed 3rd quality breakpoint	!Craft=開始製作#Addon:14304:0;!3rd=第3名#Addon:4584:0	製作已達成第 3 品質門檻	glossary: breakpoint=品質門檻
-f271ab1f9a	Artisan/CraftingLogic/Simulator.cs	32	translate	P1	Craft has completed with max quality	!Craft=開始製作#Addon:14304:0	製作已以最高品質完成	
-518938ce0e	Artisan/CraftingLogic/Simulator.cs	34	translate	P1	Craft has completed without max quality	!Craft=開始製作#Addon:14304:0	製作已完成，但未達最高品質	
-dab7f68f7e	Artisan/CraftingLogic/Simulator.cs	36	translate	P1	Craft has completed, no quality required	!Craft=開始製作#Addon:14304:0	製作已完成，無需品質	
-3a73fd4c70	Artisan/CraftingLogic/Simulator.cs	116	translate	P1	No valid solver found.		找不到有效的求解器。	glossary: solver=求解器
-4725e2e32e	Artisan/CraftingLogic/Simulator.cs	125	translate	P1	Craft did not finish (solver failed to return any more steps before finishing).	!Craft=開始製作#Addon:14304:0	製作未完成（求解器在完成前未能回傳更多步驟）。	glossary: solver=求解器
+f644509f67	Artisan/CraftingLogic/Simulator.cs	20	translate	P1	Craft in progress	!Craft=開始製作#Addon:14304:0	製作進行中	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+d9c0d4c3d4	Artisan/CraftingLogic/Simulator.cs	22	translate	P1	Craft failed due to durability	!Craft=開始製作#Addon:14304:0	因耐久不足導致製作失敗	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+d9252c221b	Artisan/CraftingLogic/Simulator.cs	24	translate	P1	Craft failed due to minimum quality not being met	!Craft=開始製作#Addon:14304:0	因未達最低品質導致製作失敗	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+f766f571c0	Artisan/CraftingLogic/Simulator.cs	26	translate	P1	Craft has completed 1st quality breakpoint	!Craft=開始製作#Addon:14304:0;!1st=第1名#Addon:4582:0;breakpoint=品質門檻#glossary	製作已達成第 1 品質門檻	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44 glossary: breakpoint=品質門檻
+15e8357b39	Artisan/CraftingLogic/Simulator.cs	28	translate	P1	Craft has completed 2nd quality breakpoint	!Craft=開始製作#Addon:14304:0;!2nd=第2名#Addon:4583:0;breakpoint=品質門檻#glossary	製作已達成第 2 品質門檻	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44 glossary: breakpoint=品質門檻
+eb8a79456c	Artisan/CraftingLogic/Simulator.cs	30	translate	P1	Craft has completed 3rd quality breakpoint	!Craft=開始製作#Addon:14304:0;!3rd=第3名#Addon:4584:0;breakpoint=品質門檻#glossary	製作已達成第 3 品質門檻	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44 glossary: breakpoint=品質門檻
+f271ab1f9a	Artisan/CraftingLogic/Simulator.cs	32	translate	P1	Craft has completed with max quality	!Craft=開始製作#Addon:14304:0	製作已以最高品質完成	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+518938ce0e	Artisan/CraftingLogic/Simulator.cs	34	translate	P1	Craft has completed without max quality	!Craft=開始製作#Addon:14304:0	製作已完成，但未達最高品質	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+dab7f68f7e	Artisan/CraftingLogic/Simulator.cs	36	translate	P1	Craft has completed, no quality required	!Craft=開始製作#Addon:14304:0	製作已完成，無需品質	wrapped at use: Artisan/CraftingLogic/Simulator.cs:44
+3a73fd4c70	Artisan/CraftingLogic/Simulator.cs	116	translate	P1	No valid solver found.	solver=求解器#glossary	找不到有效的求解器。	glossary: solver=求解器
+4725e2e32e	Artisan/CraftingLogic/Simulator.cs	125	translate	P1	Craft did not finish (solver failed to return any more steps before finishing).	!Craft=開始製作#Addon:14304:0;solver=求解器#glossary	製作未完成（求解器在完成前未能回傳更多步驟）。	glossary: solver=求解器
 84edbe218b	Artisan/CraftingLogic/Simulator.cs	126	translate	P1	Craft failed due to durability shortage. (P: {0:f0}%, Q: {1:f0}%)	!Craft=開始製作#Addon:14304:0	因耐久不足導致製作失敗。（進展：{0:f0}%，品質：{1:f0}%）	
 9db89878a8	Artisan/CraftingLogic/Simulator.cs	127	translate	P1	Craft completed but didn't meet minimum quality(P: {0:f0}%, Q: {1:f0}%).	!Craft=開始製作#Addon:14304:0	製作已完成但未達最低品質（進展：{0:f0}%，品質：{1:f0}%）。	
 23154d9bbd	Artisan/CraftingLogic/Simulator.cs	128	translate	P1	Craft completed and managed to hit 1st quality threshold in {0:f0}s.	!Craft=開始製作#Addon:14304:0;!1st=第1名#Addon:4582:0	製作已完成，於 {0:f0} 秒內達成第 1 品質門檻。	
@@ -468,7 +468,7 @@ a87e036bf4	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	Fail			unused help
 a4cbfe2772	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	{0}			
 a981826fc8	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	2nd	2nd=第2名#Addon:4583:0		unused helper
 01c4f30c1c	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	1st	1st=第1名#Addon:4582:0		unused helper
-802f45c0af	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	10	translate	P1	This is for expert recipes, it is not a more advanced standard recipe solver.		此求解器專用於高難度配方，並非更進階的標準配方求解器。	glossary: solver=求解器
+802f45c0af	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	10	translate	P1	This is for expert recipes, it is not a more advanced standard recipe solver.	solver=求解器#glossary	此求解器專用於高難度配方，並非更進階的標準配方求解器。	glossary: solver=求解器
 f7548f8e4f	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	preserve	-	Expert Recipe Solver	Expert Recipe=高難度配方#Addon:1452:0		solver name matched by string equality
 57095d8f0e	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	Requires Level 90		需要等級 90	
 77ba90b754	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	You need to unlock Manipulation	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;Manipulation=掌握#Action:278:0	您需要解鎖掌握	
@@ -537,8 +537,8 @@ b2de0e58dd	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	696	preserve	-	fq: gs->
 1d6a581c9f	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	710	preserve	-	fq: not enough			solver diagnostic tag
 d3135e5464	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	57	preserve	-	ui/uld/RecipeNoteBook.uld			game asset path
 f809f3680d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	58	preserve	-	ui/uld/RecipeNoteBook_hr1.tex			game asset path
-2734a50a9b	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	63	translate	P1	The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes.	Expert Recipe=高難度配方#Addon:1452:0	高難度配方求解器並非標準求解器的替代品，僅專用於高難度配方。	glossary: solver=求解器
-ccd83b2552	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	66	translate	P1	This solver only applies to recipes with the		此求解器僅適用於製作筆記中帶有	glossary: solver=求解器
+2734a50a9b	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	63	translate	P1	The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器並非標準求解器的替代品，僅專用於高難度配方。	glossary: solver=求解器
+ccd83b2552	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	66	translate	P1	This solver only applies to recipes with the	solver=求解器#glossary	此求解器僅適用於製作筆記中帶有	glossary: solver=求解器
 e58912f28b	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	70	translate	P1	icon in the crafting log.	Crafting Log=製作筆記#Addon:1400:0	圖示的製作筆記配方。	
 d0ff4bf84f	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	74	translate	P1	Opener Settings		起手設定	
 5c38237f69	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	76	translate	P1	Use {0} instead of {1} for the opener		起手使用 {0} 而非 {1}	
@@ -573,24 +573,24 @@ b86cec14dc	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	109	translate	P
 6f8fbc2344	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	110	translate	P1	Use {0} before {1} + {2} combos		在 {1} + {2} 連擊前使用 {0}	
 6f60a4c412	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	111	translate	P1	Finish {0} before starting {1} phase		在開始 {1} 階段前先完成 {0}	
 d205b438dc	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	112	translate	P1	{0} on {1} {2} if we would otherwise use {3} on {4} {5}		若原本會在 {4} {5} 時使用 {3}，則在 {1} {2} 時使用 {0}	
-bd0b65f95d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	113	translate	P1	Allow {0} to be used if expert solver is stuck. Disabling may interrupt AFK crafting, but is safer for semi-afk	!AFK=離開#Addon:102554:0	若高難度求解器卡住，允許使用 {0}。停用可能會中斷掛機製作，但對半掛機較安全	glossary: solver=求解器
-48abe93a6d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	116	translate	P1	Max out Ishgard Restoration recipes instead of just hitting max breakpoint	Ishgard=伊修加爾德#Addon:1585:0	將伊修加爾德重建配方拉滿品質，而非僅達到最高品質門檻	glossary: breakpoint=品質門檻
+bd0b65f95d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	113	translate	P1	Allow {0} to be used if expert solver is stuck. Disabling may interrupt AFK crafting, but is safer for semi-afk	!AFK=離開#Addon:102554:0;solver=求解器#glossary	若高難度求解器卡住，允許使用 {0}。停用可能會中斷掛機製作，但對半掛機較安全	glossary: solver=求解器
+48abe93a6d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	116	translate	P1	Max out Ishgard Restoration recipes instead of just hitting max breakpoint	Ishgard=伊修加爾德#Addon:1585:0;breakpoint=品質門檻#glossary	將伊修加爾德重建配方拉滿品質，而非僅達到最高品質門檻	glossary: breakpoint=品質門檻
 aaa023560d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	117	translate	P1	This will try to maximise quality to earn more Skyward points.	Skyward Points=累計技巧點#Addon:13475:0	這會嘗試最大化品質以獲得更多累計技巧點。	
 b184feaa49	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	118	translate	P1	Finisher: use {0} to try baiting {1} {2} for {3}		收尾：使用 {0} 嘗試為 {3} 誘導 {1} {2}	
 3b384b5150	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	119	translate	P1	Emergency: use {0} to try baiting {1} {2} for {3} if really low on CP		緊急：若 CP 極低，使用 {0} 嘗試為 {3} 誘導 {1} {2}	
 c19270fde1	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	120	translate	P1	Use {0} in Cosmic Exploration	Cosmic Exploration=宇宙探索#Addon:3849:0	在宇宙探索中使用 {0}	
 6987c47a1a	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	122	translate	P1	Minimum steps to execute before trying {0}		嘗試使用 {0} 前的最少執行步數	
-f108e68eaf	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	123	translate	P1	Reset Expert Solver Settings To Default		將高難度求解器設定重設為預設值	glossary: solver=求解器
-bcff1d0599	Artisan/CraftingLogic/Solvers/MacroSolver.cs	13	translate	P1	This is the equivalent of an in-game macro, with less restrictions.		此功能等同於遊戲內巨集，但限制更少。	glossary: macro=巨集
-0415c08a8c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	Macro: {0}		巨集：{0}	glossary: macro=巨集
+f108e68eaf	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	123	translate	P1	Reset Expert Solver Settings To Default	solver=求解器#glossary	將高難度求解器設定重設為預設值	glossary: solver=求解器
+bcff1d0599	Artisan/CraftingLogic/Solvers/MacroSolver.cs	13	translate	P1	This is the equivalent of an in-game macro, with less restrictions.	macro=巨集#glossary	此功能等同於遊戲內巨集，但限制更少。	glossary: macro=巨集
+0415c08a8c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	Macro: {0}	macro=巨集#glossary	巨集：{0}	glossary: macro=巨集
 499316ca14	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	preserve	-				
-dd8ff29e08	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	You do not meet the minimum stats for this macro	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您未達到此巨集的最低屬性要求	glossary: macro=巨集
+dd8ff29e08	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	You do not meet the minimum stats for this macro	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;macro=巨集#glossary	您未達到此巨集的最低屬性要求	glossary: macro=巨集
 cb1565159c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	120	preserve	-	{0}/{1}			
-850392db19	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	Macro has completed, the fallback solver is not working{0}so you will have to manually finish this		巨集已完成，備用求解器無法運作{0}因此您必須手動完成此製作	glossary: macro=巨集; glossary: solver=求解器
+850392db19	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	Macro has completed, the fallback solver is not working{0}so you will have to manually finish this	macro=巨集#glossary;solver=求解器#glossary	巨集已完成，備用求解器無法運作{0}因此您必須手動完成此製作	glossary: macro=巨集; glossary: solver=求解器
 0fb28b6511	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	preserve	-	 			
 e0372ccadc	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	 (You need to unlock Manipulation) 	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;Manipulation=掌握#Action:278:0	（您需要解鎖掌握）	
-3b0eaea3da	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	Macro has completed. Now continuing with solver.		巨集已完成。現在改由求解器繼續。	glossary: macro=巨集; glossary: solver=求解器
-383a860f61	Artisan/CraftingLogic/Solvers/MacroSolver.cs	127	translate	P1	Macro has completed. Please continue to manually craft.		巨集已完成。請繼續手動製作。	glossary: macro=巨集
+3b0eaea3da	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	Macro has completed. Now continuing with solver.	macro=巨集#glossary;solver=求解器#glossary	巨集已完成。現在改由求解器繼續。	glossary: macro=巨集; glossary: solver=求解器
+383a860f61	Artisan/CraftingLogic/Solvers/MacroSolver.cs	127	translate	P1	Macro has completed. Please continue to manually craft.	macro=巨集#glossary	巨集已完成。請繼續手動製作。	glossary: macro=巨集
 81bbf118c7	Artisan/CraftingLogic/Solvers/MacroSolverSettings.cs	12	preserve	-				
 aa43855667	Artisan/CraftingLogic/Solvers/ProgressOnlySolver.cs	13	preserve	-	Progress Only Solver			solver name
 f3aed9a40d	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	43	preserve	-	Raphael Recipe Solver			solver name matched by string equality
@@ -659,23 +659,23 @@ d66b745938	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	418	translate	P1	Allow
 791623eda1	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	427	translate	P1	Build Raphael Solution		建立 Raphael 解答	
 6b18cc122f	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	434	translate	P1	Cancel Raphael Generation		取消 Raphael 產生	
 1ea8a3db02	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	444	translate	P1	Ensuring quality is enabled, no support shall be provided when its enabled\nDue to problems that can be caused.		已啟用確保品質，因可能引發問題，\n啟用此選項時將不提供任何支援。	
-42daef8e11	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	450	translate	P1	Specialist actions are enabled, this can slow down the solver a lot.	Specialist=專家技能#Addon:8570:0	已啟用專家技能，這可能會大幅拖慢求解器速度。	glossary: solver=求解器
+42daef8e11	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	450	translate	P1	Specialist actions are enabled, this can slow down the solver a lot.	Specialist=專家技能#Addon:8570:0;solver=求解器#glossary	已啟用專家技能，這可能會大幅拖慢求解器速度。	glossary: solver=求解器
 d14cba4d3d	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	455	preserve	-	Generating...			
 59ac695a64	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	482	translate	P1	Raphael settings can change the performance and system memory consumption. If you have low amounts of RAM try not to change settings, recommended minimum amount of RAM free is 2GB		Raphael 設定會影響效能與系統記憶體消耗。若您的記憶體較少請盡量不要更改設定，建議至少保留 2GB 可用記憶體	
 7a51bea444	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	484	translate	P1	Maximum Threads		最大執行緒數	
 be8489f98f	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	488	translate	P1	By default uses all it can, but on lower end machines you might need to use less cpu at the cost of speed. (0 = everything)		預設會使用所有可用執行緒，但在較低階的電腦上您可能需要減少 CPU 使用率並犧牲速度。（0 = 全部）	
-43f03c29fd	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	490	translate	P1	Ensure 100% reliability in macro generation		在產生巨集時確保 100% 可靠性	glossary: macro=巨集
+43f03c29fd	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	490	translate	P1	Ensure 100% reliability in macro generation	macro=巨集#glossary	在產生巨集時確保 100% 可靠性	glossary: macro=巨集
 7f44237e38	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	492	translate	P1	Ensuring reliability may not always work and is very CPU and RAM intensive, suggested RAM at least 16GB+ spare. NO SUPPORT SHALL BE GIVEN IF YOU HAVE THIS ON		確保可靠性不一定總能成功，且極度消耗 CPU 與記憶體，建議至少保留 16GB 以上可用記憶體。啟用此選項將不提供任何支援	
-a1958ce188	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	494	translate	P1	Allow backloading of progress in macro generation	Progress=進展#Addon:213:0	允許在產生巨集時將進展後置	glossary: macro=巨集
+a1958ce188	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	494	translate	P1	Allow backloading of progress in macro generation	Progress=進展#Addon:213:0;macro=巨集#glossary	允許在產生巨集時將進展後置	glossary: macro=巨集
 b7469886b7	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	495	translate	P1	Show specialist options when available		可用時顯示專家選項	
 e5cb81b561	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	496	translate	P1	Automatically generate a solution if a valid one hasn't been created.		若尚未建立有效解答，則自動產生。	
 78ea582ace	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	501	translate	P1	Generate on Expert Recipes		對高難度配方自動產生	
-afc45188d9	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	505	translate	P1	Automatically switch to the Raphael Solver once a solution has been created.		產生解答後自動切換至 Raphael 求解器。	glossary: solver=求解器
+afc45188d9	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	505	translate	P1	Automatically switch to the Raphael Solver once a solution has been created.	solver=求解器#glossary	產生解答後自動切換至 Raphael 求解器。	glossary: solver=求解器
 1e8551d727	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	510	translate	P1	Apply to all valid crafts		套用至所有適用的配方	
-b9de3db8b7	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	511	translate	P1	Apply over crafts that already have a macro assigned to them		覆蓋已指派巨集的配方	glossary: macro=巨集
+b9de3db8b7	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	511	translate	P1	Apply over crafts that already have a macro assigned to them	macro=巨集#glossary	覆蓋已指派巨集的配方	glossary: macro=巨集
 982bd07338	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	515	translate	P1	Timeout solution generation		解答產生逾時時間	
 aedc607633	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	517	translate	P1	If a solution takes longer than this many minutes to generate, it will cancel the generation task.		若產生解答耗時超過此分鐘數，將取消產生作業。	
-467c89b1b3	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	519	translate	P1	Clear raphael macro cache (Currently {0} stored)		清除 Raphael 巨集快取（目前已儲存 {0} 筆）	glossary: macro=巨集
+467c89b1b3	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	519	translate	P1	Clear raphael macro cache (Currently {0} stored)	macro=巨集#glossary	清除 Raphael 巨集快取（目前已儲存 {0} 筆）	glossary: macro=巨集
 8af478c490	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	17	preserve	-				
 446fa9acc6	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	18	translate	P1	Compilation error		編譯錯誤	
 010a7cc7a0	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	19	translate	P1	Compilation in progress...		編譯中……	
@@ -713,7 +713,7 @@ d3fdacdc30	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	94	translate	P1
 deb03fee8a	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	96	translate	P1	Add		新增	
 0cfbb3db48	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	99	preserve	-				
 4821be2df9	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	105	translate	P1	Deletion in progress		刪除中	
-99e6328412	Artisan/CraftingLogic/Solvers/StandardSolver.cs	11	translate	P1	This is the normal recipe solver.		這是標準配方求解器。	glossary: solver=求解器
+99e6328412	Artisan/CraftingLogic/Solvers/StandardSolver.cs	11	translate	P1	This is the normal recipe solver.	solver=求解器#glossary	這是標準配方求解器。	glossary: solver=求解器
 b87a002a1a	Artisan/CraftingLogic/Solvers/StandardSolver.cs	16	preserve	-	Standard Recipe Solver			solver name matched by string equality
 bf8bdde872	Artisan/CraftingLogic/Solvers/StandardSolver.cs	230	preserve	-	Synth is {0}			solver diagnostic tag
 d9ff43e2e3	Artisan/CraftingLogic/Solvers/StandardSolver.cs	260	preserve	-	GS Combo	Combo=連擊#Addon:1041:0		solver diagnostic tag
@@ -1054,7 +1054,7 @@ d868912030	Artisan/IPC/SimpleTweaks.cs	55	preserve	-	GetTweakById
 843e1edf98	Artisan/IPC/SimpleTweaks.cs	55	preserve	-	ImprovedCraftingLog			
 4c3b0c7d77	Artisan/IPC/SimpleTweaks.cs	55	internal-id	-	Tweaks			
 8bbbef6bd4	Artisan/IPC/SimpleTweaks.cs	57	internal-id	-	Enabled			
-6ccb485bfd	Artisan/IPC/SimpleTweaks.cs	59	translate	P0	Improved Crafting Log Tweak is disabled whilst using Artisan.	Crafting Log=製作筆記#Addon:1400:0	使用 Artisan 期間已停用製作筆記改良調整項目。	
+6ccb485bfd	Artisan/IPC/SimpleTweaks.cs	59	translate	P0	Improved Crafting Log Tweak is disabled whilst using Artisan.	Crafting Log=製作筆記#Addon:1400:0;tweak=調整#glossary	使用 Artisan 期間已停用製作筆記改良調整項目。	
 f2ca5082f4	Artisan/QuestSync/QuestList.cs	171	preserve	-	/psych			
 8da8c1adea	Artisan/QuestSync/QuestList.cs	172	preserve	-	/dance			
 9ba6bb4028	Artisan/QuestSync/QuestList.cs	173	preserve	-	/psych			
@@ -1239,12 +1239,12 @@ ae7bfa160e	Artisan/UI/AssignerUI.cs	220	parser	-
 c3cb7fc43f	Artisan/UI/CraftMenuWindowUI.cs	98	preserve	-	, 			
 b4379aa6e5	Artisan/UI/CraftMenuWindowUI.cs	108	translate	P1	Use Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	使用奇蹟之材	
 ac6cf3295d	Artisan/UI/CraftMenuWindowUI.cs	115	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
-9ed67236b3	Artisan/UI/CraftMenuWindowUI.cs	125	translate	P1	Use multiple material miracles		多次使用奇蹟之材	
+9ed67236b3	Artisan/UI/CraftMenuWindowUI.cs	125	translate	P1	Use multiple material miracles	material=材質#glossary	多次使用奇蹟之材	
 6b2b9727c4	Artisan/UI/CraftMenuWindowUI.cs	136	translate	P1	"Warning: You have the ""Auto Focus Recipe Search"" SimpleTweak enabled. This is highly incompatible with Artisan and is recommended to disable it."	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Focus=主要活動#Addon:102637:0;!Recipe Search=配方搜尋#Addon:1412:0	警告：您啟用了 SimpleTweaks 的「Auto Focus Recipe Search」。此項目與 Artisan 高度不相容，建議停用。	
 38ac65dcfa	Artisan/UI/CraftingWindow.cs	26	translate	P0	Artisan Crafting Window	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	Artisan 製作視窗	
 190c2e5973	Artisan/UI/CraftingWindow.cs	45	translate	P1	Open Config		開啟設定	
 7add2109e4	Artisan/UI/CraftingWindow.cs	87	translate	P1	Raphael is generating. Please wait...		Raphael 正在產生中，請稍候……	
-6c4088b264	Artisan/UI/CraftingWindow.cs	97	translate	P1	This is a current level master recipe. Your success rate may vary so it is recommended to use an Artisan macro or manually solve this.	Success Rate=成功率#Addon:11644:0;Master Recipes=秘笈#Addon:14212:0	此為當前等級的秘笈配方。成功率可能會有所變動，建議使用 Artisan 巨集或手動製作。	glossary: macro=巨集
+6c4088b264	Artisan/UI/CraftingWindow.cs	97	translate	P1	This is a current level master recipe. Your success rate may vary so it is recommended to use an Artisan macro or manually solve this.	Success Rate=成功率#Addon:11644:0;Master Recipes=秘笈#Addon:14212:0;macro=巨集#glossary	此為當前等級的秘笈配方。成功率可能會有所變動，建議使用 Artisan 巨集或手動製作。	glossary: macro=巨集
 ba21bba31e	Artisan/UI/CraftingWindow.cs	101	translate	P1	Auto Action Mode		自動技能模式	
 323f47b75e	Artisan/UI/CraftingWindow.cs	111	translate	P1	Set delay (ms)		設定延遲（ms）	
 1bef7cdf6e	Artisan/UI/CraftingWindow.cs	123	translate	P1	Disable Endurance	!Endurance=體力#Addon:9380:0	停用 Endurance	
@@ -1319,7 +1319,7 @@ e092c9f800	Artisan/UI/DebugTab.cs	203	translate	P2	Max Quality: {0}	Quality=品�
 6904cb09b4	Artisan/UI/DebugTab.cs	205	translate	P2	Item name: {0}	item name=道具名#Addon:3635:0	道具名：{0}	
 4a496f4ee9	Artisan/UI/DebugTab.cs	206	translate	P2	Current Condition: {0}	Condition=狀態#Addon:215:0	目前狀態：{0}	
 fec078284a	Artisan/UI/DebugTab.cs	207	translate	P2	Current Step: {0}		目前步數：{0}	
-3309728252	Artisan/UI/DebugTab.cs	208	translate	P2	Quick Synth: {0} / {1}		簡易製作：{0} / {1}	glossary: quick synth=簡易製作
+3309728252	Artisan/UI/DebugTab.cs	208	translate	P2	Quick Synth: {0} / {1}	quick synth=簡易製作#glossary	簡易製作：{0} / {1}	glossary: quick synth=簡易製作
 d932c75a1e	Artisan/UI/DebugTab.cs	209	translate	P2	GS+ByregotCombo: {0}		闊步+比爾格連擊：{0}	
 4337dd7755	Artisan/UI/DebugTab.cs	210	translate	P2	Base Quality: {0}	Base=基礎#Addon:7022:0;Quality=品質#Addon:216:0	基礎品質：{0}	
 a3a10bc9de	Artisan/UI/DebugTab.cs	211	translate	P2	Base Progress: {0}	Base=基礎#Addon:7022:0;Progress=進展#Addon:213:0	基礎進展：{0}	
@@ -1398,8 +1398,8 @@ c87cf85fc6	Artisan/UI/DebugTab.cs	356	translate	P2	Repair Price: {0}	Repair=修�
 2093096e4a	Artisan/UI/DebugTab.cs	373	translate	P2	Open Recipe		開啟配方	
 94bf05b701	Artisan/UI/DebugTab.cs	378	translate	P2	Item Count? {0}	Item=道具#Addon:355:0	道具數量？{0}	
 e5025e1f1e	Artisan/UI/DebugTab.cs	380	translate	P2	Completed Recipe? {0} {1}	!Completed=完成數量#Addon:102341:0;!Completed=記錄數量#Addon:102342:0;!Completed=設定數量#Addon:102343:0	已完成配方？{0} {1}	
-6c564fea9b	Artisan/UI/DebugTab.cs	382	translate	P2	Open And Quick Synth		開啟並簡易製作	glossary: quick synth=簡易製作
-61617d755e	Artisan/UI/DebugTab.cs	386	translate	P2	Close Quick Synth Window		關閉簡易製作視窗	glossary: quick synth=簡易製作
+6c564fea9b	Artisan/UI/DebugTab.cs	382	translate	P2	Open And Quick Synth	quick synth=簡易製作#glossary	開啟並簡易製作	glossary: quick synth=簡易製作
+61617d755e	Artisan/UI/DebugTab.cs	386	translate	P2	Close Quick Synth Window	quick synth=簡易製作#glossary	關閉簡易製作視窗	glossary: quick synth=簡易製作
 374f84aad2	Artisan/UI/DebugTab.cs	390	translate	P2	Open Materia Window	Materia=魔晶石#Addon:481:0	開啟魔晶石視窗	
 c2fbb43008	Artisan/UI/DebugTab.cs	394	translate	P2	Extract First Materia	Materia=魔晶石#Addon:481:0	精製第一個魔晶石	
 f80bc0a30a	Artisan/UI/DebugTab.cs	399	preserve	-	Pandora IPC			kept in English
@@ -1586,7 +1586,7 @@ da581c08b4	Artisan/UI/ListEditor.cs	1012	translate	P1	Close Help		關閉說明
 dd5de8cb30	Artisan/UI/ListEditor.cs	1020	translate	P1	Skip Crafting Unnecessary Materials	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;Materials=素材#Addon:1433:0	略過製作不必要的素材	
 88b721cddd	Artisan/UI/ListEditor.cs	1025	translate	P1	Will skip crafting any unnecessary materials required for your list.	Materials Required=所需素材#Addon:6641:0	將略過製作清單中任何不必要的所需素材。	
 bf59b5142c	Artisan/UI/ListEditor.cs	1030	translate	P1	Skip Up To List Amount		僅略過至清單數量	
-dab892a344	Artisan/UI/ListEditor.cs	1035	translate	P1	Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.\n\n		當背包中某材料數量低於清單從零開始應製作的總量時，會繼續製作該材料。\n\n	
+dab892a344	Artisan/UI/ListEditor.cs	1035	translate	P1	Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.\n\n	material=材質#glossary	當背包中某材料數量低於清單從零開始應製作的總量時，會繼續製作該材料。\n\n	
 0fc1fa5acf	Artisan/UI/ListEditor.cs	1036	translate	P1	[Recipe Amount Result] x [Number of Crafts] is less than [Inventory Amount].\n\n	Inventory=背包#Addon:12209:0	[配方成品數量] x [製作次數] 小於 [背包數量]。\n\n	
 b7e5dc5547	Artisan/UI/ListEditor.cs	1037	translate	P1	Use this when crafting materials for items not on your list (eg FC workshop projects)\n\n	!crafting materials=用於製作的素材#EObjName:2013688:0;Company Workshop=公會工坊#Addon:2122:0	當您要為清單外項目（例如公會工坊專案）製作材料時請使用此選項\n\n	
 3121c68eb2	Artisan/UI/ListEditor.cs	1038	translate	P1	This will also adjust the ingredient table's remaining column and colour validation to exclude checking for crafted items the ingredient may be used in.		這也會調整材料表的剩餘欄位與色彩標示，不再檢查使用該材料的成品庫存。	
@@ -1597,14 +1597,14 @@ b984184f83	Artisan/UI/ListEditor.cs	1056	translate	P1	This character has not unl
 ffbf787976	Artisan/UI/ListEditor.cs	1068	translate	P1	If enabled, Artisan will automatically repair your gear when any piece reaches the configured repair threshold.\n\nCurrent min gear condition is {0}% and cost to repair at a vendor is {1} gil.\n\nIf unable to repair with Dark Matter, will try for a nearby repair NPC.	Condition=耐久度#Addon:498:0;Dark Matter=黑暗物質#Addon:858:0;NPC=NPC#glossary	啟用後，當任何一件裝備達到設定的修理門檻時，Artisan 會自動修理您的裝備。\n\n目前裝備最低耐久度為 {0}%，向商人修理的費用為 {1} Gil。\n\n若無法使用黑暗物質修理，將嘗試尋找附近的修理 NPC。	
 5ac3330437	Artisan/UI/ListEditor.cs	1073	internal-id	-				
 51700ca271	Artisan/UI/ListEditor.cs	1073	preserve	-	%d%%			
-258a1b2084	Artisan/UI/ListEditor.cs	1077	translate	P1	Set new items added to list as quick synth		將新加入清單的項目設為簡易製作	glossary: quick synth=簡易製作
+258a1b2084	Artisan/UI/ListEditor.cs	1077	translate	P1	Set new items added to list as quick synth	quick synth=簡易製作#glossary	將新加入清單的項目設為簡易製作	glossary: quick synth=簡易製作
 905ca13e5f	Artisan/UI/ListEditor.cs	1092	translate	P1	Recipe Options		配方選項	
 90e6f85ee1	Artisan/UI/ListEditor.cs	1101	translate	P1	Adjust Quantity	Quantity=數量#Addon:1899:0	調整數量	
 540a72da9b	Artisan/UI/ListEditor.cs	1103	internal-id	-				
 06ed4007e0	Artisan/UI/ListEditor.cs	1124	translate	P1	Quick Synthesis this item	Quick Synthesis=簡易製作#Addon:220:0	對此道具使用簡易製作	
 a6e69f6dc5	Artisan/UI/ListEditor.cs	1131	translate	P1	Apply To all		全部套用	
-b4b9417a78	Artisan/UI/ListEditor.cs	1139	translate	P0	Quick Synth applied to all list items.		已對清單中的所有項目套用簡易製作。	glossary: quick synth=簡易製作
-5b1604e164	Artisan/UI/ListEditor.cs	1145	translate	P1	You do not have quick synth consumables enabled. Turn this on?	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	您尚未啟用簡易製作消耗品。要開啟嗎？	glossary: quick synth=簡易製作
+b4b9417a78	Artisan/UI/ListEditor.cs	1139	translate	P0	Quick Synth applied to all list items.	quick synth=簡易製作#glossary	已對清單中的所有項目套用簡易製作。	glossary: quick synth=簡易製作
+5b1604e164	Artisan/UI/ListEditor.cs	1145	translate	P1	You do not have quick synth consumables enabled. Turn this on?	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0;quick synth=簡易製作#glossary	您尚未啟用簡易製作消耗品。要開啟嗎？	glossary: quick synth=簡易製作
 e2a1b8bc5c	Artisan/UI/ListEditor.cs	1151	translate	P1	This item cannot be quick synthed.		此道具無法簡易製作。	glossary: quick synth=簡易製作
 848138d35e	Artisan/UI/ListEditor.cs	1159	preserve	-	{0}			
 1e5fd923be	Artisan/UI/ListEditor.cs	1160	translate	P1	Switch crafted job		切換製作職業	
@@ -1617,7 +1617,7 @@ d9ec4cf232	Artisan/UI/ListEditor.cs	1166	preserve	-	{0}
 83b5a89c82	Artisan/UI/ListEditor.cs	1274	translate	P1	Apply to all		全部套用	
 d3dec61bf8	Artisan/UI/ListEditor.cs	1295	translate	P1	Requirements:	Requirements=所需條件#Addon:8947:0	所需條件：	
 0d368872c5	Artisan/UI/ListEditor.cs	1299	translate	P1	Difficulty: {0} | Durability: {1} | Quality: {2}	Difficulty=難度#Addon:1431:0;Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0	難度：{0} | 耐久：{1} | 品質：{2}	
-7715ce3895	Artisan/UI/ListEditor.cs	1300	translate	P1	Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired.	Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0;Progress=進展#Addon:213:0	顯示製作要求：完成製作所需的進展、配方的耐久，以及達到最高品質所需的品質目標（收藏品亦同）。如有需要，可依此資訊選擇合適的巨集。	glossary: macro=巨集
+7715ce3895	Artisan/UI/ListEditor.cs	1300	translate	P1	Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired.	Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0;Progress=進展#Addon:213:0;macro=巨集#glossary	顯示製作要求：完成製作所需的進展、配方的耐久，以及達到最高品質所需的品質目標（收藏品亦同）。如有需要，可依此資訊選擇合適的巨集。	glossary: macro=巨集
 b828ca4e0c	Artisan/UI/ListEditor.cs	1302	translate	P1	Assume Max Starting Quality (for simulator)	Quality=初期品質#Addon:1432:0	假設最大初期品質（供模擬器使用）	
 1211311b34	Artisan/UI/ListEditor.cs	1308	translate	P1	Please run this recipe in the simulator for results.		請在模擬器中執行此配方以查看結果。	
 6fe5cd54ff	Artisan/UI/ListEditor.cs	1315	preserve	-	{0}			
@@ -1632,34 +1632,34 @@ f014b759eb	Artisan/UI/ListEditor.cs	1437	translate	P1	enable		啟用
 88e49f395e	Artisan/UI/ListEditor.cs	1467	translate	P1	Permanently delete this crafting list.\nHold Ctrl + Click.\nThis cannot be undone.	Hold=按住#Addon:7793:0	永久刪除此製作清單。\n請按住 Ctrl 並點擊。\n此操作無法復原。	
 131c3dd313	Artisan/UI/ListEditor.cs	1510	translate	P1	{0} (ID: {1})	!ID=編號#Addon:1897:0	{0}（ID：{1}）	
 f49913e6f2	Artisan/UI/MacroEditor.cs	23	preserve	-				
-e6eb562215	Artisan/UI/MacroEditor.cs	29	translate	P0	Macro Editor		巨集編輯器	glossary: macro=巨集
-0b74819cc0	Artisan/UI/MacroEditor.cs	75	translate	P1	Selected Macro: {0}		已選擇巨集：{0}	glossary: macro=巨集
+e6eb562215	Artisan/UI/MacroEditor.cs	29	translate	P0	Macro Editor	macro=巨集#glossary	巨集編輯器	glossary: macro=巨集
+0b74819cc0	Artisan/UI/MacroEditor.cs	75	translate	P1	Selected Macro: {0}	macro=巨集#glossary	已選擇巨集：{0}	glossary: macro=巨集
 18dc4f2b53	Artisan/UI/MacroEditor.cs	85	preserve	-				
-88c667175b	Artisan/UI/MacroEditor.cs	94	translate	P1	Delete Macro (Hold Ctrl)	Hold=按住#Addon:7793:0	刪除巨集（按住 Ctrl）	glossary: macro=巨集
+88c667175b	Artisan/UI/MacroEditor.cs	94	translate	P1	Delete Macro (Hold Ctrl)	Hold=按住#Addon:7793:0;macro=巨集#glossary	刪除巨集（按住 Ctrl）	glossary: macro=巨集
 e2256f4bf8	Artisan/UI/MacroEditor.cs	119	translate	P1	Raw Editor		純文字編輯器	
 4fe39a7b40	Artisan/UI/MacroEditor.cs	121	preserve	-	\n			
 c50544ad82	Artisan/UI/MacroEditor.cs	121	preserve	-	{0}			
-d2ed21598b	Artisan/UI/MacroEditor.cs	126	translate	P1	Export Macro		匯出巨集	glossary: macro=巨集
-36d098a742	Artisan/UI/MacroEditor.cs	129	translate	P1	Export Macro		匯出巨集	glossary: macro=巨集
-5055cadfcb	Artisan/UI/MacroEditor.cs	132	translate	P0	Macro Copied to Clipboard.		巨集已複製到剪貼簿。	glossary: macro=巨集
+d2ed21598b	Artisan/UI/MacroEditor.cs	126	translate	P1	Export Macro	macro=巨集#glossary	匯出巨集	glossary: macro=巨集
+36d098a742	Artisan/UI/MacroEditor.cs	129	translate	P1	Export Macro	macro=巨集#glossary	匯出巨集	glossary: macro=巨集
+5055cadfcb	Artisan/UI/MacroEditor.cs	132	translate	P0	Macro Copied to Clipboard.	macro=巨集#glossary	巨集已複製到剪貼簿。	glossary: macro=巨集
 4b5524e3f8	Artisan/UI/MacroEditor.cs	136	translate	P1	Skip quality actions if at 100%		品質達 100% 時略過品質技能	
-038a28e84e	Artisan/UI/MacroEditor.cs	140	translate	P1	Once you're at 100% quality, the macro will skip over all actions relating to quality, including buffs.		當品質達到 100% 後，巨集將略過所有與品質相關的技能，包含增益技能。	glossary: macro=巨集
+038a28e84e	Artisan/UI/MacroEditor.cs	140	translate	P1	Once you're at 100% quality, the macro will skip over all actions relating to quality, including buffs.	macro=巨集#glossary	當品質達到 100% 後，巨集將略過所有與品質相關的技能，包含增益技能。	glossary: macro=巨集
 74d3707d19	Artisan/UI/MacroEditor.cs	142	translate	P1	Skip Observes If Not Poor	Poor=低品質#Addon:229:0;Observe=觀察#CraftAction:100010:0	非低品質時略過觀察	
 5f8ed73a64	Artisan/UI/MacroEditor.cs	148	translate	P1	Upgrade Quality Actions	Quality=品質#Addon:216:0;Actions=技能#Addon:4997:0	升級品質技能	
-8d78dba49e	Artisan/UI/MacroEditor.cs	150	translate	P1	If you get a Good or Excellent condition and your macro is on a step that increases quality (not including Byregot's Blessing) then it will upgrade the action to Precise Touch.	Good=高品質#Addon:227:0;Excellent=最高品質#Addon:228:0;Condition=狀態#Addon:215:0;Byregot's Blessing=比爾格的祝福#CraftAction:100009:0;Precise Touch=集中加工#CraftAction:100128:0	若出現高品質或最高品質狀態，且巨集正執行提升品質的步驟（不包含比爾格的祝福），則會將該技能升級為集中加工。	glossary: macro=巨集
+8d78dba49e	Artisan/UI/MacroEditor.cs	150	translate	P1	If you get a Good or Excellent condition and your macro is on a step that increases quality (not including Byregot's Blessing) then it will upgrade the action to Precise Touch.	Good=高品質#Addon:227:0;Excellent=最高品質#Addon:228:0;Condition=狀態#Addon:215:0;Byregot's Blessing=比爾格的祝福#CraftAction:100009:0;Precise Touch=集中加工#CraftAction:100128:0;macro=巨集#glossary	若出現高品質或最高品質狀態，且巨集正執行提升品質的步驟（不包含比爾格的祝福），則會將該技能升級為集中加工。	glossary: macro=巨集
 30d1a44aaa	Artisan/UI/MacroEditor.cs	153	translate	P1	Upgrade Progress Actions	Actions=技能#Addon:4997:0;Progress=進展#Addon:213:0	升級進展技能	
-251ad281cf	Artisan/UI/MacroEditor.cs	155	translate	P1	If you get a Good or Excellent condition and your macro is on a step that increases progress then it will upgrade the action to Intensive Synthesis.	Good=高品質#Addon:227:0;Excellent=最高品質#Addon:228:0;Condition=狀態#Addon:215:0;Intensive Synthesis=集中製作#CraftAction:100315:0;Progress=進展#Addon:213:0	若出現高品質或最高品質狀態，且巨集正執行提升進展的步驟，則會將該技能升級為集中製作。	glossary: macro=巨集
+251ad281cf	Artisan/UI/MacroEditor.cs	155	translate	P1	If you get a Good or Excellent condition and your macro is on a step that increases progress then it will upgrade the action to Intensive Synthesis.	Good=高品質#Addon:227:0;Excellent=最高品質#Addon:228:0;Condition=狀態#Addon:215:0;Intensive Synthesis=集中製作#CraftAction:100315:0;Progress=進展#Addon:213:0;macro=巨集#glossary	若出現高品質或最高品質狀態，且巨集正執行提升進展的步驟，則會將該技能升級為集中製作。	glossary: macro=巨集
 ba6c58aa3a	Artisan/UI/MacroEditor.cs	158	translate	P1	Minimum Craftsmanship	Craftsmanship=作業精度#Addon:274:0	最低作業精度	
-44f27bdea0	Artisan/UI/MacroEditor.cs	160	translate	P1	Artisan will not start crafting if you do not meet this minimum craftsmanship with this macro selected.		選擇此巨集時，若您未達此最低作業精度，Artisan 將不會開始製作。	glossary: macro=巨集
+44f27bdea0	Artisan/UI/MacroEditor.cs	160	translate	P1	Artisan will not start crafting if you do not meet this minimum craftsmanship with this macro selected.	macro=巨集#glossary	選擇此巨集時，若您未達此最低作業精度，Artisan 將不會開始製作。	glossary: macro=巨集
 0c7f2903aa	Artisan/UI/MacroEditor.cs	163	translate	P1	Minimum Control	Control=加工精度#Addon:275:0	最低加工精度	
-7ebc3b53d4	Artisan/UI/MacroEditor.cs	165	translate	P1	Artisan will not start crafting if you do not meet this minimum control with this macro selected.		選擇此巨集時，若您未達此最低加工精度，Artisan 將不會開始製作。	glossary: macro=巨集
+7ebc3b53d4	Artisan/UI/MacroEditor.cs	165	translate	P1	Artisan will not start crafting if you do not meet this minimum control with this macro selected.	macro=巨集#glossary	選擇此巨集時，若您未達此最低加工精度，Artisan 將不會開始製作。	glossary: macro=巨集
 754611723f	Artisan/UI/MacroEditor.cs	168	translate	P1	Minimum CP		最低 CP	
-e6a6eebb5f	Artisan/UI/MacroEditor.cs	170	translate	P1	Artisan will not start crafting if you do not meet this minimum CP with this macro selected.		選擇此巨集時，若您未達此最低 CP，Artisan 將不會開始製作。	glossary: macro=巨集
+e6a6eebb5f	Artisan/UI/MacroEditor.cs	170	translate	P1	Artisan will not start crafting if you do not meet this minimum CP with this macro selected.	macro=巨集#glossary	選擇此巨集時，若您未達此最低 CP，Artisan 將不會開始製作。	glossary: macro=巨集
 93cd3c40ae	Artisan/UI/MacroEditor.cs	174	translate	P1	Insert New Action ({0})		插入新技能（{0}）	
 cb3d557a96	Artisan/UI/MacroEditor.cs	183	translate	P1	Insert New Action - Same As Previous ({0})		插入新技能 - 與前一步相同（{0}）	
 bb99ab33b3	Artisan/UI/MacroEditor.cs	192	internal-id	-	actionColumns			
 5207d5695c	Artisan/UI/MacroEditor.cs	194	internal-id	-				
-802de734f4	Artisan/UI/MacroEditor.cs	194	translate	P1	Macro Actions	Actions=技能#Addon:4997:0	巨集技能	glossary: macro=巨集
+802de734f4	Artisan/UI/MacroEditor.cs	194	translate	P1	Macro Actions	Actions=技能#Addon:4997:0;macro=巨集#glossary	巨集技能	glossary: macro=巨集
 a32c0400a7	Artisan/UI/MacroEditor.cs	199	preserve	-	{0}. {1}{2}{3}			
 944c99ae52	Artisan/UI/MacroEditor.cs	199	translate	P1	Artisan Recommendation		Artisan 推薦	
 0d24432196	Artisan/UI/MacroEditor.cs	199	preserve	-	 | 			
@@ -1685,7 +1685,7 @@ e3f32aabc8	Artisan/UI/MacroEditor.cs	271	translate	P1	Exclude options		排除選
 72b466dc6f	Artisan/UI/MacroEditor.cs	272	translate	P1	Instead of skipping replace with:		不略過，改為替換成：	
 b7dcd9b385	Artisan/UI/MacroEditor.cs	277	internal-id	-				
 efad5d25d4	Artisan/UI/MacroEditor.cs	279	translate	P1	Artisan Recommendation		Artisan 推薦	
-d5d064d2cb	Artisan/UI/MacroEditor.cs	285	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
+d5d064d2cb	Artisan/UI/MacroEditor.cs	285	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
 4f76d55cef	Artisan/UI/MacroEditor.cs	287	translate	P1	Touch Combo	Combo=連擊#Addon:1041:0	加工連擊	
 42d3f31498	Artisan/UI/MacroEditor.cs	293	translate	P1	This will use the appropriate step of the 3-step touch combo, depending on the last action actually used. Useful if upgrading quality actions or skipping on conditions.		依上一個實際使用的技能執行三段加工連擊中的對應步驟。在升級品質技能或依狀態略過時相當實用。	
 ff0cda8474	Artisan/UI/MacroEditor.cs	295	translate	P1	Touch Combo (Refined Touch Route)	Combo=連擊#Addon:1041:0;Refined Touch=精煉加工#CraftAction:100443:0	加工連擊（精煉加工路線）	
@@ -1694,42 +1694,42 @@ ff0cda8474	Artisan/UI/MacroEditor.cs	295	translate	P1	Touch Combo (Refined Touch
 b05766a296	Artisan/UI/MacroEditor.cs	328	internal-id	-				
 d55d18a555	Artisan/UI/MacroEditor.cs	328	translate	P1	Replace Action		替換技能	
 56452e1158	Artisan/UI/MacroEditor.cs	330	translate	P1	Artisan Recommendation		Artisan 推薦	
-7e02e84593	Artisan/UI/MacroEditor.cs	336	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
+7e02e84593	Artisan/UI/MacroEditor.cs	336	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
 47e1e800f8	Artisan/UI/MacroEditor.cs	338	translate	P1	Touch Combo	Combo=連擊#Addon:1041:0	加工連擊	
 261a62d8d5	Artisan/UI/MacroEditor.cs	344	translate	P1	This will use the appropriate step of the 3-step touch combo, depending on the last action actually used. Useful if upgrading quality actions or skipping on conditions.		依上一個實際使用的技能執行三段加工連擊中的對應步驟。在升級品質技能或依狀態略過時相當實用。	
 22cbffd213	Artisan/UI/MacroEditor.cs	346	translate	P1	Touch Combo (Refined Touch Route)	Combo=連擊#Addon:1041:0;Refined Touch=精煉加工#CraftAction:100443:0	加工連擊（精煉加工路線）	
 a97ef15139	Artisan/UI/MacroEditor.cs	352	translate	P1	Similar to the other touch combo, this will alternate between Basic Touch & Refined Touch depending on the previous action used.	Basic Touch=加工#CraftAction:100002:0;Refined Touch=精煉加工#CraftAction:100443:0	與另一種加工連擊類似，會依上一個使用的技能在加工與精煉加工之間交替。	
 b791f9a094	Artisan/UI/MacroEditor.cs	368	translate	P1	Re-order Action		調整技能順序	
-ff165c6520	Artisan/UI/MacroEditor.cs	402	translate	P1	Macro Actions (line per action)	Actions=技能#Addon:4997:0	巨集技能（每行一個技能）	glossary: macro=巨集
-d55b4857cd	Artisan/UI/MacroEditor.cs	403	translate	P1	You can either copy/paste macros directly as you would a normal game macro, or list each action on its own per line.\nFor example:\n/ac Muscle Memory\n\nis the same as\n\nMuscle Memory\n\nYou can also use * (asterisk) or 'Artisan Recommendation' to insert Artisan's recommendation as a step.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;Muscle Memory=堅信#CraftAction:100136:0	您可以像一般遊戲巨集那樣直接複製貼上，或每行單獨列出一個技能。\n例如：\n/ac 堅信\n\n等同於\n\n堅信\n\n您也可以使用 *（星號）或「Artisan Recommendation」將 Artisan 推薦插入為一個步驟。	glossary: macro=巨集
+ff165c6520	Artisan/UI/MacroEditor.cs	402	translate	P1	Macro Actions (line per action)	Actions=技能#Addon:4997:0;macro=巨集#glossary	巨集技能（每行一個技能）	glossary: macro=巨集
+d55b4857cd	Artisan/UI/MacroEditor.cs	403	translate	P1	You can either copy/paste macros directly as you would a normal game macro, or list each action on its own per line.\nFor example:\n/ac Muscle Memory\n\nis the same as\n\nMuscle Memory\n\nYou can also use * (asterisk) or 'Artisan Recommendation' to insert Artisan's recommendation as a step.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;Muscle Memory=堅信#CraftAction:100136:0;macro=巨集#glossary	您可以像一般遊戲巨集那樣直接複製貼上，或每行單獨列出一個技能。\n例如：\n/ac 堅信\n\n等同於\n\n堅信\n\n您也可以使用 *（星號）或「Artisan Recommendation」將 Artisan 推薦插入為一個步驟。	glossary: macro=巨集
 97d5a40829	Artisan/UI/MacroEditor.cs	404	internal-id	-				
 5560b58879	Artisan/UI/MacroEditor.cs	405	translate	P1	Save		儲存	
-2ee14b862e	Artisan/UI/MacroEditor.cs	413	translate	P0	Macro Updated	Updated=更新#Addon:11189:0	巨集已更新	glossary: macro=巨集
+2ee14b862e	Artisan/UI/MacroEditor.cs	413	translate	P0	Macro Updated	Updated=更新#Addon:11189:0;macro=巨集#glossary	巨集已更新	glossary: macro=巨集
 eb16a5215d	Artisan/UI/MacroEditor.cs	417	translate	P1	Save and Close		儲存並關閉	
-a02be3b265	Artisan/UI/MacroEditor.cs	425	translate	P0	Macro Updated	Updated=更新#Addon:11189:0	巨集已更新	glossary: macro=巨集
+a02be3b265	Artisan/UI/MacroEditor.cs	425	translate	P0	Macro Updated	Updated=更新#Addon:11189:0;macro=巨集#glossary	巨集已更新	glossary: macro=巨集
 e4928b7ccf	Artisan/UI/MacroEditor.cs	431	translate	P1	Close		關閉	
 0fcab466ba	Artisan/UI/MacroEditor.cs	438	internal-id	-	MTimeHead			
-339af59dcd	Artisan/UI/MacroEditor.cs	440	translate	P1	Estimated Macro Length		預估巨集耗時	glossary: macro=巨集
+339af59dcd	Artisan/UI/MacroEditor.cs	440	translate	P1	Estimated Macro Length	macro=巨集#glossary	預估巨集耗時	glossary: macro=巨集
 efcc291259	Artisan/UI/MacroEditor.cs	442	internal-id	-	MTimeArtisan			
 05dd593153	Artisan/UI/MacroEditor.cs	444	translate	P1	Artisan: {0} seconds		Artisan：{0} 秒	
 ebbbd9b0c2	Artisan/UI/MacroEditor.cs	446	internal-id	-	MTimeTeamcraft			
-653e89bd1c	Artisan/UI/MacroEditor.cs	448	translate	P1	Normal Macro: {0} seconds		一般巨集：{0} 秒	glossary: macro=巨集
+653e89bd1c	Artisan/UI/MacroEditor.cs	448	translate	P1	Normal Macro: {0} seconds	macro=巨集#glossary	一般巨集：{0} 秒	glossary: macro=巨集
 4721d90faf	Artisan/UI/MacroUI.cs	24	internal-id	-	Macro Name			ImGui popup ID
-ddb5d0334d	Artisan/UI/MacroUI.cs	46	translate	P1	This tab will allow you to add macros that Artisan can use instead of its own decisions. Once you create a new macro, click on it from the list below to open up the macro editor window for your macro.		此分頁可讓您新增巨集，供 Artisan 取代自身的決策使用。建立新巨集後，點擊下方清單中的項目即可開啟該巨集的編輯器視窗。	glossary: macro=巨集
-75f1d86575	Artisan/UI/MacroUI.cs	51	translate	P1	Crafting in progress. Macro settings will be unavailable until you stop crafting.	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	正在製作中。在您停止製作前無法使用巨集設定。	glossary: macro=巨集
-6563dd0f56	Artisan/UI/MacroUI.cs	55	translate	P1	Import Macro From Clipboard		從剪貼簿匯入巨集	glossary: macro=巨集
-49f3f1e324	Artisan/UI/MacroUI.cs	58	translate	P1	Import Macro From Clipboard (Artisan Export)		從剪貼簿匯入巨集（Artisan 匯出格式）	glossary: macro=巨集
+ddb5d0334d	Artisan/UI/MacroUI.cs	46	translate	P1	This tab will allow you to add macros that Artisan can use instead of its own decisions. Once you create a new macro, click on it from the list below to open up the macro editor window for your macro.	macro=巨集#glossary	此分頁可讓您新增巨集，供 Artisan 取代自身的決策使用。建立新巨集後，點擊下方清單中的項目即可開啟該巨集的編輯器視窗。	glossary: macro=巨集
+75f1d86575	Artisan/UI/MacroUI.cs	51	translate	P1	Crafting in progress. Macro settings will be unavailable until you stop crafting.	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;macro=巨集#glossary	正在製作中。在您停止製作前無法使用巨集設定。	glossary: macro=巨集
+6563dd0f56	Artisan/UI/MacroUI.cs	55	translate	P1	Import Macro From Clipboard	macro=巨集#glossary	從剪貼簿匯入巨集	glossary: macro=巨集
+49f3f1e324	Artisan/UI/MacroUI.cs	58	translate	P1	Import Macro From Clipboard (Artisan Export)	macro=巨集#glossary	從剪貼簿匯入巨集（Artisan 匯出格式）	glossary: macro=巨集
 cfaa54cfa4	Artisan/UI/MacroUI.cs	72	translate	P0	Unable to import.		無法匯入。	
-f17fc684b2	Artisan/UI/MacroUI.cs	76	translate	P1	New Macro		新增巨集	glossary: macro=巨集
+f17fc684b2	Artisan/UI/MacroUI.cs	76	translate	P1	New Macro	macro=巨集#glossary	新增巨集	glossary: macro=巨集
 36b8641d1e	Artisan/UI/MacroUI.cs	85	translate	P1	Reorder Mode (Click and Drag to Reorder)		排序模式（點擊並拖曳以重新排序）	
 988cd7a487	Artisan/UI/MacroUI.cs	90	translate	P1	Reorder Mode		排序模式	
-4a59b1323c	Artisan/UI/MacroUI.cs	92	translate	P1	Macro Editor Select		選擇要編輯的巨集	glossary: macro=巨集
+4a59b1323c	Artisan/UI/MacroUI.cs	92	translate	P1	Macro Editor Select	macro=巨集#glossary	選擇要編輯的巨集	glossary: macro=巨集
 1a7b5dedca	Artisan/UI/MacroUI.cs	94	internal-id	-				
 1ff0aa0fe9	Artisan/UI/MacroUI.cs	100	translate	P1	{0} (CP Cost: {1}) (ID: {2})	CP Cost=消耗CP#Addon:707:0;!ID=編號#Addon:1897:0	{0}（消耗CP：{1}）（ID：{2}）	
 debdcca246	Artisan/UI/MacroUI.cs	199	internal-id	-	{0}{1}			
-bf295988e1	Artisan/UI/MacroUI.cs	207	translate	P1	Macro Name		巨集名稱	glossary: macro=巨集
+bf295988e1	Artisan/UI/MacroUI.cs	207	translate	P1	Macro Name	macro=巨集#glossary	巨集名稱	glossary: macro=巨集
 169affaf52	Artisan/UI/MacroUI.cs	229	translate	P0	{0} has been saved.		已儲存 {0}。	
-92ea9bbb6a	Artisan/UI/MacroUI.cs	233	translate	P0	Unable to parse clipboard. Please check your clipboard contains a working macro with actions.		無法解析剪貼簿內容。請確認剪貼簿中包含有效的技能巨集。	glossary: macro=巨集
+92ea9bbb6a	Artisan/UI/MacroUI.cs	233	translate	P0	Unable to parse clipboard. Please check your clipboard contains a working macro with actions.	macro=巨集#glossary	無法解析剪貼簿內容。請確認剪貼簿中包含有效的技能巨集。	glossary: macro=巨集
 b233cecf6e	Artisan/UI/MacroUI.cs	238	log	-	Could not save new Macro from Clipboard:\n{0}			
 e793bd7b3c	Artisan/UI/MacroUI.cs	262	preserve	-				
 4f425e2148	Artisan/UI/MacroUI.cs	269	parser	-	/ac			
@@ -1796,17 +1796,17 @@ fef8ef69b7	Artisan/UI/PluginUI.cs	349	preserve	-	Images/OutlineExample.png
 3c893dda24	Artisan/UI/PluginUI.cs	353	internal-id	-				
 70bebeb7c2	Artisan/UI/PluginUI.cs	360	internal-id	-				
 69efdb517e	Artisan/UI/PluginUI.cs	362	translate	P1	Solvers/Macros		求解器／巨集	glossary: macro=巨集; glossary: solver=求解器
-6f1cefa1a5	Artisan/UI/PluginUI.cs	366	translate	P1	Artisan by default will provide you with suggestions on what your next crafting step should be. This solver is not perfect however and it is definitely not a substitute for having appropriate gear. 		Artisan 預設會提供下一步製作技能的建議。但此求解器並非完美，也絕對無法取代合適的裝備。	glossary: solver=求解器
+6f1cefa1a5	Artisan/UI/PluginUI.cs	366	translate	P1	Artisan by default will provide you with suggestions on what your next crafting step should be. This solver is not perfect however and it is definitely not a substitute for having appropriate gear. 	solver=求解器#glossary	Artisan 預設會提供下一步製作技能的建議。但此求解器並非完美，也絕對無法取代合適的裝備。	glossary: solver=求解器
 fd2e1fe772	Artisan/UI/PluginUI.cs	367	translate	P1	You do not need to do anything to enable this behaviour other than have Artisan enabled. 	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	除了保持 Artisan 啟用外，您不需要做任何設定即可使用此功能。	
 d53266e84d	Artisan/UI/PluginUI.cs	368	preserve	-	\n\n			
-755492853c	Artisan/UI/PluginUI.cs	369	translate	P1	If you are trying to tackle a craft that the default solver cannot craft, Artisan allows you to build macros which can be used as the suggestions instead of the default solver. 		若您要製作預設求解器無法完成的配方，Artisan 允許您建立巨集來取代預設求解器提供建議。	glossary: macro=巨集; glossary: solver=求解器
-f533ddd104	Artisan/UI/PluginUI.cs	370	translate	P1	Artisan macros have the benefit of not being restricted in length, can fire off as fast as the game allows and also allows some additional options to tweak on the fly.	!the Game=遊戲開始#Action:8961:0	Artisan 巨集的優點是不受行數限制、能以遊戲允許的最快速度執行，還提供多種可即時調整的額外選項。	glossary: macro=巨集
-ac1f060855	Artisan/UI/PluginUI.cs	373	translate	P1	Click here to be taken to the Macro menu.		點擊此處前往巨集選單。	glossary: macro=巨集
-f619e53228	Artisan/UI/PluginUI.cs	383	translate	P1	Once you have created a macro, you will have to assign it to a recipe. This is easily accomplished by using the Recipe Window dropdown. By default, this is attached to the top right of the in-game crafting log window but can be unattached in the settings.	Crafting Log=製作筆記#Addon:1400:0	建立巨集後，您必須將其指派給配方。透過配方視窗的下拉選單即可輕鬆完成。預設會附著於遊戲內製作筆記視窗的右上角，也可在設定中取消附著。	glossary: macro=巨集
+755492853c	Artisan/UI/PluginUI.cs	369	translate	P1	If you are trying to tackle a craft that the default solver cannot craft, Artisan allows you to build macros which can be used as the suggestions instead of the default solver. 	solver=求解器#glossary	若您要製作預設求解器無法完成的配方，Artisan 允許您建立巨集來取代預設求解器提供建議。	glossary: macro=巨集; glossary: solver=求解器
+f533ddd104	Artisan/UI/PluginUI.cs	370	translate	P1	Artisan macros have the benefit of not being restricted in length, can fire off as fast as the game allows and also allows some additional options to tweak on the fly.	!the Game=遊戲開始#Action:8961:0;tweak=調整#glossary	Artisan 巨集的優點是不受行數限制、能以遊戲允許的最快速度執行，還提供多種可即時調整的額外選項。	glossary: macro=巨集
+ac1f060855	Artisan/UI/PluginUI.cs	373	translate	P1	Click here to be taken to the Macro menu.	macro=巨集#glossary	點擊此處前往巨集選單。	glossary: macro=巨集
+f619e53228	Artisan/UI/PluginUI.cs	383	translate	P1	Once you have created a macro, you will have to assign it to a recipe. This is easily accomplished by using the Recipe Window dropdown. By default, this is attached to the top right of the in-game crafting log window but can be unattached in the settings.	Crafting Log=製作筆記#Addon:1400:0;macro=巨集#glossary	建立巨集後，您必須將其指派給配方。透過配方視窗的下拉選單即可輕鬆完成。預設會附著於遊戲內製作筆記視窗的右上角，也可在設定中取消附著。	glossary: macro=巨集
 faece9ce80	Artisan/UI/PluginUI.cs	386	preserve	-	Images/RecipeWindowExample.png			
 46877cfaee	Artisan/UI/PluginUI.cs	390	internal-id	-				
-51de3912b7	Artisan/UI/PluginUI.cs	397	translate	P1	Select a macro you have created from the dropdown box. 		從下拉選單中選擇您建立的巨集。	glossary: macro=巨集
-7e7fb8f8fa	Artisan/UI/PluginUI.cs	398	translate	P1	When you go to craft this item, the suggestions will be replaced by the contents of your macro.		當您開始製作此道具時，技能建議將會改為您巨集的內容。	glossary: macro=巨集
+51de3912b7	Artisan/UI/PluginUI.cs	397	translate	P1	Select a macro you have created from the dropdown box. 	macro=巨集#glossary	從下拉選單中選擇您建立的巨集。	glossary: macro=巨集
+7e7fb8f8fa	Artisan/UI/PluginUI.cs	398	translate	P1	When you go to craft this item, the suggestions will be replaced by the contents of your macro.	macro=巨集#glossary	當您開始製作此道具時，技能建議將會改為您巨集的內容。	glossary: macro=巨集
 e4e008869d	Artisan/UI/PluginUI.cs	402	internal-id	-				
 ceadc9daad	Artisan/UI/PluginUI.cs	404	preserve	-	Endurance	Endurance=體力#Addon:9380:0		Artisan mode name
 e7c67dd5ca	Artisan/UI/PluginUI.cs	408	translate	P1	"Artisan has a mode titled ""Endurance Mode"" which is basically a fancier way of saying ""Auto-repeat mode"" which will continually try to craft the same item for you. "	!Endurance=體力#Addon:9380:0	Artisan 有一個名為「Endurance 模式」的功能，簡單來說就是「自動重複模式」，會持續為您反覆製作同一個道具。	
@@ -1835,12 +1835,12 @@ ffdb8253ea	Artisan/UI/PluginUI.cs	485	translate	P1	In order to use Artisan's man
 4788a10c40	Artisan/UI/PluginUI.cs	500	translate	P1	General Settings	General Settings=基本設定#Addon:7790:0	基本設定	
 7ee265c62a	Artisan/UI/PluginUI.cs	502	translate	P1	Automatic Action Execution Mode		自動執行技能模式	
 92c3726c63	Artisan/UI/PluginUI.cs	507	translate	P1	Automatically use each recommended action.		自動使用每個推薦技能。	
-2910d09a77	Artisan/UI/PluginUI.cs	510	translate	P1	Replicate Macro Delay	!Delay=攻擊間隔#Addon:268:0	模擬巨集延遲	glossary: macro=巨集
+2910d09a77	Artisan/UI/PluginUI.cs	510	translate	P1	Replicate Macro Delay	!Delay=攻擊間隔#Addon:268:0;macro=巨集#glossary	模擬巨集延遲	glossary: macro=巨集
 7794fb363c	Artisan/UI/PluginUI.cs	519	translate	P1	Execution Delay (ms)	!Delay=攻擊間隔#Addon:268:0	執行延遲（ms）	
 3333ba33b0	Artisan/UI/PluginUI.cs	531	translate	P1	Enforce Consumables		強制使用消耗品	
 9503fba5c1	Artisan/UI/PluginUI.cs	536	translate	P1	Artisan will require the configured food, manuals or medicine and refuse to craft if it cannot be found.	Medicine=藥品#ItemUICategory:44:0	Artisan 將要求具備設定的食品、指南或藥品，若找不到則拒絕開始製作。	
 b9512ff684	Artisan/UI/PluginUI.cs	538	translate	P1	Use Consumables for Trial Crafts		練習製作時使用消耗品	
-099a56642e	Artisan/UI/PluginUI.cs	543	translate	P1	Use Consumables for Quick Synth Crafts		簡易製作時使用消耗品	glossary: quick synth=簡易製作
+099a56642e	Artisan/UI/PluginUI.cs	543	translate	P1	Use Consumables for Quick Synth Crafts	quick synth=簡易製作#glossary	簡易製作時使用消耗品	glossary: quick synth=簡易製作
 3ee752f683	Artisan/UI/PluginUI.cs	549	translate	P1	Default Consumables		預設消耗品	
 318bd741e5	Artisan/UI/PluginUI.cs	564	translate	P1	Prioritize NPC repairs above self-repairs	NPC=NPC#glossary	優先向 NPC 修理而非自行修理	
 7ba66755d9	Artisan/UI/PluginUI.cs	569	translate	P1	When repairing, if a repair NPC is nearby it will try to repair with them instead of self-repairs. Will still try to use self-repairs if no NPC is found and you have the required levels to repair.	NPC=NPC#glossary	修理時若附近有修理 NPC，會優先請 NPC 修理而非自行修理。若找不到 NPC 且您的等級足以修理，仍會嘗試自行修理。	
@@ -1858,10 +1858,10 @@ cde949b0b1	Artisan/UI/PluginUI.cs	614	translate	P1	Play Sound After Crafting Has
 1ac0fdb735	Artisan/UI/PluginUI.cs	622	translate	P1	Sound Volume		音效音量	
 641e57854d	Artisan/UI/PluginUI.cs	622	preserve	-	%.2f			
 fa47bc14ad	Artisan/UI/PluginUI.cs	626	translate	P1	Reset Cosmic Exploration Crafting Configs	Cosmic Exploration=宇宙探索#Addon:3849:0;!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	重設宇宙探索製作設定	
-22b050b4a0	Artisan/UI/PluginUI.cs	636	translate	P1	Macro Settings		巨集設定	glossary: macro=巨集
-0e43a79b99	Artisan/UI/PluginUI.cs	638	translate	P1	Skip Macro Steps if Unable To Use Action		無法使用技能時略過巨集步驟	glossary: macro=巨集
-e5a2ca4ff9	Artisan/UI/PluginUI.cs	641	translate	P1	Prevent Artisan from Continuing After Macro Finishes		巨集結束後阻止 Artisan 繼續執行	glossary: macro=巨集
-7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings		Standard Recipe Solver 設定	glossary: solver=求解器
+22b050b4a0	Artisan/UI/PluginUI.cs	636	translate	P1	Macro Settings	macro=巨集#glossary	巨集設定	glossary: macro=巨集
+0e43a79b99	Artisan/UI/PluginUI.cs	638	translate	P1	Skip Macro Steps if Unable To Use Action	macro=巨集#glossary	無法使用技能時略過巨集步驟	glossary: macro=巨集
+e5a2ca4ff9	Artisan/UI/PluginUI.cs	641	translate	P1	Prevent Artisan from Continuing After Macro Finishes	macro=巨集#glossary	巨集結束後阻止 Artisan 繼續執行	glossary: macro=巨集
+7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings	solver=求解器#glossary	Standard Recipe Solver 設定	glossary: solver=求解器
 093fe058ae	Artisan/UI/PluginUI.cs	646	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 6a5f907cb2	Artisan/UI/PluginUI.cs	652	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 89fb94fb43	Artisan/UI/PluginUI.cs	657	translate	P1	These 2 options allow you to make {0} a priority when condition is {1} or {2}.\n\nThis will replace {3} & {4} usage.\n\n{5} will still be used before learning these or under certain circumstances regardless of settings.	Condition=狀態#Addon:215:0	這 2 個選項可讓您在狀態為 {1} 或 {2} 時優先使用 {0}。\n\n這將會取代 {3} 與 {4} 的使用。\n\n無論設定如何，在學會上述技能前或特定情況下仍會使用 {5}。	
@@ -1871,30 +1871,30 @@ c993aa0287	Artisan/UI/PluginUI.cs	664	translate	P1	Max Quality%%	Quality=品質#
 8d6c34e61f	Artisan/UI/PluginUI.cs	665	translate	P1	Once quality has reached the below percentage, Artisan will focus on progress only.	Progress=進展#Addon:213:0	一旦品質達到以下百分比，Artisan 將只專注於進展。	
 3ef38548e0	Artisan/UI/PluginUI.cs	666	internal-id	-				
 46f2a3a90a	Artisan/UI/PluginUI.cs	666	preserve	-	%d%%			
-80e5d631cb	Artisan/UI/PluginUI.cs	672	translate	P1	Collectible Threshold Breakpoint		收藏品品質門檻	glossary: breakpoint=品質門檻
-c286fb5b77	Artisan/UI/PluginUI.cs	673	translate	P1	The solver will stop going for quality once a collectible has hit a certain breakpoint.		當收藏品達到指定的品質門檻後，求解器將停止提升品質。	glossary: solver=求解器; glossary: breakpoint=品質門檻
+80e5d631cb	Artisan/UI/PluginUI.cs	672	translate	P1	Collectible Threshold Breakpoint	breakpoint=品質門檻#glossary	收藏品品質門檻	glossary: breakpoint=品質門檻
+c286fb5b77	Artisan/UI/PluginUI.cs	673	translate	P1	The solver will stop going for quality once a collectible has hit a certain breakpoint.	solver=求解器#glossary;breakpoint=品質門檻#glossary	當收藏品達到指定的品質門檻後，求解器將停止提升品質。	glossary: solver=求解器; glossary: breakpoint=品質門檻
 163b289733	Artisan/UI/PluginUI.cs	675	translate	P1	Minimum		最低	
 ab2f6d3282	Artisan/UI/PluginUI.cs	681	translate	P1	Middle		中等	
 0923c204fe	Artisan/UI/PluginUI.cs	687	translate	P1	Maximum		最高	
 d9fbd1e83e	Artisan/UI/PluginUI.cs	693	translate	P1	Use Quality Starter ({0})	Quality=品質#Addon:216:0	使用品質起手技能（{0}）	
 ca22e42918	Artisan/UI/PluginUI.cs	695	translate	P1	This tends to be more favourable at lower durability crafts.		這通常在耐久較低的製作中較為有利。	
 4720255faf	Artisan/UI/PluginUI.cs	702	translate	P1	{0} - Max {1} stacks		{0} - 最高 {1} 層	
-fa48872791	Artisan/UI/PluginUI.cs	704	translate	P1	Will only use {0} up to the number of {1} stacks. This is useful to tweak conservation of CP.		僅在 {1} 層數達到此上限前使用 {0}。這有助於微調 CP 節省。	
+fa48872791	Artisan/UI/PluginUI.cs	704	translate	P1	Will only use {0} up to the number of {1} stacks. This is useful to tweak conservation of CP.	tweak=調整#glossary	僅在 {1} 層數達到此上限前使用 {0}。這有助於微調 CP 節省。	
 42de4d6416	Artisan/UI/PluginUI.cs	705	internal-id	-				
 d0d5c7b094	Artisan/UI/PluginUI.cs	708	translate	P1	Use Material Miracle when available	Material Miracle=奇蹟之材#Action:41269:0	可用時使用奇蹟之材	
-0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.		這會在增益持續期間將 Standard Recipe Solver 切換為 Expert Solver。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
+0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.	solver=求解器#glossary	這會在增益持續期間將 Standard Recipe Solver 切換為 Expert Solver。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
 1c8b51bc9f	Artisan/UI/PluginUI.cs	712	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
 adf81e6288	Artisan/UI/PluginUI.cs	718	translate	P1	Use more than once per craft.		單次製作中可使用超過一次。	
-8740a8b620	Artisan/UI/PluginUI.cs	726	translate	P1	Expert Recipe Solver Settings	Expert Recipe=高難度配方#Addon:1452:0	高難度配方求解器設定	glossary: solver=求解器
-637f9245a9	Artisan/UI/PluginUI.cs	746	translate	P1	Raphael Solver Settings		Raphael 求解器設定	glossary: solver=求解器
-7754dd9cdf	Artisan/UI/PluginUI.cs	754	translate	P1	Script Solver Settings (Currently Disabled)		腳本求解器設定（目前已停用）	glossary: solver=求解器
+8740a8b620	Artisan/UI/PluginUI.cs	726	translate	P1	Expert Recipe Solver Settings	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器設定	glossary: solver=求解器
+637f9245a9	Artisan/UI/PluginUI.cs	746	translate	P1	Raphael Solver Settings	solver=求解器#glossary	Raphael 求解器設定	glossary: solver=求解器
+7754dd9cdf	Artisan/UI/PluginUI.cs	754	translate	P1	Script Solver Settings (Currently Disabled)	solver=求解器#glossary	腳本求解器設定（目前已停用）	glossary: solver=求解器
 2cc05de992	Artisan/UI/PluginUI.cs	760	translate	P1	UI Settings	UI Settings=介面設定#Addon:7511:0	介面設定	
 207f46c643	Artisan/UI/PluginUI.cs	762	translate	P1	Disable highlighting box		停用高亮框	
 ad9b356dbf	Artisan/UI/PluginUI.cs	767	translate	P1	This is the box that highlights the actions on your hotbars for manual play.		這是在手動操作時用來標示快速鍵上技能的高亮框。	
 f56e9e81f8	Artisan/UI/PluginUI.cs	769	translate	P1	Disable recommendation toasts	toast=快顯通知#glossary	停用推薦快顯通知	
 2a2c3a9fea	Artisan/UI/PluginUI.cs	775	translate	P1	These are the pop-ups whenever a new action is recommended.		這些是每次推薦新技能時顯示的彈出提示。	
 cf4fdf85b2	Artisan/UI/PluginUI.cs	778	translate	P1	Keep Recipe List mini-menu position attached to Recipe List.		讓配方清單迷你選單保持附著於配方清單。	
-94b3acbf95	Artisan/UI/PluginUI.cs	786	translate	P1	Pin mini-menu position		固定迷你選單位置	
+94b3acbf95	Artisan/UI/PluginUI.cs	786	translate	P1	Pin mini-menu position	pin=釘選#glossary	固定迷你選單位置	
 607d632ba3	Artisan/UI/PluginUI.cs	792	translate	P1	Reset Recipe List mini-menu position		重設配方清單迷你選單位置	
 4228474fdd	Artisan/UI/PluginUI.cs	797	translate	P1	Expanded Search Bar Functionality	Expanded=展開#Addon:7644:0	展開搜尋列功能	
 008a110cb4	Artisan/UI/PluginUI.cs	801	translate	P1	Expands the search bar in the recipe menu with instant results and functionality to click to open recipes.		擴充配方選單中的搜尋列，提供即時結果與點擊開啟配方功能。	
@@ -1921,7 +1921,7 @@ cfffb67a36	Artisan/UI/PluginUI.cs	858	translate	P1	Skip items you already have e
 f6cc377497	Artisan/UI/PluginUI.cs	875	translate	P1	Repair at	Repair=修理#Addon:902:0	修理門檻	
 c048c58285	Artisan/UI/PluginUI.cs	877	internal-id	-				
 177bea82a3	Artisan/UI/PluginUI.cs	877	preserve	-	%d%%			
-7a384fea04	Artisan/UI/PluginUI.cs	883	translate	P1	Set new items added to list as quick synth		將新加入清單的項目設為簡易製作	glossary: quick synth=簡易製作
+7a384fea04	Artisan/UI/PluginUI.cs	883	translate	P1	Set new items added to list as quick synth	quick synth=簡易製作#glossary	將新加入清單的項目設為簡易製作	glossary: quick synth=簡易製作
 ab1e7c194e	Artisan/UI/PluginUI.cs	888	translate	P1	"Reset ""Number of Times to Add"" after adding to list."		加入清單後重設「新增次數」。	
 d371e42466	Artisan/UI/PluginUI.cs	892	translate	P1	Times to Add with Context Menu		右鍵選單新增次數	
 071dba1cbc	Artisan/UI/PluginUI.cs	901	translate	P1	Delay Between Crafts	!Delay=攻擊間隔#Addon:268:0	製作間隔延遲	
@@ -1973,7 +1973,7 @@ cf939eb96e	Artisan/UI/QuestHelper.cs	102	translate	P1	Target {0} and do {1}		選
 da27045089	Artisan/UI/QuestHelper.cs	113	translate	P1	Target {0} and do {1}		選取目標 {0} 並執行 {1}	
 5f0ab82469	Artisan/UI/QuestHelper.cs	121	translate	P1	Target {0} and do {1}		選取目標 {0} 並執行 {1}	
 874dcce268	Artisan/UI/RaphaelCacheUI.cs	16	translate	P1	This tab will allow you to view macros in the Raphael integration cache.		此分頁可讓您檢視 Raphael 整合快取中的巨集。	glossary: macro=巨集
-b7576d47e4	Artisan/UI/RaphaelCacheUI.cs	21	translate	P1	Crafting in progress. Macro settings will be unavailable until you stop crafting.	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	正在製作中。在您停止製作前無法使用巨集設定。	glossary: macro=巨集
+b7576d47e4	Artisan/UI/RaphaelCacheUI.cs	21	translate	P1	Crafting in progress. Macro settings will be unavailable until you stop crafting.	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;macro=巨集#glossary	正在製作中。在您停止製作前無法使用巨集設定。	glossary: macro=巨集
 32a86ae675	Artisan/UI/RaphaelCacheUI.cs	26	translate	P1	Old Cache (not in use)		舊快取（未使用）	
 c86b3a7b5e	Artisan/UI/RaphaelCacheUI.cs	29	translate	P1	New Cache		新快取	
 5e9023245b	Artisan/UI/RaphaelCacheUI.cs	32	translate	P1	Search		搜尋	
@@ -2059,11 +2059,11 @@ b534bf44b8	Artisan/UI/SimulatorUI.cs	183	internal-id	-
 d0ecd70264	Artisan/UI/SimulatorUI.cs	198	translate	P1	Please have a gearset selected from above to use this feature.	Gear Set=套裝#Addon:756:0	請先在上方選擇一組套裝以使用此功能。	
 e4dcf2dd24	Artisan/UI/SimulatorUI.cs	209	preserve	-				
 84da1281e6	Artisan/UI/SimulatorUI.cs	212	internal-id	-				
-3d7cb72e57	Artisan/UI/SimulatorUI.cs	237	translate	P1	Macro Name		巨集名稱	glossary: macro=巨集
+3d7cb72e57	Artisan/UI/SimulatorUI.cs	237	translate	P1	Macro Name	macro=巨集#glossary	巨集名稱	glossary: macro=巨集
 d0f3d3b947	Artisan/UI/SimulatorUI.cs	240	internal-id	-				
-7ae7fa565d	Artisan/UI/SimulatorUI.cs	242	translate	P1	Export As Macro		匯出為巨集	glossary: macro=巨集
-014124799d	Artisan/UI/SimulatorUI.cs	246	translate	P0	Please provide a name for the macro		請輸入巨集名稱	glossary: macro=巨集
-ab764742bb	Artisan/UI/SimulatorUI.cs	267	translate	P1	This will also automatically assign the macro to this recipe.		這也會自動將此巨集指派給此配方。	glossary: macro=巨集
+7ae7fa565d	Artisan/UI/SimulatorUI.cs	242	translate	P1	Export As Macro	macro=巨集#glossary	匯出為巨集	glossary: macro=巨集
+014124799d	Artisan/UI/SimulatorUI.cs	246	translate	P0	Please provide a name for the macro	macro=巨集#glossary	請輸入巨集名稱	glossary: macro=巨集
+ab764742bb	Artisan/UI/SimulatorUI.cs	267	translate	P1	This will also automatically assign the macro to this recipe.	macro=巨集#glossary	這也會自動將此巨集指派給此配方。	glossary: macro=巨集
 9e6b95e2ac	Artisan/UI/SimulatorUI.cs	276	translate	P1	Reset		重設	
 c3ccf544a1	Artisan/UI/SimulatorUI.cs	305	preserve	-	{0}. {1}			
 5c6ffbcb0c	Artisan/UI/SimulatorUI.cs	306	preserve	-	P: {0} / {1} ({2}%)			
@@ -2097,7 +2097,7 @@ ff74e367a2	Artisan/UI/SimulatorUI.cs	510	preserve	-
 52b4a05b1d	Artisan/UI/SimulatorUI.cs	522	translate	P0	{0} has failed		{0} 失敗	
 8e1538db13	Artisan/UI/SimulatorUI.cs	527	preserve	-				
 7d41bc23ee	Artisan/UI/SimulatorUI.cs	540	translate	P1	Please have a gearset selected from above to use this feature.	Gear Set=套裝#Addon:756:0	請先在上方選擇一組套裝以使用此功能。	
-27a522f2a3	Artisan/UI/SimulatorUI.cs	552	translate	P1	Run Simulated Solver		執行模擬求解器	glossary: solver=求解器
+27a522f2a3	Artisan/UI/SimulatorUI.cs	552	translate	P1	Run Simulated Solver	solver=求解器#glossary	執行模擬求解器	glossary: solver=求解器
 21dba3d938	Artisan/UI/SimulatorUI.cs	560	translate	P1	Assume Normal Condition only	Condition=狀態#Addon:215:0;Normal=通常#Addon:226:0	假設僅出現通常狀態	
 295837a9f0	Artisan/UI/SimulatorUI.cs	584	preserve	-	{0}. {1}			
 25565f44c7	Artisan/UI/SimulatorUI.cs	585	preserve	-	P: {0} / {1} ({2}%)			
@@ -2121,7 +2121,7 @@ bef989ece8	Artisan/UI/SimulatorUI.cs	653	preserve	-	{0}: {1}
 a67bb63a50	Artisan/UI/SimulatorUI.cs	655	preserve	-	{0}: {1}			
 3ff559ac26	Artisan/UI/SimulatorUI.cs	656	preserve	-	{0}: {1}			
 79aa65f548	Artisan/UI/SimulatorUI.cs	672	preserve	-				
-9c9ebd1c58	Artisan/UI/SimulatorUI.cs	709	translate	P1	Select Solver		選擇求解器	glossary: solver=求解器
+9c9ebd1c58	Artisan/UI/SimulatorUI.cs	709	translate	P1	Select Solver	solver=求解器#glossary	選擇求解器	glossary: solver=求解器
 e00270f981	Artisan/UI/SimulatorUI.cs	712	internal-id	-				
 17df672c2b	Artisan/UI/SimulatorUI.cs	712	preserve	-				
 e6dbadfb43	Artisan/UI/SimulatorUI.cs	712	preserve	-	{0}			
@@ -2199,7 +2199,7 @@ bb21928ba6	Artisan/UI/SimulatorUI.cs	1086	internal-id	-
 f6ee5864b8	Artisan/UI/SimulatorUI.cs	1102	internal-id	-				
 dce4da5c4c	Artisan/UI/SimulatorUI.cs	1103	preserve	-	{0} ({1} {2})			
 51f0bea2b5	Artisan/UI/SimulatorUIVeynVersion.cs	58	translate	P1	Please select a recipe to use simulator		請選擇配方以使用模擬器	
-247cd839cb	Artisan/UI/SimulatorUIVeynVersion.cs	69	translate	P1	Recipe: #{0} {1} '{2}', solver: {3}		配方：#{0} {1}「{2}」，求解器：{3}	glossary: solver=求解器
+247cd839cb	Artisan/UI/SimulatorUIVeynVersion.cs	69	translate	P1	Recipe: #{0} {1} '{2}', solver: {3}	solver=求解器#glossary	配方：#{0} {1}「{2}」，求解器：{3}	glossary: solver=求解器
 15f5307e67	Artisan/UI/SimulatorUIVeynVersion.cs	73	translate	P1	Refresh stats		重新整理屬性	
 fad9080af5	Artisan/UI/SimulatorUIVeynVersion.cs	75	translate	P1	Starting quality percent		初期品質百分比	
 ad582b8cb8	Artisan/UI/SimulatorUIVeynVersion.cs	77	translate	P1	Transition probability to {0}		轉移至 {0} 的機率	
@@ -2226,12 +2226,12 @@ d96b3827b8	Artisan/UI/SimulatorUIVeynVersion.cs	171	internal-id	-	SolveUntil
 a10bcd14f3	Artisan/UI/SimulatorUIVeynVersion.cs	174	translate	P1	Restart with seed:		以種子碼重新開始：	
 0370b1c88b	Artisan/UI/SimulatorUIVeynVersion.cs	179	internal-id	-				
 bfaaf74144	Artisan/UI/SimulatorUIVeynVersion.cs	181	preserve	-	SolveUntil			
-f7226df9ea	Artisan/UI/SimulatorUIVeynVersion.cs	185	translate	P1	Solver error		求解器錯誤	glossary: solver=求解器
+f7226df9ea	Artisan/UI/SimulatorUIVeynVersion.cs	185	translate	P1	Solver error	solver=求解器#glossary	求解器錯誤	glossary: solver=求解器
 cab659ee13	Artisan/UI/SimulatorUIVeynVersion.cs	190	translate	P1	Failure due to durability running out	Failure=失敗#Addon:3204:0	因耐久耗盡而失敗	
 c1f292a540	Artisan/UI/SimulatorUIVeynVersion.cs	195	translate	P1	Failure due to lack of quality	Failure=失敗#Addon:3204:0	因品質不足而失敗	
-fa7aa2030a	Artisan/UI/SimulatorUIVeynVersion.cs	200	translate	P1	Breakpoint 1 success		達成第 1 品質門檻	glossary: breakpoint=品質門檻
-92e305cabe	Artisan/UI/SimulatorUIVeynVersion.cs	205	translate	P1	Breakpoint 2 success		達成第 2 品質門檻	glossary: breakpoint=品質門檻
-08339d445e	Artisan/UI/SimulatorUIVeynVersion.cs	210	translate	P1	Breakpoint 3 success		達成第 3 品質門檻	glossary: breakpoint=品質門檻
+fa7aa2030a	Artisan/UI/SimulatorUIVeynVersion.cs	200	translate	P1	Breakpoint 1 success	breakpoint=品質門檻#glossary	達成第 1 品質門檻	glossary: breakpoint=品質門檻
+92e305cabe	Artisan/UI/SimulatorUIVeynVersion.cs	205	translate	P1	Breakpoint 2 success	breakpoint=品質門檻#glossary	達成第 2 品質門檻	glossary: breakpoint=品質門檻
+08339d445e	Artisan/UI/SimulatorUIVeynVersion.cs	210	translate	P1	Breakpoint 3 success	breakpoint=品質門檻#glossary	達成第 3 品質門檻	glossary: breakpoint=品質門檻
 7e7e521861	Artisan/UI/SimulatorUIVeynVersion.cs	215	translate	P1	Max quality		最高品質	
 612e51dc0e	Artisan/UI/SimulatorUIVeynVersion.cs	220	translate	P1	Success, some quality		成功，部分品質	
 ea49e340e3	Artisan/UI/SimulatorUIVeynVersion.cs	231	translate	P1	Solve next		求解下一步	
@@ -2294,8 +2294,8 @@ c27973dac2	Artisan/UI/Tables/IngredientTable.cs	453	translate	P1	{0:N0} listings
 86a2f9ef43	Artisan/UI/Tables/IngredientTable.cs	460	preserve	-	{0}			
 c6ad5ae46f	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Gather Zone	zone=區域#glossary	有採集區域	
 820592c980	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	No Gather Zone	zone=區域#glossary	無採集區域	
-a65de33f2b	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Timed Node		限時採集點	
-098aa1aa6e	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Non-Timed Node		非限時採集點	
+a65de33f2b	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Timed Node	timed node=限時採集點#glossary	限時採集點	
+098aa1aa6e	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Non-Timed Node	timed node=限時採集點#glossary	非限時採集點	
 c2a2efd7e6	Artisan/UI/Tables/IngredientTable.cs	509	translate	P1	Non-Crystals	Crystals=水晶#Addon:2882:0	非水晶	
 2ee551fdf5	Artisan/UI/Tables/IngredientTable.cs	509	translate	P1	Crystals	Crystals=水晶#Addon:2882:0	水晶	
 262e373088	Artisan/UI/Tables/IngredientTable.cs	580	translate	P1	Missing Items	Items=物品#Addon:3650:0	缺少物品	
