@@ -27,6 +27,14 @@ public class RecipeConfig
     public const uint Default = 0;
     public const uint Disabled = 1;
 
+    // Upstream ec34db6: a solver set through the ChangeSolver IPC with temporary = true; never saved.
+    [NonSerialized]
+    public string TempSolverType = "";
+    [NonSerialized]
+    public int TempSolverFlavour = -1;
+
+    public string CurrentSolverType => TempSolverType != "" ? TempSolverType : SolverType;
+    public int CurrentSolverFlavour => TempSolverFlavour != -1 ? TempSolverFlavour : SolverFlavour;
 
     public string SolverType = ""; // TODO: ideally it should be a Type?, but that causes problems for serialization
     public int SolverFlavour;
