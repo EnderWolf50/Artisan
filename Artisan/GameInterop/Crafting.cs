@@ -265,7 +265,8 @@ public static unsafe class Crafting
 
         if (CurCraft != null)
         {
-            CraftFinished?.Invoke(CurRecipe!.Value, CurCraft, CurStep!, true);
+            if (CurRecipe != null)
+                CraftFinished?.Invoke(CurRecipe!.Value, CurCraft, CurStep!, true);
             _predictedNextStep = null;
             _predictionDeadline = default;
             CurRecipe = null;
