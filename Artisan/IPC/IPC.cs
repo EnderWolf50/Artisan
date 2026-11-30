@@ -54,6 +54,14 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<uint, string, bool, object>("Artisan.ChangeSolver").RegisterAction(ChangeSolver);
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempSolverBackToNormal").RegisterAction(SetTempSolverBackToNormal);
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangeFood").RegisterAction(ChangeFood);
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempFoodBackToNormal").RegisterAction(SetTempFoodBackToNormal);
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangePotion").RegisterAction(ChangePotion);
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempPotionBackToNormal").RegisterAction(SetTempPotionBackToNormal);
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeManual").RegisterAction(ChangeManual);
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempManualBackToNormal").RegisterAction(SetTempManualBackToNormal);
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeSquadronManual").RegisterAction(ChangeSquadronManual);
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempSquadronManualBackToNormal").RegisterAction(SetTempSquadronManualBackToNormal);
         }
 
         internal static void Dispose()
@@ -73,6 +81,14 @@ namespace Artisan.IPC
 
             Svc.PluginInterface.GetIpcProvider<uint, string, bool, object>("Artisan.ChangeSolver").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempSolverBackToNormal").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangeFood").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempFoodBackToNormal").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangePotion").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempPotionBackToNormal").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeManual").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempManualBackToNormal").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeSquadronManual").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempSquadronManualBackToNormal").UnregisterAction();
         }
 
         static bool GetEnduranceStatus()
@@ -191,6 +207,113 @@ namespace Artisan.IPC
             {
                 config.TempSolverFlavour = -1;
                 config.TempSolverType = "";
+            }
+        }
+
+        // Upstream c95b319: temporary or saved consumables for a recipe, as ICE 1.0.0.7 sets them. The IDs are item IDs.
+        public static void ChangeFood(uint recipeId, uint FoodId, bool HighQuality, bool temporary)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (temporary)
+            {
+                config.TempRequiredFood = FoodId;
+                config.TempFoodHQ = HighQuality;
+                P.Config.RecipeConfigs[recipeId] = config;
+            }
+            else
+            {
+                config.requiredFood = FoodId;
+                config.requiredFoodHQ = HighQuality;
+                P.Config.RecipeConfigs[recipeId] = config;
+                P.Config.Save();
+            }
+        }
+
+        public static void ChangePotion(uint recipeId, uint PotionId, bool HighQuality, bool temporary)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (temporary)
+            {
+                config.TempRequiredPotion = PotionId;
+                config.TempPotionHQ = HighQuality;
+                P.Config.RecipeConfigs[recipeId] = config;
+            }
+            else
+            {
+                config.requiredPotion = PotionId;
+                config.requiredPotionHQ = HighQuality;
+                P.Config.RecipeConfigs[recipeId] = config;
+                P.Config.Save();
+            }
+        }
+
+        public static void ChangeManual(uint recipeId, uint ManualId, bool temporary)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (temporary)
+            {
+                config.TempRequiredManual = ManualId;
+                P.Config.RecipeConfigs[recipeId] = config;
+            }
+            else
+            {
+                config.requiredManual = ManualId;
+                P.Config.RecipeConfigs[recipeId] = config;
+                P.Config.Save();
+            }
+        }
+
+        public static void ChangeSquadronManual(uint recipeId, uint SquadronManualId, bool temporary)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (temporary)
+            {
+                config.TempRequiredSquadronManual = SquadronManualId;
+                P.Config.RecipeConfigs[recipeId] = config;
+            }
+            else
+            {
+                config.requiredSquadronManual = SquadronManualId;
+                P.Config.RecipeConfigs[recipeId] = config;
+                P.Config.Save();
+            }
+        }
+
+        public static void SetTempFoodBackToNormal(uint recipeId)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (config.TempRequiredFood != 0)
+            {
+                config.TempRequiredFood = 0;
+                config.TempFoodHQ = true;
+            }
+        }
+
+        public static void SetTempPotionBackToNormal(uint recipeId)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (config.TempRequiredPotion != 0)
+            {
+                config.TempRequiredPotion = 0;
+                config.TempPotionHQ = true;
+            }
+        }
+
+        public static void SetTempManualBackToNormal(uint recipeId)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (config.TempRequiredManual != 0)
+            {
+                config.TempRequiredManual = 0;
+            }
+        }
+
+        public static void SetTempSquadronManualBackToNormal(uint recipeId)
+        {
+            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
+            if (config.TempRequiredSquadronManual != 0)
+            {
+                config.TempRequiredSquadronManual = 0;
             }
         }
 
