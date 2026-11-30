@@ -13,7 +13,7 @@ namespace Artisan.UI
 {
     internal class QuestHelper : Window
     {
-        public QuestHelper() : base("Quest Helper###QuestHelper", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar)
+        public QuestHelper() : base(Loc.T("Quest Helper###QuestHelper"), ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar)
         {
             IsOpen = true;
             ShowCloseButton = false;
@@ -50,7 +50,7 @@ namespace Artisan.UI
             bool hasIngredientsAny = QuestList.HasIngredientsForAny();
             if (hasIngredientsAny)
             {
-                ImGui.Text($"Quest Helper (click to open recipe)");
+                ImGui.Text(Loc.T("Quest Helper (click to open recipe)"));
                 foreach (var quest in QuestList.Quests)
                 {
                     if (QuestList.IsOnQuest((ushort)quest.Key))
@@ -76,13 +76,13 @@ namespace Artisan.UI
             bool isOnSayQuest = QuestList.IsOnSayQuest();
             if (isOnSayQuest)
             {
-                ImGui.Text($"Quest Helper (click to say)");
+                ImGui.Text(Loc.T("Quest Helper (click to say)"));
                 foreach (var quest in QuestManager.Instance()->DailyQuests)
                 {
                     string message = QuestList.GetSayQuestString(quest.QuestId);
                     if (message != "")
                     {
-                        if (ImGui.Button($@"Say ""{message}"""))
+                        if (ImGui.Button(Loc.F("Say \"{0}\"", message)))
                         {
                             CommandProcessor.ExecuteThrottled($"/say {message}");
                         }
@@ -92,14 +92,14 @@ namespace Artisan.UI
             bool isOnEmoteQuest = QuestList.IsOnEmoteQuest();
             if (isOnEmoteQuest)
             {
-                ImGui.Text("Quest Helper (click to target and emote)");
+                ImGui.Text(Loc.T("Quest Helper (click to target and emote)"));
                 foreach (var quest in QuestManager.Instance()->DailyQuests)
                 {
                     if (quest.IsCompleted) continue;
 
                     if (QuestList.EmoteQuests.TryGetValue(quest.QuestId, out var data))
                     {
-                        if (ImGui.Button($@"Target {LuminaSheets.ENPCResidentSheet[data.NPCDataId].Singular.GetText()} and do {data.Emote}"))
+                        if (ImGui.Button(Loc.F("Target {0} and do {1}", LuminaSheets.ENPCResidentSheet[data.NPCDataId].Singular.GetText(), data.Emote)))
                         {
                             QuestList.DoEmoteQuest(quest.QuestId);
                         }
@@ -110,7 +110,7 @@ namespace Artisan.UI
                         {
                             if (QuestList.EmoteQuests.TryGetValue(9998, out var npc1))
                             {
-                                if (ImGui.Button($@"Target {LuminaSheets.ENPCResidentSheet[npc1.NPCDataId].Singular.GetText()} and do {npc1.Emote}"))
+                                if (ImGui.Button(Loc.F("Target {0} and do {1}", LuminaSheets.ENPCResidentSheet[npc1.NPCDataId].Singular.GetText(), npc1.Emote)))
                                 {
                                     QuestList.DoEmoteQuest(9998);
                                 }
@@ -118,7 +118,7 @@ namespace Artisan.UI
 
                             if (QuestList.EmoteQuests.TryGetValue(9999, out var npc2))
                             {
-                                if (ImGui.Button($@"Target {LuminaSheets.ENPCResidentSheet[npc2.NPCDataId].Singular.GetText()} and do {npc2.Emote}"))
+                                if (ImGui.Button(Loc.F("Target {0} and do {1}", LuminaSheets.ENPCResidentSheet[npc2.NPCDataId].Singular.GetText(), npc2.Emote)))
                                 {
                                     QuestList.DoEmoteQuest(9999);
                                 }

@@ -45,6 +45,7 @@ public unsafe class Artisan : IDalamudPlugin
     public Artisan(IDalamudPluginInterface pluginInterface)
     {
         ECommonsMain.Init(pluginInterface, this, Module.All);
+        Loc.Init(pluginInterface);
         PunishLibMain.Init(pluginInterface, "Artisan", new AboutPlugin() { Sponsor = "https://ko-fi.com/taurenkey" });
         P = this;
 
@@ -66,18 +67,18 @@ public unsafe class Artisan : IDalamudPlugin
 
         Svc.Commands.AddHandler(commandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Opens the Artisan menu.\n" +
-            "/artisan lists → Open Lists.\n" +
-            "/artisan lists <ID> → Opens specific list by ID.\n" +
-            "/artisan lists <ID> start → Starts specific list by ID.\n" +
-            "/artisan macros → Open Macros.\n" +
-            "/artisan macros <ID> → Opens specific macro by ID.\n" +
-            "/artisan endurance → Open Endurance.\n" +
-            "/artisan endurance start|stop → Starts or stops endurance mode.\n" +
-            "/artisan settings → Open Settings.\n" +
-            "/artisan workshops → Open FC Workshops.\n" +
-            "/artisan builder → Open List Builder.\n" +
-            "/artisan automode → Toggles Automatic Action Execution Mode on/off.",
+            HelpMessage = Loc.T("Opens the Artisan menu.\n") +
+            Loc.T("/artisan lists → Open Lists.\n") +
+            Loc.T("/artisan lists <ID> → Opens specific list by ID.\n") +
+            Loc.T("/artisan lists <ID> start → Starts specific list by ID.\n") +
+            Loc.T("/artisan macros → Open Macros.\n") +
+            Loc.T("/artisan macros <ID> → Opens specific macro by ID.\n") +
+            Loc.T("/artisan endurance → Open Endurance.\n") +
+            Loc.T("/artisan endurance start|stop → Starts or stops endurance mode.\n") +
+            Loc.T("/artisan settings → Open Settings.\n") +
+            Loc.T("/artisan workshops → Open FC Workshops.\n") +
+            Loc.T("/artisan builder → Open List Builder.\n") +
+            Loc.T("/artisan automode → Toggles Automatic Action Execution Mode on/off."),
             ShowInHelp = true,
         });
 
@@ -252,6 +253,7 @@ public unsafe class Artisan : IDalamudPlugin
             IPC.IPC.Dispose();
         }
         ECommonsMain.Dispose();
+        Loc.Dispose();
         P = null!;
     }
 
@@ -300,19 +302,19 @@ public unsafe class Artisan : IDalamudPlugin
                         }
                         else
                         {
-                            DuoLog.Error("List ID does not exist.");
+                            DuoLog.Error(Loc.T("List ID does not exist."));
                             return;
                         }
                     }
                     else
                     {
-                        DuoLog.Error("Unable to parse ID as a number.");
+                        DuoLog.Error(Loc.T("Unable to parse ID as a number."));
                         return;
                     }
                 }
                 else
                 {
-                    DuoLog.Error("Unable to open list whilst processing.");
+                    DuoLog.Error(Loc.T("Unable to open list whilst processing."));
                     return;
                 }
             }
@@ -331,19 +333,19 @@ public unsafe class Artisan : IDalamudPlugin
                         }
                         else
                         {
-                            DuoLog.Error("Macro ID does not exist.");
+                            DuoLog.Error(Loc.T("Macro ID does not exist."));
                             return;
                         }
                     }
                     else
                     {
-                        DuoLog.Error("Unable to parse ID as a number.");
+                        DuoLog.Error(Loc.T("Unable to parse ID as a number."));
                         return;
                     }
                 }
                 else
                 {
-                    DuoLog.Error("Unable to open edit macros whilst crafting.");
+                    DuoLog.Error(Loc.T("Unable to open edit macros whilst crafting."));
                     return;
                 }
             }
@@ -354,17 +356,17 @@ public unsafe class Artisan : IDalamudPlugin
                 {
                     if (CraftingListUI.Processing)
                     {
-                        DuoLog.Error("Cannot start endurance whilst processing a list.");
+                        DuoLog.Error(Loc.T("Cannot start endurance whilst processing a list."));
                         return;
                     }
                     if (Endurance.RecipeID == 0)
                     {
-                        DuoLog.Error("Cannot start endurance without setting a recipe.");
+                        DuoLog.Error(Loc.T("Cannot start endurance without setting a recipe."));
                         return;
                     }
                     if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID))
                     {
-                        DuoLog.Error("Cannot start endurance as you do not possess all ingredients for your recipe in your inventory.");
+                        DuoLog.Error(Loc.T("Cannot start endurance as you do not possess all ingredients for your recipe in your inventory."));
                         return;
                     }
 
@@ -379,7 +381,7 @@ public unsafe class Artisan : IDalamudPlugin
                 {
                     if (!Endurance.Enable)
                     {
-                        DuoLog.Error("Endurance is not running so cannot be stopped.");
+                        DuoLog.Error(Loc.T("Endurance is not running so cannot be stopped."));
                         return;
                     }
                     if (Endurance.Enable)

@@ -72,7 +72,7 @@ namespace Artisan.RawInformation
                     }
                     catch (Exception ex)
                     {
-                        Svc.Chat.PrintError($"Unable to detrermine Dalamud staging due to file being config being unreadable.");
+                        Svc.Chat.PrintError(Loc.T("Unable to detrermine Dalamud staging due to file being config being unreadable."));
                         StagingChecked = true;
                         IsStaging = false;
                         return false;

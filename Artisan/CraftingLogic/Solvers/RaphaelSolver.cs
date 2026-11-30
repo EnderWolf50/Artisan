@@ -334,7 +334,7 @@ namespace Artisan.CraftingLogic.Solvers
                     {
                         if (liveStats)
                         {
-                            ImGuiEx.TextCentered($"Raphael Solution Has Been Generated. (Click to Switch)");
+                            ImGuiEx.TextCentered(Loc.T("Raphael Solution Has Been Generated. (Click to Switch)"));
                             if (ImGui.IsItemClicked())
                             {
                                 config.SolverType = opt?.Def.GetType().FullName!;
@@ -344,41 +344,41 @@ namespace Artisan.CraftingLogic.Solvers
                         }
                         else
                         {
-                            ImGuiEx.TextCentered($"Raphael Solution Has Been Generated.");
+                            ImGuiEx.TextCentered(Loc.T("Raphael Solution Has Been Generated."));
                         }
                     }
                     else
                     {
-                        ImGuiEx.TextCentered($"Solution Key: {key}");
+                        ImGuiEx.TextCentered(Loc.F("Solution Key: {0}", key));
                         var playerIsJob = Player.JobId == craft.Recipe.CraftType.RowId + 8;
                         var parts = KeyParts(key);
                         if (!playerIsJob)
-                            ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"Not currently job.");
+                            ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("Not currently job."));
                         else
                         {
                             if (curStats.Craftsmanship == craft.StatCraftsmanship)
-                                ImGuiEx.TextCentered(ImGuiColors.HealerGreen, $"Craftsmanship meets solution requirement: {parts.Crafts}.");
+                                ImGuiEx.TextCentered(ImGuiColors.HealerGreen, Loc.F("Craftsmanship meets solution requirement: {0}.", parts.Crafts));
                             else
                             {
-                                ImGuiEx.TextCentered(ImGuiColors.DPSRed, $"There is a craftsmanship difference between the solution ({craft.StatCraftsmanship}) and current ({curStats.Craftsmanship}).\nRaphael won't be used until this is resolved.");
+                                ImGuiEx.TextCentered(ImGuiColors.DPSRed, Loc.F("There is a craftsmanship difference between the solution ({0}) and current ({1}).\nRaphael won't be used until this is resolved.", craft.StatCraftsmanship, curStats.Craftsmanship));
                                 var foodIsCrafts = ConsumableChecker.GetItemConsumableProperties(LuminaSheets.ItemSheet[config.RequiredFood], false)?.Params.Any(x => x.BaseParam.RowId is 70);
                                 if (foodIsCrafts == true)
-                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"(Set food is craftsmanship food, this issue will likely be resolved once the buff is applied)");
+                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("(Set food is craftsmanship food, this issue will likely be resolved once the buff is applied)"));
 
                                 var potIsCrafts = ConsumableChecker.GetItemConsumableProperties(LuminaSheets.ItemSheet[config.RequiredPotion], false)?.Params.Any(x => x.BaseParam.RowId is 70);
                                 if (potIsCrafts == true)
-                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"(Set potion is craftsmanship potion, this issue will likely be resolved once the buff is applied)");
+                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("(Set potion is craftsmanship potion, this issue will likely be resolved once the buff is applied)"));
 
                                 if ((foodIsCrafts == null || foodIsCrafts == false) && (potIsCrafts == null || potIsCrafts == false))
-                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"(You currently have a Well Fed/Medicated buff granting you craftsmanship\n that is not set as your food/potion, removing the buff(s) may resolve this)");
+                                    ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("(You currently have a Well Fed/Medicated buff granting you craftsmanship\n that is not set as your food/potion, removing the buff(s) may resolve this)"));
 
                                 var diffPos = Math.Abs(craft.StatCraftsmanship - curStats.Craftsmanship);
                                 var diffAct = (craft.StatCraftsmanship - curStats.Craftsmanship);
                                 if (diffPos % 5 == 0)
                                     if (diffAct > 0)
-                                        ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"(This solution may have been generated with a Free Company Craftsmanship buff which you no longer have)");
+                                        ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("(This solution may have been generated with a Free Company Craftsmanship buff which you no longer have)"));
                                     else
-                                        ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"(You may have a Free Company Craftsmanship buff that was not active when this solution was generated)");
+                                        ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.T("(You may have a Free Company Craftsmanship buff that was not active when this solution was generated)"));
                             }
                         }
 
@@ -386,7 +386,7 @@ namespace Artisan.CraftingLogic.Solvers
                 }
                 else
                 {
-                    ImGuiEx.TextCentered(ImGuiColors.DalamudRed, "No Raphael Solution Generated.");
+                    ImGuiEx.TextCentered(ImGuiColors.DalamudRed, Loc.T("No Raphael Solution Generated."));
                     if (P.Config.RaphaelSolverConfig.AutoGenerate && CraftingProcessor.GetAvailableSolversForRecipe(craft, true).Any() && (!craft.CraftExpert || (craft.CraftExpert && P.Config.RaphaelSolverConfig.GenerateOnExperts)))
                     {
                         if (liveStats && Player.JobId == craft.Recipe.CraftType.RowId + 8)
@@ -395,7 +395,7 @@ namespace Artisan.CraftingLogic.Solvers
                         }
                         else
                         {
-                            ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, $"Raphael solution will auto-generate when current job is {Svc.Data.GetExcelSheet<ClassJob>().GetRow(craft.Recipe.CraftType.RowId + 8).Abbreviation}.");
+                            ImGuiEx.TextCentered(ImGuiColors.DalamudOrange, Loc.F("Raphael solution will auto-generate when current job is {0}.", Svc.Data.GetExcelSheet<ClassJob>().GetRow(craft.Recipe.CraftType.RowId + 8).Abbreviation));
                         }
                     }
                 }
@@ -409,13 +409,13 @@ namespace Artisan.CraftingLogic.Solvers
                     ImGui.BeginDisabled();
 
                 if (P.Config.RaphaelSolverConfig.AllowEnsureReliability)
-                    raphChanges |= ImGui.Checkbox($"Ensure reliability##{key}Reliability", ref TempConfigs[key].EnsureReliability);
+                    raphChanges |= ImGui.Checkbox(Loc.F("Ensure reliability##{0}Reliability", key), ref TempConfigs[key].EnsureReliability);
                 if (P.Config.RaphaelSolverConfig.AllowBackloadProgress)
-                    raphChanges |= ImGui.Checkbox($"Backload progress##{key}Progress", ref TempConfigs[key].BackloadProgress);
+                    raphChanges |= ImGui.Checkbox(Loc.F("Backload progress##{0}Progress", key), ref TempConfigs[key].BackloadProgress);
                 if (P.Config.RaphaelSolverConfig.ShowSpecialistSettings && craft.Specialist)
-                    raphChanges |= ImGui.Checkbox($"Allow heart and soul usage##{key}HS", ref TempConfigs[key].HeartAndSoul);
+                    raphChanges |= ImGui.Checkbox(Loc.F("Allow heart and soul usage##{0}HS", key), ref TempConfigs[key].HeartAndSoul);
                 if (P.Config.RaphaelSolverConfig.ShowSpecialistSettings && craft.Specialist)
-                    raphChanges |= ImGui.Checkbox($"Allow quick innovation usage##{key}QI", ref TempConfigs[key].QuickInno);
+                    raphChanges |= ImGui.Checkbox(Loc.F("Allow quick innovation usage##{0}QI", key), ref TempConfigs[key].QuickInno);
 
                 changed |= raphChanges;
 
@@ -424,14 +424,14 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (!inProgress)
                 {
-                    if (ImGui.Button("Build Raphael Solution", new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
+                    if (ImGui.Button(Loc.T("Build Raphael Solution"), new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
                     {
                         Build(craft, TempConfigs[key]);
                     }
                 }
                 else
                 {
-                    if (ImGui.Button("Cancel Raphael Generation", new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
+                    if (ImGui.Button(Loc.T("Cancel Raphael Generation"), new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
                     {
                         Tasks.TryRemove(key, out var task);
                         task.Item1.Cancel();
@@ -441,13 +441,13 @@ namespace Artisan.CraftingLogic.Solvers
                 if (TempConfigs[key].EnsureReliability && ImGui.IsItemHovered())
                 {
                     ImGui.BeginTooltip();
-                    ImGui.Text("Ensuring quality is enabled, no support shall be provided when its enabled\nDue to problems that can be caused.");
+                    ImGui.Text(Loc.T("Ensuring quality is enabled, no support shall be provided when its enabled\nDue to problems that can be caused."));
                     ImGui.EndTooltip();
                 }
 
                 if (TempConfigs[key].HeartAndSoul || TempConfigs[key].QuickInno)
                 {
-                    ImGui.Text("Specialist actions are enabled, this can slow down the solver a lot.");
+                    ImGui.Text(Loc.T("Specialist actions are enabled, this can slow down the solver a lot."));
                 }
 
                 if (inProgress)
@@ -479,44 +479,44 @@ namespace Artisan.CraftingLogic.Solvers
             bool changed = false;
 
             ImGui.Indent();
-            ImGui.TextWrapped($"Raphael settings can change the performance and system memory consumption. If you have low amounts of RAM try not to change settings, recommended minimum amount of RAM free is 2GB");
+            ImGui.TextWrapped(Loc.T("Raphael settings can change the performance and system memory consumption. If you have low amounts of RAM try not to change settings, recommended minimum amount of RAM free is 2GB"));
 
-            if (ImGui.SliderInt("Maximum Threads", ref MaximumThreads, 0, Environment.ProcessorCount))
+            if (ImGui.SliderInt(Loc.T("Maximum Threads"), ref MaximumThreads, 0, Environment.ProcessorCount))
             {
                 P.Config.Save();
             }
-            ImGuiEx.TextWrapped("By default uses all it can, but on lower end machines you might need to use less cpu at the cost of speed. (0 = everything)");
+            ImGuiEx.TextWrapped(Loc.T("By default uses all it can, but on lower end machines you might need to use less cpu at the cost of speed. (0 = everything)"));
 
-            changed |= ImGui.Checkbox("Ensure 100% reliability in macro generation", ref AllowEnsureReliability);
+            changed |= ImGui.Checkbox(Loc.T("Ensure 100% reliability in macro generation"), ref AllowEnsureReliability);
             ImGui.PushTextWrapPos(0);
-            ImGui.TextColored(new System.Numerics.Vector4(255, 0, 0, 1), "Ensuring reliability may not always work and is very CPU and RAM intensive, suggested RAM at least 16GB+ spare. NO SUPPORT SHALL BE GIVEN IF YOU HAVE THIS ON");
+            ImGui.TextColored(new System.Numerics.Vector4(255, 0, 0, 1), Loc.T("Ensuring reliability may not always work and is very CPU and RAM intensive, suggested RAM at least 16GB+ spare. NO SUPPORT SHALL BE GIVEN IF YOU HAVE THIS ON"));
             ImGui.PopTextWrapPos();
-            changed |= ImGui.Checkbox("Allow backloading of progress in macro generation", ref AllowBackloadProgress);
-            changed |= ImGui.Checkbox("Show specialist options when available", ref ShowSpecialistSettings);
-            changed |= ImGui.Checkbox($"Automatically generate a solution if a valid one hasn't been created.", ref AutoGenerate);
+            changed |= ImGui.Checkbox(Loc.T("Allow backloading of progress in macro generation"), ref AllowBackloadProgress);
+            changed |= ImGui.Checkbox(Loc.T("Show specialist options when available"), ref ShowSpecialistSettings);
+            changed |= ImGui.Checkbox(Loc.T("Automatically generate a solution if a valid one hasn't been created."), ref AutoGenerate);
 
             if (AutoGenerate)
             {
                 ImGui.Indent();
-                changed |= ImGui.Checkbox($"Generate on Expert Recipes", ref GenerateOnExperts);
+                changed |= ImGui.Checkbox(Loc.T("Generate on Expert Recipes"), ref GenerateOnExperts);
                 ImGui.Unindent();
             }
 
-            changed |= ImGui.Checkbox($"Automatically switch to the Raphael Solver once a solution has been created.", ref AutoSwitch);
+            changed |= ImGui.Checkbox(Loc.T("Automatically switch to the Raphael Solver once a solution has been created."), ref AutoSwitch);
 
             if (AutoSwitch)
             {
                 ImGui.Indent();
-                changed |= ImGui.Checkbox($"Apply to all valid crafts", ref AutoSwitchOnAll);
-                changed |= ImGui.Checkbox("Apply over crafts that already have a macro assigned to them", ref AutoSwitchOverManual);
+                changed |= ImGui.Checkbox(Loc.T("Apply to all valid crafts"), ref AutoSwitchOnAll);
+                changed |= ImGui.Checkbox(Loc.T("Apply over crafts that already have a macro assigned to them"), ref AutoSwitchOverManual);
                 ImGui.Unindent();
             }
 
-            changed |= ImGui.SliderInt("Timeout solution generation", ref TimeOutMins, 1, 15);
+            changed |= ImGui.SliderInt(Loc.T("Timeout solution generation"), ref TimeOutMins, 1, 15);
 
-            ImGuiComponents.HelpMarker($"If a solution takes longer than this many minutes to generate, it will cancel the generation task.");
+            ImGuiComponents.HelpMarker(Loc.T("If a solution takes longer than this many minutes to generate, it will cancel the generation task."));
 
-            if (ImGui.Button($"Clear raphael macro cache (Currently {P.Config.RaphaelSolverCacheV3.Count} stored)"))
+            if (ImGui.Button(Loc.F("Clear raphael macro cache (Currently {0} stored)", P.Config.RaphaelSolverCacheV3.Count)))
             {
                 P.Config.RaphaelSolverCacheV3.Clear();
                 changed |= true;

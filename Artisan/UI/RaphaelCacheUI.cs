@@ -13,30 +13,30 @@ namespace Artisan.UI
         private static bool _oldVersion = false;
         internal static void Draw()
         {
-            ImGui.TextWrapped("This tab will allow you to view macros in the Raphael integration cache.");
+            ImGui.TextWrapped(Loc.T("This tab will allow you to view macros in the Raphael integration cache."));
             ImGui.Separator();
 
             if (Svc.ClientState.IsLoggedIn && Crafting.CurState is not Crafting.State.IdleNormal and not Crafting.State.IdleBetween)
             {
-                ImGui.Text($"Crafting in progress. Macro settings will be unavailable until you stop crafting.");
+                ImGui.Text(Loc.T("Crafting in progress. Macro settings will be unavailable until you stop crafting."));
                 return;
             }
             ImGui.Spacing();
 
-            if (ImGui.RadioButton("Old Cache (not in use)", _oldVersion))
+            if (ImGui.RadioButton(Loc.T("Old Cache (not in use)"), _oldVersion))
                 _oldVersion = true;
             ImGui.SameLine();
-            if (ImGui.RadioButton("New Cache", !_oldVersion))
+            if (ImGui.RadioButton(Loc.T("New Cache"), !_oldVersion))
                 _oldVersion = false;
 
-            ImGui.InputText($"Search", ref _search, 300);
+            ImGui.InputText(Loc.T("Search"), ref _search, 300);
 
             if (!_oldVersion)
             {
 
                 if (ImGui.BeginChild("##selector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 32f.Scale()), true))
                 {
-                    ImGuiEx.TextUnderlined($"Level/Progress/Quality/Durability-Craftsmanship/Control/CP-Type/Initial Quality");
+                    ImGuiEx.TextUnderlined(Loc.T("Level/Progress/Quality/Durability-Craftsmanship/Control/CP-Type/Initial Quality"));
                     foreach (var key in P.Config.RaphaelSolverCacheV3.Keys)
                     {
                         var m = P.Config.RaphaelSolverCacheV3[key];
@@ -58,7 +58,7 @@ namespace Artisan.UI
 
                 if (ImGui.BeginChild("##selector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 32f.Scale()), true))
                 {
-                    ImGuiEx.TextUnderlined($"Level/Progress/Quality/Durability-Craftsmanship/Control/CP-Type");
+                    ImGuiEx.TextUnderlined(Loc.T("Level/Progress/Quality/Durability-Craftsmanship/Control/CP-Type"));
                     foreach (var key in P.Config.RaphaelSolverCacheV2.Keys)
                     {
                         var m = P.Config.RaphaelSolverCacheV2[key];
@@ -76,7 +76,7 @@ namespace Artisan.UI
 
             }
 
-            if (ImGui.Button("Clear This Raphael Cache (Hold Ctrl)", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y)) && ImGui.GetIO().KeyCtrl)
+            if (ImGui.Button(Loc.T("Clear This Raphael Cache (Hold Ctrl)"), new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y)) && ImGui.GetIO().KeyCtrl)
             {
                 if (_oldVersion)
                     P.Config.RaphaelSolverCacheV2.Clear();

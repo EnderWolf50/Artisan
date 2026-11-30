@@ -8,7 +8,7 @@ namespace Artisan.CraftingLogic.Solvers
 {
     public class StandardSolverDefinition : ISolverDefinition
     {
-        public string MouseoverDescription { get; set; } = "This is the normal recipe solver.";
+        public string MouseoverDescription { get; set; } = Loc.T("This is the normal recipe solver.");
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {

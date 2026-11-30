@@ -44,15 +44,15 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.Checkbox("Debug logging", ref Debug);
-                if (ImGui.CollapsingHeader("Crafter's food"))
+                ImGui.Checkbox(Loc.T("Debug logging"), ref Debug);
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's food")))
                 {
                     foreach (var x in ConsumableChecker.GetFood())
                     {
                         ImGuiEx.Text($"{x.Id}: {x.Name}");
                     }
                 }
-                if (ImGui.CollapsingHeader("Crafter's food in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's food in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetFood(true))
                     {
@@ -62,7 +62,7 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Crafter's HQ food in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's HQ food in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetFood(true, true))
                     {
@@ -72,14 +72,14 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Crafter's pots"))
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's pots")))
                 {
                     foreach (var x in ConsumableChecker.GetPots())
                     {
                         ImGuiEx.Text($"{x.Id}: {x.Name}");
                     }
                 }
-                if (ImGui.CollapsingHeader("Crafter's pots in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's pots in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetPots(true))
                     {
@@ -89,7 +89,7 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Crafter's HQ pots in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("Crafter's HQ pots in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetPots(true, true))
                     {
@@ -99,14 +99,14 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Manuals"))
+                if (ImGui.CollapsingHeader(Loc.T("Manuals")))
                 {
                     foreach (var x in ConsumableChecker.GetManuals())
                     {
                         ImGuiEx.Text($"{x.Id}: {x.Name}");
                     }
                 }
-                if (ImGui.CollapsingHeader("Manuals in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("Manuals in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetManuals(true))
                     {
@@ -116,14 +116,14 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Squadron Manuals"))
+                if (ImGui.CollapsingHeader(Loc.T("Squadron Manuals")))
                 {
                     foreach (var x in ConsumableChecker.GetSquadronManuals())
                     {
                         ImGuiEx.Text($"{x.Id}: {x.Name}");
                     }
                 }
-                if (ImGui.CollapsingHeader("SquadronManuals in inventory"))
+                if (ImGui.CollapsingHeader(Loc.T("SquadronManuals in inventory")))
                 {
                     foreach (var x in ConsumableChecker.GetSquadronManuals(true))
                     {
@@ -133,9 +133,9 @@ namespace Artisan.UI
                         }
                     }
                 }
-                if (ImGui.CollapsingHeader("Recipe Configs"))
+                if (ImGui.CollapsingHeader(Loc.T("Recipe Configs")))
                 {
-                    if (ImGui.Button("Clear (Hold Ctrl)") && ImGui.GetIO().KeyCtrl)
+                    if (ImGui.Button(Loc.T("Clear (Hold Ctrl)")) && ImGui.GetIO().KeyCtrl)
                     {
                         P.Config.RecipeConfigs.Clear();
                         P.Config.Save();
@@ -143,15 +143,15 @@ namespace Artisan.UI
                     ImGui.BeginTable("DebugeRcipeConfigs", 9);
                     ImGui.TableHeader("DebugRecipeConfigs");
                     ImGui.TableNextColumn();
-                    ImGui.Text("Item");
+                    ImGui.Text(Loc.T("Item"));
                     ImGui.TableNextColumn();
                     ImGui.Text("requiredFood");
                     ImGui.TableNextColumn();
-                    ImGui.Text("HQ?");
+                    ImGui.Text(Loc.T("HQ?"));
                     ImGui.TableNextColumn();
                     ImGui.Text("requiredPotion");
                     ImGui.TableNextColumn();
-                    ImGui.Text("HQ?");
+                    ImGui.Text(Loc.T("HQ?"));
                     ImGui.TableNextColumn();
                     ImGui.Text("requiredManual");
                     ImGui.TableNextColumn();
@@ -186,122 +186,122 @@ namespace Artisan.UI
                     }
                     ImGui.EndTable();
                 }
-                if (ImGui.CollapsingHeader("Base Stats"))
+                if (ImGui.CollapsingHeader(Loc.T("Base Stats")))
                 {
                     ImGui.Text($"{CharacterStats.GetCurrentStats()}");
                 }
 
-                if (ImGui.CollapsingHeader("Crafting Stats") && Crafting.CurCraft != null && Crafting.CurStep != null)
+                if (ImGui.CollapsingHeader(Loc.T("Crafting Stats")) && Crafting.CurCraft != null && Crafting.CurStep != null)
                 {
-                    ImGui.Text($"Control: {Crafting.CurCraft.StatControl}");
-                    ImGui.Text($"Craftsmanship: {Crafting.CurCraft.StatCraftsmanship}");
-                    ImGui.Text($"Current Durability: {Crafting.CurStep.Durability}");
-                    ImGui.Text($"Max Durability: {Crafting.CurCraft.CraftDurability}");
-                    ImGui.Text($"Current Progress: {Crafting.CurStep.Progress}");
-                    ImGui.Text($"Max Progress: {Crafting.CurCraft.CraftProgress}");
-                    ImGui.Text($"Current Quality: {Crafting.CurStep.Quality}");
-                    ImGui.Text($"Max Quality: {Crafting.CurCraft.CraftQualityMax}");
-                    ImGui.Text($"Quality Percent: {Calculations.GetHQChance(Crafting.CurStep.Quality * 100.0 / Crafting.CurCraft.CraftQualityMax)}");
-                    ImGui.Text($"Item name: {Crafting.CurRecipe?.ItemResult.Value.Name.ToDalamudString()}");
-                    ImGui.Text($"Current Condition: {Crafting.CurStep.Condition}");
-                    ImGui.Text($"Current Step: {Crafting.CurStep.Index}");
-                    ImGui.Text($"Quick Synth: {Crafting.QuickSynthState.Cur} / {Crafting.QuickSynthState.Max}");
-                    ImGui.Text($"GS+ByregotCombo: {StandardSolver.GreatStridesByregotCombo(Crafting.CurCraft, Crafting.CurStep)}");
-                    ImGui.Text($"Base Quality: {Simulator.BaseQuality(Crafting.CurCraft)}");
-                    ImGui.Text($"Base Progress: {Simulator.BaseProgress(Crafting.CurCraft)}");
-                    ImGui.Text($"Predicted Quality: {StandardSolver.CalculateNewQuality(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)}");
-                    ImGui.Text($"Predicted Progress: {StandardSolver.CalculateNewProgress(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)}");
-                    ImGui.Text($"Collectibility Low: {Crafting.CurCraft.CraftQualityMin1}");
-                    ImGui.Text($"Collectibility Mid: {Crafting.CurCraft.CraftQualityMin2}");
-                    ImGui.Text($"Collectibility High: {Crafting.CurCraft.CraftQualityMin3}");
-                    ImGui.Text($"Crafting State: {Crafting.CurState}");
-                    ImGui.Text($"Can Finish: {StandardSolver.CanFinishCraft(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)}");
-                    ImGui.Text($"Current Rec: {CraftingProcessor.NextRec.Action.NameOfAction()}");
-                    ImGui.Text($"Previous Action: {Crafting.CurStep.PrevComboAction.NameOfAction()}");
-                    ImGui.Text($"Can insta delicate: {Crafting.CurStep.Index == 1 && StandardSolver.CanFinishCraft(Crafting.CurCraft, Crafting.CurStep, Skills.DelicateSynthesis) && StandardSolver.CalculateNewQuality(Crafting.CurCraft, Crafting.CurStep, Skills.DelicateSynthesis) >= Crafting.CurCraft.CraftQualityMin3}");
-                    ImGui.Text($"Flags: {Crafting.CurCraft.ConditionFlags}");
-                    ImGui.Text($"Material Miracle Charges: {Crafting.CurStep.MaterialMiracleCharges}");
+                    ImGui.Text(Loc.F("Control: {0}", Crafting.CurCraft.StatControl));
+                    ImGui.Text(Loc.F("Craftsmanship: {0}", Crafting.CurCraft.StatCraftsmanship));
+                    ImGui.Text(Loc.F("Current Durability: {0}", Crafting.CurStep.Durability));
+                    ImGui.Text(Loc.F("Max Durability: {0}", Crafting.CurCraft.CraftDurability));
+                    ImGui.Text(Loc.F("Current Progress: {0}", Crafting.CurStep.Progress));
+                    ImGui.Text(Loc.F("Max Progress: {0}", Crafting.CurCraft.CraftProgress));
+                    ImGui.Text(Loc.F("Current Quality: {0}", Crafting.CurStep.Quality));
+                    ImGui.Text(Loc.F("Max Quality: {0}", Crafting.CurCraft.CraftQualityMax));
+                    ImGui.Text(Loc.F("Quality Percent: {0}", Calculations.GetHQChance(Crafting.CurStep.Quality * 100.0 / Crafting.CurCraft.CraftQualityMax)));
+                    ImGui.Text(Loc.F("Item name: {0}", Crafting.CurRecipe?.ItemResult.Value.Name.ToDalamudString()));
+                    ImGui.Text(Loc.F("Current Condition: {0}", Crafting.CurStep.Condition));
+                    ImGui.Text(Loc.F("Current Step: {0}", Crafting.CurStep.Index));
+                    ImGui.Text(Loc.F("Quick Synth: {0} / {1}", Crafting.QuickSynthState.Cur, Crafting.QuickSynthState.Max));
+                    ImGui.Text(Loc.F("GS+ByregotCombo: {0}", StandardSolver.GreatStridesByregotCombo(Crafting.CurCraft, Crafting.CurStep)));
+                    ImGui.Text(Loc.F("Base Quality: {0}", Simulator.BaseQuality(Crafting.CurCraft)));
+                    ImGui.Text(Loc.F("Base Progress: {0}", Simulator.BaseProgress(Crafting.CurCraft)));
+                    ImGui.Text(Loc.F("Predicted Quality: {0}", StandardSolver.CalculateNewQuality(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)));
+                    ImGui.Text(Loc.F("Predicted Progress: {0}", StandardSolver.CalculateNewProgress(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)));
+                    ImGui.Text(Loc.F("Collectibility Low: {0}", Crafting.CurCraft.CraftQualityMin1));
+                    ImGui.Text(Loc.F("Collectibility Mid: {0}", Crafting.CurCraft.CraftQualityMin2));
+                    ImGui.Text(Loc.F("Collectibility High: {0}", Crafting.CurCraft.CraftQualityMin3));
+                    ImGui.Text(Loc.F("Crafting State: {0}", Crafting.CurState));
+                    ImGui.Text(Loc.F("Can Finish: {0}", StandardSolver.CanFinishCraft(Crafting.CurCraft, Crafting.CurStep, CraftingProcessor.NextRec.Action)));
+                    ImGui.Text(Loc.F("Current Rec: {0}", CraftingProcessor.NextRec.Action.NameOfAction()));
+                    ImGui.Text(Loc.F("Previous Action: {0}", Crafting.CurStep.PrevComboAction.NameOfAction()));
+                    ImGui.Text(Loc.F("Can insta delicate: {0}", Crafting.CurStep.Index == 1 && StandardSolver.CanFinishCraft(Crafting.CurCraft, Crafting.CurStep, Skills.DelicateSynthesis) && StandardSolver.CalculateNewQuality(Crafting.CurCraft, Crafting.CurStep, Skills.DelicateSynthesis) >= Crafting.CurCraft.CraftQualityMin3));
+                    ImGui.Text(Loc.F("Flags: {0}", Crafting.CurCraft.ConditionFlags));
+                    ImGui.Text(Loc.F("Material Miracle Charges: {0}", Crafting.CurStep.MaterialMiracleCharges));
                 }
 
-                if (ImGui.CollapsingHeader("Spiritbonds"))
+                if (ImGui.CollapsingHeader(Loc.T("Spiritbonds")))
                 {
-                    ImGui.Text($"Weapon Spiritbond: {Spiritbond.Weapon}");
-                    ImGui.Text($"Off-hand Spiritbond: {Spiritbond.Offhand}");
-                    ImGui.Text($"Helm Spiritbond: {Spiritbond.Helm}");
-                    ImGui.Text($"Body Spiritbond: {Spiritbond.Body}");
-                    ImGui.Text($"Hands Spiritbond: {Spiritbond.Hands}");
-                    ImGui.Text($"Legs Spiritbond: {Spiritbond.Legs}");
-                    ImGui.Text($"Feet Spiritbond: {Spiritbond.Feet}");
-                    ImGui.Text($"Earring Spiritbond: {Spiritbond.Earring}");
-                    ImGui.Text($"Neck Spiritbond: {Spiritbond.Neck}");
-                    ImGui.Text($"Wrist Spiritbond: {Spiritbond.Wrist}");
-                    ImGui.Text($"Ring 1 Spiritbond: {Spiritbond.Ring1}");
-                    ImGui.Text($"Ring 2 Spiritbond: {Spiritbond.Ring2}");
+                    ImGui.Text(Loc.F("Weapon Spiritbond: {0}", Spiritbond.Weapon));
+                    ImGui.Text(Loc.F("Off-hand Spiritbond: {0}", Spiritbond.Offhand));
+                    ImGui.Text(Loc.F("Helm Spiritbond: {0}", Spiritbond.Helm));
+                    ImGui.Text(Loc.F("Body Spiritbond: {0}", Spiritbond.Body));
+                    ImGui.Text(Loc.F("Hands Spiritbond: {0}", Spiritbond.Hands));
+                    ImGui.Text(Loc.F("Legs Spiritbond: {0}", Spiritbond.Legs));
+                    ImGui.Text(Loc.F("Feet Spiritbond: {0}", Spiritbond.Feet));
+                    ImGui.Text(Loc.F("Earring Spiritbond: {0}", Spiritbond.Earring));
+                    ImGui.Text(Loc.F("Neck Spiritbond: {0}", Spiritbond.Neck));
+                    ImGui.Text(Loc.F("Wrist Spiritbond: {0}", Spiritbond.Wrist));
+                    ImGui.Text(Loc.F("Ring 1 Spiritbond: {0}", Spiritbond.Ring1));
+                    ImGui.Text(Loc.F("Ring 2 Spiritbond: {0}", Spiritbond.Ring2));
 
-                    ImGui.Text($"Spiritbond Ready Any: {Spiritbond.IsSpiritbondReadyAny()}");
+                    ImGui.Text(Loc.F("Spiritbond Ready Any: {0}", Spiritbond.IsSpiritbondReadyAny()));
 
                 }
 
-                if (ImGui.CollapsingHeader("Quests"))
+                if (ImGui.CollapsingHeader(Loc.T("Quests")))
                 {
                     QuestManager* qm = QuestManager.Instance();
                     foreach (var quest in qm->DailyQuests)
                     {
-                        ImGui.TextWrapped($"Quest ID: {quest.QuestId}, Sequence: {QuestManager.GetQuestSequence(quest.QuestId)}, Name: {quest.QuestId.NameOfQuest()}, Flags: {quest.Flags}");
+                        ImGui.TextWrapped(Loc.F("Quest ID: {0}, Sequence: {1}, Name: {2}, Flags: {3}", quest.QuestId, QuestManager.GetQuestSequence(quest.QuestId), quest.QuestId.NameOfQuest(), quest.Flags));
                     }
 
                 }
 
                 if (ImGui.CollapsingHeader("IPC"))
                 {
-                    ImGui.Text($"AutoRetainer: {AutoRetainerIPC.IsEnabled()}");
-                    if (ImGui.Button("Suppress"))
+                    ImGui.Text(Loc.F("AutoRetainer: {0}", AutoRetainerIPC.IsEnabled()));
+                    if (ImGui.Button(Loc.T("Suppress")))
                     {
                         AutoRetainerIPC.Suppress();
                     }
-                    if (ImGui.Button("Unsuppress"))
+                    if (ImGui.Button(Loc.T("Unsuppress")))
                     {
                         AutoRetainerIPC.Unsuppress();
                     }
 
-                    ImGui.Text($"Endurance IPC: {Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.GetEnduranceStatus").InvokeFunc()}");
-                    ImGui.Text($"List IPC: {Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.IsListRunning").InvokeFunc()}");
-                    if (ImGui.Button("Enable"))
+                    ImGui.Text(Loc.F("Endurance IPC: {0}", Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.GetEnduranceStatus").InvokeFunc()));
+                    ImGui.Text(Loc.F("List IPC: {0}", Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.IsListRunning").InvokeFunc()));
+                    if (ImGui.Button(Loc.T("Enable")))
                     {
                         Svc.PluginInterface.GetIpcSubscriber<bool, object>("Artisan.SetEnduranceStatus").InvokeAction(true);
                     }
-                    if (ImGui.Button("Disable"))
+                    if (ImGui.Button(Loc.T("Disable")))
                     {
                         Svc.PluginInterface.GetIpcSubscriber<bool, object>("Artisan.SetEnduranceStatus").InvokeAction(false);
                     }
 
-                    if (ImGui.Button("Send Stop Request (true)"))
+                    if (ImGui.Button(Loc.T("Send Stop Request (true)")))
                     {
                         Svc.PluginInterface.GetIpcSubscriber<bool, object>("Artisan.SetStopRequest").InvokeAction(true);
                     }
 
-                    if (ImGui.Button("Send Stop Request (false)"))
+                    if (ImGui.Button(Loc.T("Send Stop Request (false)")))
                     {
                         Svc.PluginInterface.GetIpcSubscriber<bool, object>("Artisan.SetStopRequest").InvokeAction(false);
                     }
 
-                    if (ImGui.Button($"Stop Navmesh"))
+                    if (ImGui.Button(Loc.T("Stop Navmesh")))
                     {
                         Svc.PluginInterface.GetIpcSubscriber<object>("vnavmesh.Stop").InvokeAction();
                     }
 
-                    ImGui.Text($"ATools Installed: {RetainerInfo.AToolsInstalled}");
-                    ImGui.Text($"ATools Enabled: {RetainerInfo.AToolsEnabled}");
-                    ImGui.Text($"ATools Allowed: {RetainerInfo.ATools}");
+                    ImGui.Text(Loc.F("ATools Installed: {0}", RetainerInfo.AToolsInstalled));
+                    ImGui.Text(Loc.F("ATools Enabled: {0}", RetainerInfo.AToolsEnabled));
+                    ImGui.Text(Loc.F("ATools Allowed: {0}", RetainerInfo.ATools));
 
-                    if (ImGui.Button("Artisan Craft X"))
+                    if (ImGui.Button(Loc.T("Artisan Craft X")))
                     {
                         IPC.IPC.CraftX(Endurance.RecipeID, 1);
                     }
-                    ImGui.Text($"IPC Override: {Endurance.IPCOverride}");
+                    ImGui.Text(Loc.F("IPC Override: {0}", Endurance.IPCOverride));
                 }
 
-                if (ImGui.CollapsingHeader("Collectables"))
+                if (ImGui.CollapsingHeader(Loc.T("Collectables")))
                 {
                     foreach (var item in LuminaSheets.ItemSheet.Values.Where(x => x.IsCollectable).OrderBy(x => x.LevelItem.RowId))
                     {
@@ -318,80 +318,80 @@ namespace Artisan.UI
                     if (recipes != null && recipes->Recipes != null)
                     {
                         if (recipes->SelectedIndex < recipes->RecipesCount)
-                            DrawRecipeEntry($"Selected", recipes->Recipes + recipes->SelectedIndex);
+                            DrawRecipeEntry(Loc.T("Selected"), recipes->Recipes + recipes->SelectedIndex);
                         for (int i = 0; i < recipes->RecipesCount; ++i)
                             DrawRecipeEntry(i.ToString(), recipes->Recipes + i);
                     }
                     else
                     {
-                        ImGui.TextUnformatted($"Null: {(nint)recipes:X}");
+                        ImGui.TextUnformatted(Loc.F("Null: {0:X}", (nint)recipes));
                     }
                 }
 
-                if (ImGui.CollapsingHeader("Gear"))
+                if (ImGui.CollapsingHeader(Loc.T("Gear")))
                 {
-                    ImGui.TextUnformatted($"In-game stats: {CharacterInfo.Craftsmanship}/{CharacterInfo.Control}/{CharacterInfo.MaxCP}/{CharacterInfo.FCCraftsmanshipbuff}");
+                    ImGui.TextUnformatted(Loc.F("In-game stats: {0}/{1}/{2}/{3}", CharacterInfo.Craftsmanship, CharacterInfo.Control, CharacterInfo.MaxCP, CharacterInfo.FCCraftsmanshipbuff));
                     DrawEquippedGear();
                     foreach (ref var gs in RaptureGearsetModule.Instance()->Entries)
                         DrawGearset(ref gs);
                 }
 
-                if (ImGui.CollapsingHeader("Repairs"))
+                if (ImGui.CollapsingHeader(Loc.T("Repairs")))
                 {
-                    if (ImGui.Button("Repair all"))
+                    if (ImGui.Button(Loc.T("Repair all")))
                     {
                         RepairManager.ProcessRepair();
                     }
-                    ImGuiEx.Text($"Gear condition: {RepairManager.GetMinEquippedPercent()}");
+                    ImGuiEx.Text(Loc.F("Gear condition: {0}", RepairManager.GetMinEquippedPercent()));
 
-                    ImGui.Text($"Can Repair: {(LuminaSheets.ItemSheet.ContainsKey((uint)DebugValue) ? LuminaSheets.ItemSheet[(uint)DebugValue].Name : "")} {RepairManager.CanRepairItem((uint)DebugValue)}");
-                    ImGui.Text($"Can Repair Any: {RepairManager.CanRepairAny()}");
-                    ImGui.Text($"Repair NPC Nearby: {RepairManager.RepairNPCNearby(out _)}");
+                    ImGui.Text(Loc.F("Can Repair: {0} {1}", (LuminaSheets.ItemSheet.ContainsKey((uint)DebugValue) ? LuminaSheets.ItemSheet[(uint)DebugValue].Name : ""), RepairManager.CanRepairItem((uint)DebugValue)));
+                    ImGui.Text(Loc.F("Can Repair Any: {0}", RepairManager.CanRepairAny()));
+                    ImGui.Text(Loc.F("Repair NPC Nearby: {0}", RepairManager.RepairNPCNearby(out _)));
 
-                    if (ImGui.Button("Interact with RepairNPC"))
+                    if (ImGui.Button(Loc.T("Interact with RepairNPC")))
                     {
                         P.TM.Enqueue(() => RepairManager.InteractWithRepairNPC(), "RepairManagerDebug");
                     }
 
-                    ImGui.Text($"Repair Price: {RepairManager.GetNPCRepairPrice()}");
+                    ImGui.Text(Loc.F("Repair Price: {0}", RepairManager.GetNPCRepairPrice()));
 
                 }
 
                 ImGui.Separator();
 
-                ImGui.Text($"Endurance Item: {Endurance.RecipeID} {Endurance.RecipeName}");
-                if (ImGui.Button($"Open Endurance Item"))
+                ImGui.Text(Loc.F("Endurance Item: {0} {1}", Endurance.RecipeID, Endurance.RecipeName));
+                if (ImGui.Button(Loc.T("Open Endurance Item")))
                 {
                     CraftingListFunctions.OpenRecipeByID(Endurance.RecipeID);
                 }
-                if (ImGui.Button($"Craft X IPC"))
+                if (ImGui.Button(Loc.T("Craft X IPC")))
                 {
                     IPC.IPC.CraftX((ushort)DebugValue, 1);
                 }
 
-                ImGui.InputInt("Debug Value", ref DebugValue);
-                if (ImGui.Button($"Open Recipe"))
+                ImGui.InputInt(Loc.T("Debug Value"), ref DebugValue);
+                if (ImGui.Button(Loc.T("Open Recipe")))
                 {
                     PreCrafting.TaskSelectRecipe(Svc.Data.GetExcelSheet<Recipe>().GetRow((uint)DebugValue));
                 }
 
-                ImGui.Text($"Item Count? {CraftingListUI.NumberOfIngredient((uint)DebugValue)}");
+                ImGui.Text(Loc.F("Item Count? {0}", CraftingListUI.NumberOfIngredient((uint)DebugValue)));
 
-                ImGui.Text($"Completed Recipe? {((uint)DebugValue).NameOfRecipe()} {P.ri.HasRecipeCrafted((uint)DebugValue)}");
+                ImGui.Text(Loc.F("Completed Recipe? {0} {1}", ((uint)DebugValue).NameOfRecipe(), P.ri.HasRecipeCrafted((uint)DebugValue)));
 
-                if (ImGui.Button($"Open And Quick Synth"))
+                if (ImGui.Button(Loc.T("Open And Quick Synth")))
                 {
                     Operations.QuickSynthItem(DebugValue);
                 }
-                if (ImGui.Button($"Close Quick Synth Window"))
+                if (ImGui.Button(Loc.T("Close Quick Synth Window")))
                 {
                     Operations.CloseQuickSynthWindow();
                 }
-                if (ImGui.Button($"Open Materia Window"))
+                if (ImGui.Button(Loc.T("Open Materia Window")))
                 {
                     Spiritbond.OpenMateriaMenu();
                 }
-                if (ImGui.Button($"Extract First Materia"))
+                if (ImGui.Button(Loc.T("Extract First Materia")))
                 {
                     Spiritbond.ExtractFirstMateria();
                 }
@@ -407,7 +407,7 @@ namespace Artisan.UI
 
                 ref var debugOverrideValue = ref Ref<int>.Get("dov", -1);
                 ImGui.InputInt("dov", ref debugOverrideValue);
-                if (ImGui.Button("Set Ingredients"))
+                if (ImGui.Button(Loc.T("Set Ingredients")))
                 {
                     CraftingListFunctions.SetIngredients(debugOverride: debugOverrideValue == -1?null: (uint)debugOverrideValue);
                 }
@@ -474,23 +474,23 @@ namespace Artisan.UI
                 if (ing.NumTotal != 0)
                 {
                     var item = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>()?.GetRow(ing.ItemId);
-                    using var n1 = ImRaii.TreeNode($"Ingredient {i}: {ing.ItemId} '{item?.Name}' (ilvl={item?.LevelItem.RowId}, hq={item?.CanBeHq}), max={ing.NumTotal}, nq={ing.NumAssignedNQ}/{ing.NumAvailableNQ}, hq={ing.NumAssignedHQ}/{ing.NumAvailableHQ}###ingy{ing.ItemId}");
+                    using var n1 = ImRaii.TreeNode(Loc.F("Ingredient {0}: {1} '{2}' (ilvl={3}, hq={4}), max={5}, nq={6}/{7}, hq={8}/{9}###ingy{10}", i, ing.ItemId, item?.Name, item?.LevelItem.RowId, item?.CanBeHq, ing.NumTotal, ing.NumAssignedNQ, ing.NumAvailableNQ, ing.NumAssignedHQ, ing.NumAvailableHQ, ing.ItemId));
                     if (n1)
                     {
-                        ImGui.InputInt("NQ Mats", ref NQMats);
-                        ImGui.InputInt("HQ Mats", ref HQMats);
+                        ImGui.InputInt(Loc.T("NQ Mats"), ref NQMats);
+                        ImGui.InputInt(Loc.T("HQ Mats"), ref HQMats);
 
-                        if (ImGui.Button("Set Specific"))
+                        if (ImGui.Button(Loc.T("Set Specific")))
                         {
                             ing.SetSpecific(NQMats, HQMats);
                         }
 
-                        if (ImGui.Button("Set Max HQ"))
+                        if (ImGui.Button(Loc.T("Set Max HQ")))
                         {
                             ing.SetMaxHQ();
                         }
                         ImGui.SameLine();
-                        if (ImGui.Button("Set Max NQ"))
+                        if (ImGui.Button(Loc.T("Set Max NQ")))
                         {
                             ing.SetMaxNQ();
                         }
@@ -502,7 +502,7 @@ namespace Artisan.UI
             if (recipe != null)
             {
                 var startingQuality = Calculations.GetStartingQuality(recipe.Value, e->GetAssignedHQIngredients());
-                using var n2 = ImRaii.TreeNode($"Starting quality: {startingQuality}/{Calculations.RecipeMaxQuality(recipe.Value)}", ImGuiTreeNodeFlags.Leaf);
+                using var n2 = ImRaii.TreeNode(Loc.F("Starting quality: {0}/{1}", startingQuality, Calculations.RecipeMaxQuality(recipe.Value)), ImGuiTreeNodeFlags.Leaf);
             }
 
             Util.ShowObject(recipe.Value.RecipeLevelTable.Value);
@@ -510,12 +510,12 @@ namespace Artisan.UI
 
         private static void DrawEquippedGear()
         {
-            using var nodeEquipped = ImRaii.TreeNode("Equipped gear");
+            using var nodeEquipped = ImRaii.TreeNode(Loc.T("Equipped gear"));
             if (!nodeEquipped)
                 return;
 
             var stats = CharacterStats.GetBaseStatsEquipped();
-            ImGui.TextUnformatted($"Total stats: {stats.Craftsmanship}/{stats.Control}/{stats.CP}/{stats.SplendorCosmic}/{stats.Specialist}");
+            ImGui.TextUnformatted(Loc.F("Total stats: {0}/{1}/{2}/{3}/{4}", stats.Craftsmanship, stats.Control, stats.CP, stats.SplendorCosmic, stats.Specialist));
 
             var inventory = InventoryManager.Instance()->GetInventoryContainer(InventoryType.EquippedItems);
             if (inventory == null)
@@ -528,13 +528,13 @@ namespace Artisan.UI
                 if (details.Data == null)
                     continue;
 
-                using var n = ImRaii.TreeNode($"{i}: {item->ItemId} '{details.Data.Value.Name}' ({item->Flags}): crs={details.Stats[0].Base}+{details.Stats[0].Melded}/{details.Stats[0].Max}, ctrl={details.Stats[1].Base}+{details.Stats[1].Melded}/{details.Stats[1].Max}, cp={details.Stats[2].Base}+{details.Stats[2].Melded}/{details.Stats[2].Max}");
+                using var n = ImRaii.TreeNode(Loc.F("{0}: {1} '{2}' ({3}): crs={4}+{5}/{6}, ctrl={7}+{8}/{9}, cp={10}+{11}/{12}", i, item->ItemId, details.Data.Value.Name, item->Flags, details.Stats[0].Base, details.Stats[0].Melded, details.Stats[0].Max, details.Stats[1].Base, details.Stats[1].Melded, details.Stats[1].Max, details.Stats[2].Base, details.Stats[2].Melded, details.Stats[2].Max));
                 if (n)
                 {
                     ImGui.Text($"{details.Data.Value.LevelEquip} {details.Data.Value.Rarity}");
                     for (int j = 0; j < 5; ++j)
                     {
-                        using var m = ImRaii.TreeNode($"Materia {j}: {item->Materia[j]} {item->MateriaGrades[j]}", ImGuiTreeNodeFlags.Leaf);
+                        using var m = ImRaii.TreeNode(Loc.F("Materia {0}: {1} {2}", j, item->Materia[j], item->MateriaGrades[j]), ImGuiTreeNodeFlags.Leaf);
                     }
                 }
             }
@@ -547,12 +547,12 @@ namespace Artisan.UI
 
             fixed (byte* name = gs.Name)
             {
-                using var nodeGearset = ImRaii.TreeNode($"Gearset {gs.Id} '{Dalamud.Memory.MemoryHelper.ReadString((nint)name, 48)}' {(Job)gs.ClassJob} ({gs.Flags})");
+                using var nodeGearset = ImRaii.TreeNode(Loc.F("Gearset {0} '{1}' {2} ({3})", gs.Id, Dalamud.Memory.MemoryHelper.ReadString((nint)name, 48), (Job)gs.ClassJob, gs.Flags));
                 if (!nodeGearset)
                     return;
 
                 var stats = CharacterStats.GetBaseStatsGearset(ref gs);
-                ImGui.TextUnformatted($"Total stats: {stats.Craftsmanship}/{stats.Control}/{stats.CP}/{stats.SplendorCosmic}/{stats.Specialist}");
+                ImGui.TextUnformatted(Loc.F("Total stats: {0}/{1}/{2}/{3}/{4}", stats.Craftsmanship, stats.Control, stats.CP, stats.SplendorCosmic, stats.Specialist));
 
                 for (int i = 0; i < gs.Items.Length; ++i)
                 {
@@ -561,12 +561,12 @@ namespace Artisan.UI
                     if (details.Data == null)
                         continue;
 
-                    using var n = ImRaii.TreeNode($"{i}: {item.ItemId} '{details.Data.Value.Name}' ({item.Flags}): crs={details.Stats[0].Base}+{details.Stats[0].Melded}/{details.Stats[0].Max}, ctrl={details.Stats[1].Base}+{details.Stats[1].Melded}/{details.Stats[1].Max}, cp={details.Stats[2].Base}+{details.Stats[2].Melded}/{details.Stats[2].Max}");
+                    using var n = ImRaii.TreeNode(Loc.F("{0}: {1} '{2}' ({3}): crs={4}+{5}/{6}, ctrl={7}+{8}/{9}, cp={10}+{11}/{12}", i, item.ItemId, details.Data.Value.Name, item.Flags, details.Stats[0].Base, details.Stats[0].Melded, details.Stats[0].Max, details.Stats[1].Base, details.Stats[1].Melded, details.Stats[1].Max, details.Stats[2].Base, details.Stats[2].Melded, details.Stats[2].Max));
                     if (n)
                     {
                         for (int j = 0; j < 5; ++j)
                         {
-                            using var m = ImRaii.TreeNode($"Materia {j}: {item.Materia[j]} {item.MateriaGrades[j]}", ImGuiTreeNodeFlags.Leaf);
+                            using var m = ImRaii.TreeNode(Loc.F("Materia {0}: {1} {2}", j, item.Materia[j], item.MateriaGrades[j]), ImGuiTreeNodeFlags.Leaf);
                         }
                     }
                 }

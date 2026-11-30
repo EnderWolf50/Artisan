@@ -254,13 +254,13 @@ namespace Artisan.CraftingLists
                 if (!PlayerState.Instance()->IsSecretRecipeBookUnlocked(recipe.SecretRecipeBook.RowId))
                 {
                     SeString error = new SeString(
-                        new TextPayload("You haven't unlocked the recipe book "),
+                        new TextPayload(Loc.T("You haven't unlocked the recipe book ")),
                         new ItemPayload(recipe.SecretRecipeBook.Value.Item.RowId),
                         new UIForegroundPayload(1),
                         new TextPayload(recipe.SecretRecipeBook.Value.Name.ToString()),
                         RawPayload.LinkTerminator,
                         UIForegroundPayload.UIForegroundOff,
-                        new TextPayload(" for this recipe. Moving on."));
+                        new TextPayload(Loc.T(" for this recipe. Moving on.")));
 
                     Svc.Chat.Print(new Dalamud.Game.Text.XivChatEntry()
                     {
@@ -285,7 +285,7 @@ namespace Artisan.CraftingLists
                 int numMats = Materials.Any(x => x.Key == recipe.ItemResult.RowId) && !selectedList.SkipLiteral ? Materials.First(x => x.Key == recipe.ItemResult.RowId).Value : selectedList.ExpandedList.Count(x => LuminaSheets.RecipeSheet[x].ItemResult.RowId == ItemId) * recipe.AmountResult;
                 if (numMats <= CraftingListUI.NumberOfIngredient(recipe.ItemResult.RowId))
                 {
-                    DuoLog.Information($"Skipping {recipe.ItemResult.Value.Name.ToDalamudString()} due to having enough in inventory [Skip Items you already have enough of]");
+                    DuoLog.Information(Loc.F("Skipping {0} due to having enough in inventory [Skip Items you already have enough of]", recipe.ItemResult.Value.Name.ToDalamudString()));
 
                     var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                     while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -302,7 +302,7 @@ namespace Artisan.CraftingLists
 
             if (!HasItemsForRecipe(CraftingListUI.CurrentProcessedItem) && (preparing || !isCrafting))
             {
-                DuoLog.Error($"Insufficient materials for {recipe.ItemResult.Value.Name}. Moving on.");
+                DuoLog.Error(Loc.F("Insufficient materials for {0}. Moving on.", recipe.ItemResult.Value.Name));
                 var currentRecipe = selectedList.ExpandedList[CurrentIndex];
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -335,7 +335,7 @@ namespace Artisan.CraftingLists
 
             if (Svc.ClientState.LocalPlayer.Level < recipe.RecipeLevelTable.Value.ClassJobLevel - 5 && Svc.ClientState.LocalPlayer.ClassJob.RowId == recipe.CraftType.Value.RowId + 8 && !isCrafting && !preparing)
             {
-                DuoLog.Error("Insufficient level to craft this item. Moving on.");
+                DuoLog.Error(Loc.T("Insufficient level to craft this item. Moving on."));
                 var currentRecipe = selectedList.ExpandedList[CurrentIndex];
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -418,7 +418,7 @@ namespace Artisan.CraftingLists
                         }
                         else
                         {
-                            DuoLog.Error($"For some reason tried to quick synth 0 of {recipe.ItemResult.Value.Name}. Skipping.");
+                            DuoLog.Error(Loc.F("For some reason tried to quick synth 0 of {0}. Skipping.", recipe.ItemResult.Value.Name));
                             var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                             while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                             {

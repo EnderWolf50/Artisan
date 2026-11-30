@@ -40,18 +40,18 @@ namespace Artisan.UI.Tables
         private static float _numberForSaleWidth = 100;
 
         public readonly IdColumn _idColumn = new() { Label = "ID" };
-        public readonly NameColumn _nameColumn = new() { Label = "Item Name" };
-        public readonly RequiredColumn _requiredColumn = new() { Label = "Required" };
-        public readonly InventoryCountColumn _inventoryColumn = new() { Label = "Inventory" };
-        public readonly RetainerCountColumn _retainerColumn = new() { Label = "Retainers" };
-        public readonly RemaingCountColumn _remainingColumn = new() { Label = "Remaining Needed" };
-        public readonly CraftableColumn _craftableColumn = new() { Label = "Sources" };
-        public readonly CraftableCountColumn _craftableCountColumn = new() { Label = "Number Craftable" };
-        public readonly CraftItemsColumn _craftItemsColumn = new() { Label = "Used to Craft" };
-        public readonly ItemCategoryColumn _itemCategoryColumn = new() { Label = "Category" };
-        public readonly GatherItemLocationColumn _gatherItemLocationColumn = new() { Label = "Gathered Zone" };
-        public readonly CheapestServerColumn _cheapestServerColumn = new() { Label = "Optimal World For Buying" };
-        public readonly NumberForSaleColumn _numberForSaleColumn = new() { Label = "Quantity For Sale (All Worlds)" };
+        public readonly NameColumn _nameColumn = new() { Label = Loc.T("Item Name") };
+        public readonly RequiredColumn _requiredColumn = new() { Label = Loc.T("Required") };
+        public readonly InventoryCountColumn _inventoryColumn = new() { Label = Loc.T("Inventory") };
+        public readonly RetainerCountColumn _retainerColumn = new() { Label = Loc.T("Retainers") };
+        public readonly RemaingCountColumn _remainingColumn = new() { Label = Loc.T("Remaining Needed") };
+        public readonly CraftableColumn _craftableColumn = new() { Label = Loc.T("Sources") };
+        public readonly CraftableCountColumn _craftableCountColumn = new() { Label = Loc.T("Number Craftable") };
+        public readonly CraftItemsColumn _craftItemsColumn = new() { Label = Loc.T("Used to Craft") };
+        public readonly ItemCategoryColumn _itemCategoryColumn = new() { Label = Loc.T("Category") };
+        public readonly GatherItemLocationColumn _gatherItemLocationColumn = new() { Label = Loc.T("Gathered Zone") };
+        public readonly CheapestServerColumn _cheapestServerColumn = new() { Label = Loc.T("Optimal World For Buying") };
+        public readonly NumberForSaleColumn _numberForSaleColumn = new() { Label = Loc.T("Quantity For Sale (All Worlds)") };
 
         private static bool GatherBuddy =>
             DalamudReflector.TryGetDalamudPlugin("GatherBuddy", out var _, false, true);
@@ -183,7 +183,7 @@ namespace Artisan.UI.Tables
                 if (selected)
                 {
                     ImGui.SetClipboardText(item.Data.Name.ToString());
-                    Notify.Success("Name copied to clipboard");
+                    Notify.Success(Loc.T("Name copied to clipboard"));
                 }
 
                 if (ImGui.IsItemHovered())
@@ -197,7 +197,7 @@ namespace Artisan.UI.Tables
                         sb.Append($"{usedin.NameOfRecipe()} - {amountUsed}\r\n");
                     }
                     ImGui.BeginTooltip();
-                    ImGui.Text($"Used in:\r\n{sb}");
+                    ImGui.Text(Loc.F("Used in:\r\n{0}", sb));
                     ImGui.EndTooltip();
                 }
             }
@@ -298,7 +298,7 @@ namespace Artisan.UI.Tables
 
             public override string ToName(Ingredient item)
             {
-                return item.Sources.Contains(1) ? item.TotalCraftable.ToString() : "N/A";
+                return item.Sources.Contains(1) ? item.TotalCraftable.ToString() : Loc.T("N/A");
             }
         }
 
@@ -340,7 +340,7 @@ namespace Artisan.UI.Tables
 
             public override string ToName(Ingredient item)
             {
-                if (item.Remaining == 0) return $"No need to buy";
+                if (item.Remaining == 0) return Loc.T("No need to buy");
                 if (item.MarketboardData != null && !CheapestListings.ContainsKey(item.Data.RowId))
                 {
                     double totalCost = 0;
@@ -379,11 +379,11 @@ namespace Artisan.UI.Tables
                 {
                     var listing = CheapestListings[item.Data.RowId];
 
-                    return $"{listing.World} - Cost {listing.Cost.ToString("N0")}, Qty {listing.Qty}";
+                    return Loc.F("{0} - Cost {1}, Qty {2}", listing.World, listing.Cost.ToString("N0"), listing.Qty);
 
                 }
 
-                return "ERROR - No Listings (Possible Universalis Connection Issue)";
+                return Loc.T("ERROR - No Listings (Possible Universalis Connection Issue)");
             }
 
             public override void DrawColumn(Ingredient item, int _)
@@ -397,7 +397,7 @@ namespace Artisan.UI.Tables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Click to travel to {server}.");
+                            ImGui.Text(Loc.F("Click to travel to {0}.", server));
                             ImGui.EndTooltip();
                         }
 
@@ -411,12 +411,12 @@ namespace Artisan.UI.Tables
                 {
                     if (item.Remaining == 0)
                     {
-                        ImGui.Text($"No need to buy");
+                        ImGui.Text(Loc.T("No need to buy"));
                         return;
                     }
 
                     using var smallBtnStyle = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(ImGui.GetStyle().FramePadding.X, 0));
-                    if (ImGui.Button($"Fetch Prices"))
+                    if (ImGui.Button(Loc.T("Fetch Prices")))
                     {
                         P.UniversalsisClient.PlayerWorld = Svc.ClientState.LocalPlayer?.CurrentWorld.RowId;
                         if (P.Config.LimitUnversalisToDC)
@@ -450,7 +450,7 @@ namespace Artisan.UI.Tables
                     var qty = item.MarketboardData.TotalQuantityOfUnits;
                     var listings = item.MarketboardData.TotalNumberOfListings;
 
-                    return $"{listings:N0} listings - {qty:N0} total items";
+                    return Loc.F("{0:N0} listings - {1:N0} total items", listings, qty);
                 }
                 return "";
             }
@@ -468,7 +468,7 @@ namespace Artisan.UI.Tables
             {
                 Flags -= ImGuiTableColumnFlags.NoResize;
                 SetFlags(ItemFilter.GatherZone, ItemFilter.NoGatherZone, ItemFilter.TimedNode, ItemFilter.NonTimedNode);
-                SetNames("Gather Zone", "No Gather Zone", "Timed Node", "Non-Timed Node");
+                SetNames(Loc.T("Gather Zone"), Loc.T("No Gather Zone"), Loc.T("Timed Node"), Loc.T("Non-Timed Node"));
 
             }
             public override float Width
@@ -506,7 +506,7 @@ namespace Artisan.UI.Tables
             {
                 Flags -= ImGuiTableColumnFlags.NoResize;
                 SetFlags(ItemFilter.NonCrystals, ItemFilter.Crystals);
-                SetNames("Non-Crystals", "Crystals");
+                SetNames(Loc.T("Non-Crystals"), Loc.T("Crystals"));
             }
 
 
@@ -577,7 +577,7 @@ namespace Artisan.UI.Tables
             {
                 Flags -= ImGuiTableColumnFlags.NoResize;
                 SetFlags(ItemFilter.MissingItems, ItemFilter.NoMissingItems);
-                SetNames("Missing Items", "No Missing Items");
+                SetNames(Loc.T("Missing Items"), Loc.T("No Missing Items"));
             }
 
             public override float Width
@@ -602,7 +602,7 @@ namespace Artisan.UI.Tables
                             var owned = RetainerInfo.GetRetainerItemCount(LuminaSheets.RecipeSheet[i.Key].ItemResult.RowId) + CraftingListUI.NumberOfIngredient(LuminaSheets.RecipeSheet[i.Key].ItemResult.RowId);
                             if (SourceList.TryGetFirst(x => x.CraftedRecipe.RowId == i.Key, out var ingredient))
                             {
-                                sb.AppendLine($"{i.Value} less is required due to having {(owned > ingredient.Required ? "at least " : "")}{Math.Min(ingredient.Required, owned)}x {i.Key.NameOfRecipe()}");
+                                sb.AppendLine(Loc.F("{0} less is required due to having {1}{2}x {3}", i.Value, (owned > ingredient.Required ? Loc.T("at least ") : ""), Math.Min(ingredient.Required, owned), i.Key.NameOfRecipe()));
                             }
                         }
                     }
@@ -614,13 +614,13 @@ namespace Artisan.UI.Tables
                             if (item.UsedInMaterialsListCount.ContainsKey(i.Key))
                                 continue;
 
-                            sb.AppendLine($"{i.Value.Sum(x => x.Item2)} less is required for {i.Key.NameOfRecipe()}");
+                            sb.AppendLine(Loc.F("{0} less is required for {1}", i.Value.Sum(x => x.Item2), i.Key.NameOfRecipe()));
                             foreach (var m in i.Value)
                             {
                                 var owned = RetainerInfo.GetRetainerItemCount(LuminaSheets.RecipeSheet[m.Item1].ItemResult.RowId) + CraftingListUI.NumberOfIngredient(LuminaSheets.RecipeSheet[m.Item1].ItemResult.RowId);
                                 if (SourceList.TryGetFirst(x => x.CraftedRecipe.RowId == m.Item1, out var ingredient))
                                 {
-                                    sb.AppendLine($"└ {m.Item1.NameOfRecipe()} uses {i.Key.NameOfRecipe()}, you have {(owned > ingredient.Required ? "at least " : "")}{Math.Min(ingredient.Required, owned)} {m.Item1.NameOfRecipe()} so {m.Item2}x {item.Data.Name} less is required as a result.");
+                                    sb.AppendLine(Loc.F("└ {0} uses {1}, you have {2}{3} {4} so {5}x {6} less is required as a result.", m.Item1.NameOfRecipe(), i.Key.NameOfRecipe(), (owned > ingredient.Required ? Loc.T("at least ") : ""), Math.Min(ingredient.Required, owned), m.Item1.NameOfRecipe(), m.Item2, item.Data.Name));
                                 }
                             }
                         }
@@ -647,7 +647,7 @@ namespace Artisan.UI.Tables
             {
                 Flags -= ImGuiTableColumnFlags.NoResize;
                 SetFlags(ItemFilter.Crafted, ItemFilter.Gathered, ItemFilter.Fishing, ItemFilter.Vendor, ItemFilter.MonsterDrop, ItemFilter.Unknown);
-                SetNames("Crafted", "Gathered", "Fishing", "Vendor", "Monster Drop", "Unknown");
+                SetNames(Loc.T("Crafted"), Loc.T("Gathered"), Loc.T("Fishing"), Loc.T("Vendor"), Loc.T("Monster Drop"), Loc.T("Unknown"));
             }
 
 
@@ -661,12 +661,12 @@ namespace Artisan.UI.Tables
             {
                 List<string> outputs = new();
 
-                if (item.Sources.Contains(1)) outputs.Add("Crafted");
-                if (item.Sources.Contains(2)) outputs.Add("Gathered");
-                if (item.Sources.Contains(3)) outputs.Add("Fishing");
-                if (item.Sources.Contains(4)) outputs.Add("Vendor");
-                if (item.Sources.Contains(5)) outputs.Add("Monster Drop");
-                if (item.Sources.Contains(-1)) outputs.Add("Unknown");
+                if (item.Sources.Contains(1)) outputs.Add(Loc.T("Crafted"));
+                if (item.Sources.Contains(2)) outputs.Add(Loc.T("Gathered"));
+                if (item.Sources.Contains(3)) outputs.Add(Loc.T("Fishing"));
+                if (item.Sources.Contains(4)) outputs.Add(Loc.T("Vendor"));
+                if (item.Sources.Contains(5)) outputs.Add(Loc.T("Monster Drop"));
+                if (item.Sources.Contains(-1)) outputs.Add(Loc.T("Unknown"));
 
                 ImGui.Text($"{string.Join(", ", outputs)}");
             }
@@ -712,7 +712,7 @@ namespace Artisan.UI.Tables
 
             if (Marketboard)
             {
-                if (ImGui.Selectable("Market Board Lookup"))
+                if (ImGui.Selectable(Loc.T("Market Board Lookup")))
                 {
                     Chat.SendMessage($"/pmb {item.Data.Name.ToDalamudString()}");
                 }
@@ -726,17 +726,17 @@ namespace Artisan.UI.Tables
 
             if (RetainerInfo.GetReachableRetainerBell() == null)
             {
-                ImGui.TextDisabled($"Fetch From Retainer (please stand by a bell)");
+                ImGui.TextDisabled(Loc.T("Fetch From Retainer (please stand by a bell)"));
             }
             else
             {
                 if (RetainerInfo.TM.IsBusy)
                 {
-                    ImGui.TextDisabled($"Currently fetching. Please wait.");
+                    ImGui.TextDisabled(Loc.T("Currently fetching. Please wait."));
                     return;
                 }
 
-                if (!ImGui.Selectable("Fetch From Retainer"))
+                if (!ImGui.Selectable(Loc.T("Fetch From Retainer")))
                     return;
 
                 var howManyToGet = item.Required - item.Inventory;
@@ -761,7 +761,7 @@ namespace Artisan.UI.Tables
 
                 if (item.Sources.Contains(1) && isOnList.Value)
                 {
-                    if (ImGui.Selectable($"Show ingredients used for this"))
+                    if (ImGui.Selectable(Loc.T("Show ingredients used for this")))
                     {
                         FilteredItems.Clear();
                         var idx = 0;
@@ -781,7 +781,7 @@ namespace Artisan.UI.Tables
 
             if (CraftFiltered)
             {
-                if (!ImGui.Selectable($"Clear Filters"))
+                if (!ImGui.Selectable(Loc.T("Clear Filters")))
                     return;
 
                 CraftFiltered = false;
@@ -797,7 +797,7 @@ namespace Artisan.UI.Tables
 
             if (MonsterLookup)
             {
-                if (!ImGui.Selectable("Monster Loot Lookup"))
+                if (!ImGui.Selectable(Loc.T("Monster Loot Lookup")))
                     return;
 
                 try
@@ -811,7 +811,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Monster Loot Lookup (Please install Monster Loot Hunter)");
+                ImGui.TextDisabled(Loc.T("Monster Loot Lookup (Please install Monster Loot Hunter)"));
             }
         }
 
@@ -824,7 +824,7 @@ namespace Artisan.UI.Tables
             {
                 if (ItemVendorLocation.ItemHasVendor(item.Data.RowId))
                 {
-                    if (!ImGui.Selectable("Item Vendor Lookup"))
+                    if (!ImGui.Selectable(Loc.T("Item Vendor Lookup")))
                         return;
 
                     try
@@ -839,7 +839,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Item Vendor Lookup (Please install Item Vendor Location)");
+                ImGui.TextDisabled(Loc.T("Item Vendor Lookup (Please install Item Vendor Location)"));
             }
         }
 
@@ -848,7 +848,7 @@ namespace Artisan.UI.Tables
             if (item.Data.RowId == 0)
                 return;
 
-            if (!ImGui.Selectable("Search for Item"))
+            if (!ImGui.Selectable(Loc.T("Search for Item")))
                 return;
 
             try
@@ -869,7 +869,7 @@ namespace Artisan.UI.Tables
 
             if (GatherBuddy)
             {
-                if (!ImGui.Selectable("Gather Item"))
+                if (!ImGui.Selectable(Loc.T("Gather Item")))
                     return;
 
                 try
@@ -886,7 +886,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Gather Item (Please install Gatherbuddy)");
+                ImGui.TextDisabled(Loc.T("Gather Item (Please install Gatherbuddy)"));
             }
         }
     }

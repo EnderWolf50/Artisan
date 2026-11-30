@@ -60,67 +60,67 @@ public class ExpertSolverSettings
 
     public bool Draw()
     {
-        ImGui.TextWrapped($"The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes.");
+        ImGui.TextWrapped(Loc.T("The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes."));
         if (expertIcon != null)
         {
-            ImGui.TextWrapped($"This solver only applies to recipes with the");
+            ImGui.TextWrapped(Loc.T("This solver only applies to recipes with the"));
             ImGui.SameLine();
             ImGui.Image(expertIcon.Handle, expertIcon.Size, new Vector2(0, 0), new Vector2(1, 1), new Vector4(0.94f, 0.57f, 0f, 1f));
             ImGui.SameLine();
-            ImGui.TextWrapped($"icon in the crafting log.");
+            ImGui.TextWrapped(Loc.T("icon in the crafting log."));
         }
         bool changed = false;
         ImGui.Indent();
-        if (ImGui.CollapsingHeader("Opener Settings"))
+        if (ImGui.CollapsingHeader(Loc.T("Opener Settings")))
         {
-            changed |= ImGui.Checkbox($"Use {Skills.Reflect.NameOfAction()} instead of {Skills.MuscleMemory.NameOfAction()} for the opener", ref UseReflectOpener);
-            changed |= ImGui.Checkbox($"Allow spending {Skills.MuscleMemory.NameOfAction()} on {Skills.IntensiveSynthesis.NameOfAction()} (400%) rather than {Skills.RapidSynthesis.NameOfAction()} (500%) if {Condition.Good.ToLocalizedString()} {ConditionString}", ref MuMeIntensiveGood);
-            changed |= ImGui.Checkbox($"If {Condition.Malleable.ToLocalizedString()} {ConditionString} during {Skills.MuscleMemory.NameOfAction()}, use {Skills.HeartAndSoul.NameOfAction()} + {Skills.IntensiveSynthesis.NameOfAction()}", ref MuMeIntensiveMalleable);
-            changed |= ImGui.Checkbox($"If at last step of {Skills.MuscleMemory.NameOfAction()} and not {Condition.Centered.ToLocalizedString()} {ConditionString}, use {Skills.IntensiveSynthesis.NameOfAction()} (forcing via {Skills.HeartAndSoul.NameOfAction()} if necessary)", ref MuMeIntensiveLastResort);
-            changed |= ImGui.Checkbox($"Use {Skills.Manipulation.NameOfAction()} on {Condition.Primed.ToLocalizedString()} {ConditionString}, if {Skills.Veneration.NameOfAction()} is already active", ref MuMePrimedManip);
-            changed |= ImGui.Checkbox($"{Skills.Observe.NameOfAction()} during unfavourable {ConditionString} instead of spending {DurabilityString} on {Skills.RapidSynthesis.NameOfAction()}", ref MuMeAllowObserve);
-            ImGui.Text($"Allow {Skills.Manipulation.NameOfAction()} only if more than this amount of steps remain on {Skills.MuscleMemory.NameOfAction()}");
+            changed |= ImGui.Checkbox(Loc.F("Use {0} instead of {1} for the opener", Skills.Reflect.NameOfAction(), Skills.MuscleMemory.NameOfAction()), ref UseReflectOpener);
+            changed |= ImGui.Checkbox(Loc.F("Allow spending {0} on {1} (400%) rather than {2} (500%) if {3} {4}", Skills.MuscleMemory.NameOfAction(), Skills.IntensiveSynthesis.NameOfAction(), Skills.RapidSynthesis.NameOfAction(), Condition.Good.ToLocalizedString(), ConditionString), ref MuMeIntensiveGood);
+            changed |= ImGui.Checkbox(Loc.F("If {0} {1} during {2}, use {3} + {4}", Condition.Malleable.ToLocalizedString(), ConditionString, Skills.MuscleMemory.NameOfAction(), Skills.HeartAndSoul.NameOfAction(), Skills.IntensiveSynthesis.NameOfAction()), ref MuMeIntensiveMalleable);
+            changed |= ImGui.Checkbox(Loc.F("If at last step of {0} and not {1} {2}, use {3} (forcing via {4} if necessary)", Skills.MuscleMemory.NameOfAction(), Condition.Centered.ToLocalizedString(), ConditionString, Skills.IntensiveSynthesis.NameOfAction(), Skills.HeartAndSoul.NameOfAction()), ref MuMeIntensiveLastResort);
+            changed |= ImGui.Checkbox(Loc.F("Use {0} on {1} {2}, if {3} is already active", Skills.Manipulation.NameOfAction(), Condition.Primed.ToLocalizedString(), ConditionString, Skills.Veneration.NameOfAction()), ref MuMePrimedManip);
+            changed |= ImGui.Checkbox(Loc.F("{0} during unfavourable {1} instead of spending {2} on {3}", Skills.Observe.NameOfAction(), ConditionString, DurabilityString, Skills.RapidSynthesis.NameOfAction()), ref MuMeAllowObserve);
+            ImGui.Text(Loc.F("Allow {0} only if more than this amount of steps remain on {1}", Skills.Manipulation.NameOfAction(), Skills.MuscleMemory.NameOfAction()));
             ImGui.PushItemWidth(250);
             changed |= ImGui.SliderInt("###MumeMinStepsForManip", ref MuMeMinStepsForManip, 0, 5);
-            ImGui.Text($"Allow {Skills.Veneration.NameOfAction()} only if more than this amount of steps remain on {Skills.MuscleMemory.NameOfAction()}");
+            ImGui.Text(Loc.F("Allow {0} only if more than this amount of steps remain on {1}", Skills.Veneration.NameOfAction(), Skills.MuscleMemory.NameOfAction()));
             ImGui.PushItemWidth(250);
             changed |= ImGui.SliderInt("###MuMeMinStepsForVene", ref MuMeMinStepsForVene, 0, 5);
         }
-        if (ImGui.CollapsingHeader("Main Rotation Settings"))
+        if (ImGui.CollapsingHeader(Loc.T("Main Rotation Settings")))
         {
-            ImGui.Text($"Minimum {Buffs.InnerQuiet.NameOfBuff()} stacks to spend {Skills.HeartAndSoul.NameOfAction()} on {Skills.PreciseTouch.NameOfAction()} (10 to disable)");
+            ImGui.Text(Loc.F("Minimum {0} stacks to spend {1} on {2} (10 to disable)", Buffs.InnerQuiet.NameOfBuff(), Skills.HeartAndSoul.NameOfAction(), Skills.PreciseTouch.NameOfAction()));
             ImGui.PushItemWidth(250);
             changed |= ImGui.SliderInt($"###MidMinIQForHSPrecise", ref MidMinIQForHSPrecise, 0, 10);
-            changed |= ImGui.Checkbox($"On low {DurabilityString}, prefer {Skills.Observe.NameOfAction()} over non-{Condition.Pliant.ToLocalizedString()} {Skills.Manipulation.NameOfAction()} before {Buffs.InnerQuiet.NameOfBuff()} has 10 stacks", ref MidBaitPliantWithObservePreQuality);
-            changed |= ImGui.Checkbox($"On low {DurabilityString}, prefer {Skills.Observe.NameOfAction()} over non-{Condition.Pliant.ToLocalizedString()} {Skills.Manipulation.NameOfAction()} / {Skills.Innovation.NameOfAction()}+{Skills.TrainedFinesse.NameOfAction()} after {Buffs.InnerQuiet.NameOfBuff()} has 10 stacks", ref MidBaitPliantWithObserveAfterIQ);
-            changed |= ImGui.Checkbox($"Use {Skills.Manipulation.NameOfAction()} on {Condition.Primed.ToLocalizedString()} {ConditionString} before {Buffs.InnerQuiet.NameOfBuff()} has 10 stacks", ref MidPrimedManipPreQuality);
-            changed |= ImGui.Checkbox($"Use {Skills.Manipulation.NameOfAction()} on {Condition.Primed.ToLocalizedString()} {ConditionString} after {Buffs.InnerQuiet.NameOfBuff()} has 10 stacks, if enough CP is available to utilize {DurabilityString} well", ref MidPrimedManipAfterIQ);
-            changed |= ImGui.Checkbox($"Allow {Skills.Observe.NameOfAction()} during unfavourable {ConditionString} without buffs", ref MidKeepHighDuraUnbuffed);
-            changed |= ImGui.Checkbox($"Allow {Skills.Observe.NameOfAction()} during unfavourable {ConditionString} under {Buffs.Veneration.NameOfBuff()}", ref MidKeepHighDuraVeneration);
-            changed |= ImGui.Checkbox($"Allow {Skills.Veneration.NameOfAction()} if we still have large {ProgressString} deficit (more than {Skills.IntensiveSynthesis.NameOfAction()} can complete) on {Condition.GoodOmen.ToLocalizedString()}", ref MidAllowVenerationGoodOmen);
-            changed |= ImGui.Checkbox($"Allow {Skills.Veneration.NameOfAction()} if we still have large {ProgressString} deficit (more than {Skills.RapidSynthesis.NameOfAction()} can complete) after {Buffs.InnerQuiet.NameOfBuff()} has 10 stacks", ref MidAllowVenerationAfterIQ);
-            changed |= ImGui.Checkbox($"Spend {Condition.Good.ToLocalizedString()} {ConditionString} on {Skills.IntensiveSynthesis.NameOfAction()} if we need more {ProgressString} without buffs", ref MidAllowIntensiveUnbuffed);
-            changed |= ImGui.Checkbox($"Spend {Condition.Good.ToLocalizedString()} {ConditionString} on {Skills.IntensiveSynthesis.NameOfAction()} if we need more {ProgressString} under {Skills.Veneration.NameOfAction()}", ref MidAllowIntensiveVeneration);
-            changed |= ImGui.Checkbox($"Spend {Condition.Good.ToLocalizedString()} {ConditionString} on {Skills.PreciseTouch.NameOfAction()} if we need more {Buffs.InnerQuiet.NameOfBuff()} stacks", ref MidAllowPrecise);
-            changed |= ImGui.Checkbox($"Consider {Condition.Sturdy.ToLocalizedString()} {ConditionString} {Skills.HeartAndSoul.NameOfAction()} + {Skills.PreciseTouch.NameOfAction()} a good move for building {Buffs.InnerQuiet.NameOfBuff()} stacks", ref MidAllowSturdyPreсise);
-            changed |= ImGui.Checkbox($"Consider {Condition.Centered.ToLocalizedString()} {ConditionString} {Skills.HastyTouch.NameOfAction()} a good move for building {Buffs.InnerQuiet.NameOfBuff()} stacks (85% success, 10 {DurabilityString})", ref MidAllowCenteredHasty);
-            changed |= ImGui.Checkbox($"Consider {Condition.Sturdy.ToLocalizedString()} {ConditionString} {Skills.HastyTouch.NameOfAction()} a good move for building {Buffs.InnerQuiet.NameOfBuff()} stacks (50% success, 5 {DurabilityString})", ref MidAllowSturdyHasty);
-            changed |= ImGui.Checkbox($"Consider {Skills.PreparatoryTouch.NameOfAction()} a good move under {Condition.Good.ToLocalizedString()} {ConditionString} + {Buffs.Innovation.NameOfBuff()} + {Buffs.GreatStrides.NameOfBuff()}, assuming we have enough {DurabilityString}", ref MidAllowGoodPrep);
-            changed |= ImGui.Checkbox($"Consider {Skills.PreparatoryTouch.NameOfAction()} a good move under {Condition.Sturdy.ToLocalizedString()} {ConditionString} + {Buffs.Innovation.NameOfBuff()}, assuming we have enough {DurabilityString}", ref MidAllowSturdyPrep);
-            changed |= ImGui.Checkbox($"Use {Skills.GreatStrides.NameOfAction()} before {Skills.Innovation.NameOfAction()} + {QualityString} combos", ref MidGSBeforeInno);
-            changed |= ImGui.Checkbox($"Finish {ProgressString} before starting {QualityString} phase", ref MidFinishProgressBeforeQuality);
-            changed |= ImGui.Checkbox($"{Skills.Observe.NameOfAction()} on {Condition.GoodOmen.ToLocalizedString()} {ConditionString} if we would otherwise use {Skills.TricksOfTrade.NameOfAction()} on {Condition.Good.ToLocalizedString()} {ConditionString}", ref MidObserveGoodOmenForTricks);
-			changed |= ImGui.Checkbox($"Allow {Skills.RapidSynthesis.NameOfAction()} to be used if expert solver is stuck. Disabling may interrupt AFK crafting, but is safer for semi-afk", ref RapidSynthYoloAllowed);
+            changed |= ImGui.Checkbox(Loc.F("On low {0}, prefer {1} over non-{2} {3} before {4} has 10 stacks", DurabilityString, Skills.Observe.NameOfAction(), Condition.Pliant.ToLocalizedString(), Skills.Manipulation.NameOfAction(), Buffs.InnerQuiet.NameOfBuff()), ref MidBaitPliantWithObservePreQuality);
+            changed |= ImGui.Checkbox(Loc.F("On low {0}, prefer {1} over non-{2} {3} / {4}+{5} after {6} has 10 stacks", DurabilityString, Skills.Observe.NameOfAction(), Condition.Pliant.ToLocalizedString(), Skills.Manipulation.NameOfAction(), Skills.Innovation.NameOfAction(), Skills.TrainedFinesse.NameOfAction(), Buffs.InnerQuiet.NameOfBuff()), ref MidBaitPliantWithObserveAfterIQ);
+            changed |= ImGui.Checkbox(Loc.F("Use {0} on {1} {2} before {3} has 10 stacks", Skills.Manipulation.NameOfAction(), Condition.Primed.ToLocalizedString(), ConditionString, Buffs.InnerQuiet.NameOfBuff()), ref MidPrimedManipPreQuality);
+            changed |= ImGui.Checkbox(Loc.F("Use {0} on {1} {2} after {3} has 10 stacks, if enough CP is available to utilize {4} well", Skills.Manipulation.NameOfAction(), Condition.Primed.ToLocalizedString(), ConditionString, Buffs.InnerQuiet.NameOfBuff(), DurabilityString), ref MidPrimedManipAfterIQ);
+            changed |= ImGui.Checkbox(Loc.F("Allow {0} during unfavourable {1} without buffs", Skills.Observe.NameOfAction(), ConditionString), ref MidKeepHighDuraUnbuffed);
+            changed |= ImGui.Checkbox(Loc.F("Allow {0} during unfavourable {1} under {2}", Skills.Observe.NameOfAction(), ConditionString, Buffs.Veneration.NameOfBuff()), ref MidKeepHighDuraVeneration);
+            changed |= ImGui.Checkbox(Loc.F("Allow {0} if we still have large {1} deficit (more than {2} can complete) on {3}", Skills.Veneration.NameOfAction(), ProgressString, Skills.IntensiveSynthesis.NameOfAction(), Condition.GoodOmen.ToLocalizedString()), ref MidAllowVenerationGoodOmen);
+            changed |= ImGui.Checkbox(Loc.F("Allow {0} if we still have large {1} deficit (more than {2} can complete) after {3} has 10 stacks", Skills.Veneration.NameOfAction(), ProgressString, Skills.RapidSynthesis.NameOfAction(), Buffs.InnerQuiet.NameOfBuff()), ref MidAllowVenerationAfterIQ);
+            changed |= ImGui.Checkbox(Loc.F("Spend {0} {1} on {2} if we need more {3} without buffs", Condition.Good.ToLocalizedString(), ConditionString, Skills.IntensiveSynthesis.NameOfAction(), ProgressString), ref MidAllowIntensiveUnbuffed);
+            changed |= ImGui.Checkbox(Loc.F("Spend {0} {1} on {2} if we need more {3} under {4}", Condition.Good.ToLocalizedString(), ConditionString, Skills.IntensiveSynthesis.NameOfAction(), ProgressString, Skills.Veneration.NameOfAction()), ref MidAllowIntensiveVeneration);
+            changed |= ImGui.Checkbox(Loc.F("Spend {0} {1} on {2} if we need more {3} stacks", Condition.Good.ToLocalizedString(), ConditionString, Skills.PreciseTouch.NameOfAction(), Buffs.InnerQuiet.NameOfBuff()), ref MidAllowPrecise);
+            changed |= ImGui.Checkbox(Loc.F("Consider {0} {1} {2} + {3} a good move for building {4} stacks", Condition.Sturdy.ToLocalizedString(), ConditionString, Skills.HeartAndSoul.NameOfAction(), Skills.PreciseTouch.NameOfAction(), Buffs.InnerQuiet.NameOfBuff()), ref MidAllowSturdyPreсise);
+            changed |= ImGui.Checkbox(Loc.F("Consider {0} {1} {2} a good move for building {3} stacks (85% success, 10 {4})", Condition.Centered.ToLocalizedString(), ConditionString, Skills.HastyTouch.NameOfAction(), Buffs.InnerQuiet.NameOfBuff(), DurabilityString), ref MidAllowCenteredHasty);
+            changed |= ImGui.Checkbox(Loc.F("Consider {0} {1} {2} a good move for building {3} stacks (50% success, 5 {4})", Condition.Sturdy.ToLocalizedString(), ConditionString, Skills.HastyTouch.NameOfAction(), Buffs.InnerQuiet.NameOfBuff(), DurabilityString), ref MidAllowSturdyHasty);
+            changed |= ImGui.Checkbox(Loc.F("Consider {0} a good move under {1} {2} + {3} + {4}, assuming we have enough {5}", Skills.PreparatoryTouch.NameOfAction(), Condition.Good.ToLocalizedString(), ConditionString, Buffs.Innovation.NameOfBuff(), Buffs.GreatStrides.NameOfBuff(), DurabilityString), ref MidAllowGoodPrep);
+            changed |= ImGui.Checkbox(Loc.F("Consider {0} a good move under {1} {2} + {3}, assuming we have enough {4}", Skills.PreparatoryTouch.NameOfAction(), Condition.Sturdy.ToLocalizedString(), ConditionString, Buffs.Innovation.NameOfBuff(), DurabilityString), ref MidAllowSturdyPrep);
+            changed |= ImGui.Checkbox(Loc.F("Use {0} before {1} + {2} combos", Skills.GreatStrides.NameOfAction(), Skills.Innovation.NameOfAction(), QualityString), ref MidGSBeforeInno);
+            changed |= ImGui.Checkbox(Loc.F("Finish {0} before starting {1} phase", ProgressString, QualityString), ref MidFinishProgressBeforeQuality);
+            changed |= ImGui.Checkbox(Loc.F("{0} on {1} {2} if we would otherwise use {3} on {4} {5}", Skills.Observe.NameOfAction(), Condition.GoodOmen.ToLocalizedString(), ConditionString, Skills.TricksOfTrade.NameOfAction(), Condition.Good.ToLocalizedString(), ConditionString), ref MidObserveGoodOmenForTricks);
+			changed |= ImGui.Checkbox(Loc.F("Allow {0} to be used if expert solver is stuck. Disabling may interrupt AFK crafting, but is safer for semi-afk", Skills.RapidSynthesis.NameOfAction()), ref RapidSynthYoloAllowed);
         }
         ImGui.Unindent();
-        changed |= ImGui.Checkbox("Max out Ishgard Restoration recipes instead of just hitting max breakpoint", ref MaxIshgardRecipes);
-        ImGuiComponents.HelpMarker("This will try to maximise quality to earn more Skyward points.");
-        changed |= ImGui.Checkbox($"Finisher: use {Skills.CarefulObservation.NameOfAction()} to try baiting {Condition.Good.ToLocalizedString()} {ConditionString} for {Skills.ByregotsBlessing.NameOfAction()}", ref FinisherBaitGoodByregot);
-        changed |= ImGui.Checkbox($"Emergency: use {Skills.CarefulObservation.NameOfAction()} to try baiting {Condition.Good.ToLocalizedString()} {ConditionString} for {Skills.TricksOfTrade.NameOfAction()} if really low on CP", ref EmergencyCPBaitGood);
-        changed |= ImGui.Checkbox($"Use {Skills.MaterialMiracle.NameOfAction()} in Cosmic Exploration", ref UseMaterialMiracle);
+        changed |= ImGui.Checkbox(Loc.T("Max out Ishgard Restoration recipes instead of just hitting max breakpoint"), ref MaxIshgardRecipes);
+        ImGuiComponents.HelpMarker(Loc.T("This will try to maximise quality to earn more Skyward points."));
+        changed |= ImGui.Checkbox(Loc.F("Finisher: use {0} to try baiting {1} {2} for {3}", Skills.CarefulObservation.NameOfAction(), Condition.Good.ToLocalizedString(), ConditionString, Skills.ByregotsBlessing.NameOfAction()), ref FinisherBaitGoodByregot);
+        changed |= ImGui.Checkbox(Loc.F("Emergency: use {0} to try baiting {1} {2} for {3} if really low on CP", Skills.CarefulObservation.NameOfAction(), Condition.Good.ToLocalizedString(), ConditionString, Skills.TricksOfTrade.NameOfAction()), ref EmergencyCPBaitGood);
+        changed |= ImGui.Checkbox(Loc.F("Use {0} in Cosmic Exploration", Skills.MaterialMiracle.NameOfAction()), ref UseMaterialMiracle);
 		ImGui.PushItemWidth(250);
-		changed |= ImGui.SliderInt($"Minimum steps to execute before trying {Skills.MaterialMiracle.NameOfAction()}###MinimumStepsBeforeMiracle", ref MinimumStepsBeforeMiracle, 0, 20);
-        if (ImGuiEx.ButtonCtrl("Reset Expert Solver Settings To Default"))
+		changed |= ImGui.SliderInt(Loc.F("Minimum steps to execute before trying {0}###MinimumStepsBeforeMiracle", Skills.MaterialMiracle.NameOfAction()), ref MinimumStepsBeforeMiracle, 0, 20);
+        if (ImGuiEx.ButtonCtrl(Loc.T("Reset Expert Solver Settings To Default")))
         {
             P.Config.ExpertSolverConfig = new();
             changed |= true;

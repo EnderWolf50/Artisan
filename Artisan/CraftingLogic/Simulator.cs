@@ -41,7 +41,7 @@ public static class Simulator
 
     public static string ToOutputString(this CraftStatus status)
     {
-        return status.GetAttribute<DescriptionAttribute>().Description;
+        return Loc.T(status.GetAttribute<DescriptionAttribute>().Description);
     }
 
     public enum ExecuteResult
@@ -113,7 +113,7 @@ public static class Simulator
     {
         hintColor = ImGuiColors.DalamudWhite;
         var solver = CraftingProcessor.GetSolverForRecipe(config, craft).CreateSolver(craft);
-        if (solver == null) return "No valid solver found.";
+        if (solver == null) return Loc.T("No valid solver found.");
         var startingQuality = GetStartingQuality(recipe, assumeMaxStartingQuality, craft.StatLevel);
         var time = SolverUtils.EstimateCraftTime(solver, craft, startingQuality);
         var result = SolverUtils.SimulateSolverExecution(solver, craft, startingQuality);
@@ -122,17 +122,17 @@ public static class Simulator
 
         string solverHint = status switch
         {
-            CraftStatus.InProgress => "Craft did not finish (solver failed to return any more steps before finishing).",
-            CraftStatus.FailedDurability => $"Craft failed due to durability shortage. (P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%)",
-            CraftStatus.FailedMinQuality => $"Craft completed but didn't meet minimum quality(P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%).",
-            CraftStatus.SucceededQ1 => $"Craft completed and managed to hit 1st quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ2 => $"Craft completed and managed to hit 2nd quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ3 => $"Craft completed and managed to hit 3rd quality threshold in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededMaxQuality => $"Craft completed with full quality in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededSomeQuality => $"Craft completed but didn't max out quality ({hq}%) in {time.TotalSeconds:f0}s",
-            CraftStatus.SucceededNoQualityReq => $"Craft completed, no quality required in {time.TotalSeconds:f0}s!",
-            CraftStatus.Count => "You shouldn't be able to see this. Report it please.",
-            _ => "You shouldn't be able to see this. Report it please.",
+            CraftStatus.InProgress => Loc.T("Craft did not finish (solver failed to return any more steps before finishing)."),
+            CraftStatus.FailedDurability => Loc.F("Craft failed due to durability shortage. (P: {0:f0}%, Q: {1:f0}%)", (float)result.Progress / craft.CraftProgress * 100, (float)result.Quality / craft.CraftQualityMax * 100),
+            CraftStatus.FailedMinQuality => Loc.F("Craft completed but didn't meet minimum quality(P: {0:f0}%, Q: {1:f0}%).", (float)result.Progress / craft.CraftProgress * 100, (float)result.Quality / craft.CraftQualityMax * 100),
+            CraftStatus.SucceededQ1 => Loc.F("Craft completed and managed to hit 1st quality threshold in {0:f0}s.", time.TotalSeconds),
+            CraftStatus.SucceededQ2 => Loc.F("Craft completed and managed to hit 2nd quality threshold in {0:f0}s.", time.TotalSeconds),
+            CraftStatus.SucceededQ3 => Loc.F("Craft completed and managed to hit 3rd quality threshold in {0:f0}s!", time.TotalSeconds),
+            CraftStatus.SucceededMaxQuality => Loc.F("Craft completed with full quality in {0:f0}s!", time.TotalSeconds),
+            CraftStatus.SucceededSomeQuality => Loc.F("Craft completed but didn't max out quality ({0}%) in {1:f0}s", hq, time.TotalSeconds),
+            CraftStatus.SucceededNoQualityReq => Loc.F("Craft completed, no quality required in {0:f0}s!", time.TotalSeconds),
+            CraftStatus.Count => Loc.T("You shouldn't be able to see this. Report it please."),
+            _ => Loc.T("You shouldn't be able to see this. Report it please."),
         };
 
 
@@ -303,19 +303,19 @@ public static class Simulator
         {
             reason = action switch
             {
-                Skills.IntensiveSynthesis or Skills.PreciseTouch or Skills.TricksOfTrade => "Condition is not Good/Excellent or Heart and Soul is not active",
-                Skills.PrudentSynthesis or Skills.PrudentTouch => "You have a Waste Not buff",
-                Skills.MuscleMemory or Skills.Reflect => "You are not on the first step of the craft",
-                Skills.TrainedFinesse => "You have less than 10 Inner Quiet stacks",
-                Skills.ByregotsBlessing => "You have 0 Inner Quiet stacks",
-                Skills.TrainedEye => craft.CraftExpert ? "Craft is expert" : step.Index != 1 ? "You are not on the first step of the craft" : "Craft is not 10 or more levels lower than your current level",
-                Skills.Manipulation => "You haven't unlocked Manipulation",
-                Skills.CarefulObservation => craft.Specialist ? Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : $"You already used Careful Observation 3 times" : "You are not a specialist",
-                Skills.HeartAndSoul => craft.Specialist ? Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : "You don't have Heart & Soul available anymore for this craft" : "You are not a specialist",
-                Skills.TrainedPerfection => "You have already used Trained Perfection",
-                Skills.DaringTouch => "Hasty Touch did not succeed",
-                Skills.QuickInnovation => !craft.Specialist ? "You are not a specialist" : Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : step.QuickInnoLeft == 0 ? "You don't have Quick Innovation available anymore for this craft" : step.InnovationLeft > 0 ? "You have an Innovation buff" : "",
-                Skills.MaterialMiracle => !craft.MissionHasMaterialMiracle ? "This craft cannot use Material Miracle" : step.MaterialMiracleActive ? "You already have Material Miracle active" : step.MaterialMiracleCharges == 0 ? "You have no more charges" : ""
+                Skills.IntensiveSynthesis or Skills.PreciseTouch or Skills.TricksOfTrade => Loc.T("Condition is not Good/Excellent or Heart and Soul is not active"),
+                Skills.PrudentSynthesis or Skills.PrudentTouch => Loc.T("You have a Waste Not buff"),
+                Skills.MuscleMemory or Skills.Reflect => Loc.T("You are not on the first step of the craft"),
+                Skills.TrainedFinesse => Loc.T("You have less than 10 Inner Quiet stacks"),
+                Skills.ByregotsBlessing => Loc.T("You have 0 Inner Quiet stacks"),
+                Skills.TrainedEye => craft.CraftExpert ? Loc.T("Craft is expert") : step.Index != 1 ? Loc.T("You are not on the first step of the craft") : Loc.T("Craft is not 10 or more levels lower than your current level"),
+                Skills.Manipulation => Loc.T("You haven't unlocked Manipulation"),
+                Skills.CarefulObservation => craft.Specialist ? Crafting.DelineationCount() == 0 ? Loc.T("You have run out of Delineations.") : Loc.T("You already used Careful Observation 3 times") : Loc.T("You are not a specialist"),
+                Skills.HeartAndSoul => craft.Specialist ? Crafting.DelineationCount() == 0 ? Loc.T("You have run out of Delineations.") : Loc.T("You don't have Heart & Soul available anymore for this craft") : Loc.T("You are not a specialist"),
+                Skills.TrainedPerfection => Loc.T("You have already used Trained Perfection"),
+                Skills.DaringTouch => Loc.T("Hasty Touch did not succeed"),
+                Skills.QuickInnovation => !craft.Specialist ? Loc.T("You are not a specialist") : Crafting.DelineationCount() == 0 ? Loc.T("You have run out of Delineations.") : step.QuickInnoLeft == 0 ? Loc.T("You don't have Quick Innovation available anymore for this craft") : step.InnovationLeft > 0 ? Loc.T("You have an Innovation buff") : "",
+                Skills.MaterialMiracle => !craft.MissionHasMaterialMiracle ? Loc.T("This craft cannot use Material Miracle") : step.MaterialMiracleActive ? Loc.T("You already have Material Miracle active") : step.MaterialMiracleCharges == 0 ? Loc.T("You have no more charges") : ""
             };
 
             return true;

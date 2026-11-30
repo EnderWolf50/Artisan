@@ -44,17 +44,17 @@ namespace Artisan.CraftingLists
 
         public static void Draw()
         {
-            ImGui.TextWrapped($@"This section is for building lists based on certain criteria rather than individually. Give your list a name and select your criteria from below then select ""Build List"" and a new list will be created with all items that match the criteria. If you do not select any checkboxes then that category will be treated as ""Any"" or ""All"" except for which job crafts it.");
+            ImGui.TextWrapped(Loc.T("This section is for building lists based on certain criteria rather than individually. Give your list a name and select your criteria from below then select \"Build List\" and a new list will be created with all items that match the criteria. If you do not select any checkboxes then that category will be treated as \"Any\" or \"All\" except for which job crafts it."));
 
             ImGui.Separator();
 
-            ImGui.TextWrapped("List Name");
+            ImGui.TextWrapped(Loc.T("List Name"));
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X / 2);
             ImGui.InputText("###NameInput", ref listName, 300);
 
             ImGui.Columns(6, border: false);
 
-            ImGui.TextWrapped("Select Job(s)");
+            ImGui.TextWrapped(Loc.T("Select Job(s)"));
             if (ImGui.BeginListBox("###JobSelectListBox", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 110)))
             {
                 ImGui.Columns(2, border: false);
@@ -73,36 +73,36 @@ namespace Artisan.CraftingLists
             }
 
 
-            ImGui.TextWrapped($"Already Crafted Recipe");
+            ImGui.TextWrapped(Loc.T("Already Crafted Recipe"));
             if (ImGui.BeginListBox("###AlreadyCraftedRecipes", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2,    border: false);
                 bool yes = alreadyCrafted[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     alreadyCrafted[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = alreadyCrafted[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     alreadyCrafted[2] = no;
                 }
                 ImGui.EndListBox();
             }
 
-            ImGui.TextWrapped($"Collectable Recipe");
+            ImGui.TextWrapped(Loc.T("Collectable Recipe"));
             if (ImGui.BeginListBox("###CollectableRecipes", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2,    border: false);
                 bool yes = isCollectable[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     isCollectable[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = isCollectable[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     isCollectable[2] = no;
                 }
@@ -111,7 +111,7 @@ namespace Artisan.CraftingLists
             }
             ImGui.NextColumn();
 
-            ImGui.TextWrapped($"Max Durability");
+            ImGui.TextWrapped(Loc.T("Max Durability"));
             if (ImGui.BeginListBox("###SpecialListDurability", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 110)))
             {
                 ImGui.Columns(2, border: false);
@@ -129,18 +129,18 @@ namespace Artisan.CraftingLists
                 DurY = ImGui.GetCursorPosY();
             }
 
-            ImGui.TextWrapped($"Level-based Recipes");
+            ImGui.TextWrapped(Loc.T("Level-based Recipes"));
             if (ImGui.BeginListBox("###IsLevelBasedRecipe", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2, "DefaultID"    , false);
                 bool yes = isLevelBased[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     isLevelBased[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = isLevelBased[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     isLevelBased[2] = no;
                 }
@@ -149,18 +149,18 @@ namespace Artisan.CraftingLists
             }
 
 
-            ImGui.TextWrapped($"HQable Recipe");
+            ImGui.TextWrapped(Loc.T("HQable Recipe"));
             if (ImGui.BeginListBox("###HQRecipes", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2, border: false);
                 bool yes = isHQAble[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     isHQAble[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = isHQAble[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     isHQAble[2] = no;
                 }
@@ -169,43 +169,43 @@ namespace Artisan.CraftingLists
             }
 
             ImGui.NextColumn();
-            ImGui.TextWrapped("Minimum Level");
+            ImGui.TextWrapped(Loc.T("Minimum Level"));
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
             ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ImGui.GetStyle().FramePadding with { Y = 5 });
             ImGui.SliderInt("###SpecialListMinLevel", ref minLevel, 1, 100);
             ImGui.PopStyleVar();
 
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-            ImGui.TextWrapped($"Recipe from a Book");
+            ImGui.TextWrapped(Loc.T("Recipe from a Book"));
             if (ImGui.BeginListBox("###UnlockableRecipe", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2,    border: false);
                 bool yes = hasToBeUnlocked[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     hasToBeUnlocked[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = hasToBeUnlocked[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     hasToBeUnlocked[2] = no;
                 }
                 ImGui.EndListBox();
             }
 
-            ImGui.TextWrapped($"Quest Only Recipe");
+            ImGui.TextWrapped(Loc.T("Quest Only Recipe"));
             if (ImGui.BeginListBox("###QuestRecipe", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2, border: false);
                 bool yes = questRecipe[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     questRecipe[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = questRecipe[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     questRecipe[2] = no;
                 }
@@ -213,8 +213,8 @@ namespace Artisan.CraftingLists
             }
 
 
-            ImGui.TextWrapped($"Name Contains");
-            ImGuiComponents.HelpMarker("Supports RegEx.");
+            ImGui.TextWrapped(Loc.T("Name Contains"));
+            ImGuiComponents.HelpMarker(Loc.T("Supports RegEx."));
             ImGuiEx.SetNextItemFullWidth();
             ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ImGui.GetStyle().FramePadding with { Y = 5 });
             ImGui.InputText($"###NameContains", ref Contains, 100);
@@ -222,42 +222,42 @@ namespace Artisan.CraftingLists
             ImGui.PopStyleVar();
             ImGui.NextColumn();
 
-            ImGui.TextWrapped("Max Level");
+            ImGui.TextWrapped(Loc.T("Max Level"));
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
             ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ImGui.GetStyle().FramePadding with { Y = 5});
             ImGui.SliderInt("###SpecialListMaxLevel", ref maxLevel, 1, 100);
             ImGui.PopStyleVar();
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-            ImGui.TextWrapped($"Expert Recipe");
+            ImGui.TextWrapped(Loc.T("Expert Recipe"));
             if (ImGui.BeginListBox("###ExpertRecipe", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2, border: false);
                 bool yes = isExpert[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     isExpert[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = isExpert[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     isExpert[2] = no;
                 }
                 ImGui.EndListBox();
             }
 
-            ImGui.TextWrapped($"Secondary Recipe");
+            ImGui.TextWrapped(Loc.T("Secondary Recipe"));
             if (ImGui.BeginListBox("###SecondaryRecipes", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 32f.Scale())))
             {
                 ImGui.Columns(2, border: false);
                 bool yes = isSecondary[1];
-                if (ImGui.Checkbox("Yes", ref yes))
+                if (ImGui.Checkbox(Loc.T("Yes"), ref yes))
                 {
                     isSecondary[1] = yes;
                 }
                 ImGui.NextColumn();
                 bool no = isSecondary[2];
-                if (ImGui.Checkbox("No", ref no))
+                if (ImGui.Checkbox(Loc.T("No"), ref no))
                 {
                     isSecondary[2] = no;
                 }
@@ -267,11 +267,11 @@ namespace Artisan.CraftingLists
             ImGui.NextColumn();
 
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-            ImGui.TextWrapped($"Min. Craftsmanship");
+            ImGui.TextWrapped(Loc.T("Min. Craftsmanship"));
             ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ImGui.GetStyle().FramePadding with { Y = 5 });
             ImGui.SliderInt($"###MinCraftsmanship", ref minCraftsmanship, LuminaSheets.RecipeSheet.Values.Min(x => x.RequiredCraftsmanship), LuminaSheets.RecipeSheet.Values.Max(x => x.RequiredCraftsmanship));
             ImGui.PopStyleVar();
-            ImGui.TextWrapped("Amount Result");
+            ImGui.TextWrapped(Loc.T("Amount Result"));
             if (ImGui.BeginListBox("###Yields", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 120f.Scale())))
             {
                 ImGui.Columns(2, border: false);
@@ -289,11 +289,11 @@ namespace Artisan.CraftingLists
 
             ImGui.NextColumn();
             ImGui.PushItemWidth(ImGui.GetContentRegionAvail().X);
-            ImGui.TextWrapped($"Min. Control");
+            ImGui.TextWrapped(Loc.T("Min. Control"));
             ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ImGui.GetStyle().FramePadding with { Y = 5 });
             ImGui.SliderInt($"###MinControl", ref minControl, LuminaSheets.RecipeSheet.Values.Min(x => x.RequiredControl), LuminaSheets.RecipeSheet.Values.Max(x => x.RequiredControl));
             ImGui.PopStyleVar();
-            ImGui.TextWrapped("Stars");
+            ImGui.TextWrapped(Loc.T("Stars"));
             if (ImGui.BeginListBox("###Stars", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 120f.Scale())))
             {
                 foreach (var star in Stars)
@@ -313,7 +313,7 @@ namespace Artisan.CraftingLists
             ImGui.Columns(1);
             //ImGui.SetCursorPosY(DurY + 10);
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + 4);
-            ImGui.TextWrapped("Base Stats");
+            ImGui.TextWrapped(Loc.T("Base Stats"));
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + 4);
             if (ImGui.BeginListBox("###Stats", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 120)))
             {
@@ -335,26 +335,26 @@ namespace Artisan.CraftingLists
             ImGui.Columns(1);
 
             ImGui.Spacing();
-            if (ImGui.Button("Build List", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 0)))
+            if (ImGui.Button(Loc.T("Build List"), new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 0)))
             {
                 if (listName.IsNullOrWhitespace())
                 {
-                    Notify.Error("Please give your list a name.");
+                    Notify.Error(Loc.T("Please give your list a name."));
                     return;
                 }
 
-                Notify.Info("Your list is being created. Please wait.");
+                Notify.Info(Loc.T("Your list is being created. Please wait."));
                 Task.Run(() => CreateList(false)).ContinueWith(result => NotifySuccess(result));
             }
-            if (ImGui.Button("Build List (with subcrafts)", new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 0)))
+            if (ImGui.Button(Loc.T("Build List (with subcrafts)"), new System.Numerics.Vector2(ImGui.GetContentRegionAvail().X, 0)))
             {
                 if (listName.IsNullOrWhitespace())
                 {
-                    Notify.Error("Please give your list a name.");
+                    Notify.Error(Loc.T("Please give your list a name."));
                     return;
                 }
 
-                Notify.Info("Your list is being created. Please wait.");
+                Notify.Info(Loc.T("Your list is being created. Please wait."));
                 Task.Run(() => CreateList(true)).ContinueWith(result => NotifySuccess(result));
             }
         }
@@ -363,7 +363,7 @@ namespace Artisan.CraftingLists
         {
             if (result.Result)
             {
-                Notify.Success($"{listName} has been created.");
+                Notify.Success(Loc.F("{0} has been created.", listName));
                 return true;
             }
             return false;
@@ -603,7 +603,7 @@ namespace Artisan.CraftingLists
 
             if (recipes.Count == 0)
             {
-                Notify.Error("Your list has no items");
+                Notify.Error(Loc.T("Your list has no items"));
                 return false;
             }
 

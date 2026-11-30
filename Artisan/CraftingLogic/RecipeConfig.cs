@@ -74,10 +74,10 @@ public class RecipeConfig
     public bool RequiredPotionHQ => TempRequiredPotion != 0 ? TempPotionHQ : requiredPotion == Default ? P.Config.DefaultConsumables.requiredPotionHQ : requiredPotionHQ;
 
     
-    public string FoodName => requiredFood == Default && TempRequiredFood == 0 ? $"{P.Config.DefaultConsumables.FoodName} (Default)" : RequiredFood == Disabled ? "Disabled" : $"{(RequiredFoodHQ ? " " : "")}{ConsumableChecker.Food.FirstOrDefault(x => x.Id == RequiredFood).Name}";
-    public string PotionName => requiredPotion == Default && TempRequiredPotion == 0 ? $"{P.Config.DefaultConsumables.PotionName} (Default)" : RequiredPotion == Disabled ? "Disabled" : $"{(RequiredPotionHQ ? " " : "")}{ConsumableChecker.Pots.FirstOrDefault(x => x.Id == RequiredPotion).Name}";
-    public string ManualName => requiredManual == Default && TempRequiredManual == 0 ? $"{P.Config.DefaultConsumables.ManualName} (Default)" : RequiredManual == Disabled ? "Disabled" : $"{ConsumableChecker.Manuals.FirstOrDefault(x => x.Id == RequiredManual).Name}";
-    public string SquadronManualName => requiredSquadronManual == Default && TempRequiredSquadronManual == 0 ? $"{P.Config.DefaultConsumables.SquadronManualName} (Default)" : RequiredSquadronManual == Disabled ? "Disabled" : $"{ConsumableChecker.SquadronManuals.FirstOrDefault(x => x.Id == RequiredSquadronManual).Name}";
+    public string FoodName => requiredFood == Default && TempRequiredFood == 0 ? Loc.F("{0} (Default)", P.Config.DefaultConsumables.FoodName) : RequiredFood == Disabled ? Loc.T("Disabled") : $"{(RequiredFoodHQ ? " " : "")}{ConsumableChecker.Food.FirstOrDefault(x => x.Id == RequiredFood).Name}";
+    public string PotionName => requiredPotion == Default && TempRequiredPotion == 0 ? Loc.F("{0} (Default)", P.Config.DefaultConsumables.PotionName) : RequiredPotion == Disabled ? Loc.T("Disabled") : $"{(RequiredPotionHQ ? " " : "")}{ConsumableChecker.Pots.FirstOrDefault(x => x.Id == RequiredPotion).Name}";
+    public string ManualName => requiredManual == Default && TempRequiredManual == 0 ? Loc.F("{0} (Default)", P.Config.DefaultConsumables.ManualName) : RequiredManual == Disabled ? Loc.T("Disabled") : $"{ConsumableChecker.Manuals.FirstOrDefault(x => x.Id == RequiredManual).Name}";
+    public string SquadronManualName => requiredSquadronManual == Default && TempRequiredSquadronManual == 0 ? Loc.F("{0} (Default)", P.Config.DefaultConsumables.SquadronManualName) : RequiredSquadronManual == Disabled ? Loc.T("Disabled") : $"{ConsumableChecker.SquadronManuals.FirstOrDefault(x => x.Id == RequiredSquadronManual).Name}";
 
 
 
@@ -103,21 +103,21 @@ public class RecipeConfig
     public bool DrawFood(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Food Usage:");
+        ImGuiEx.TextV(Loc.T("Food Usage:"));
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         if (ImGui.BeginCombo("##foodBuff", FoodName))
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"Default ({P.Config.DefaultConsumables.FoodName})"))
+                if (ImGui.Selectable(Loc.F("Default ({0})", P.Config.DefaultConsumables.FoodName)))
                 {
                     requiredFood = Default;
                     requiredFoodHQ = false;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(Loc.T("Disable")))
             {
                 requiredFood = Disabled;
                 requiredFoodHQ = false;
@@ -149,21 +149,21 @@ public class RecipeConfig
     public bool DrawPotion(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Medicine Usage:");
+        ImGuiEx.TextV(Loc.T("Medicine Usage:"));
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         if (ImGui.BeginCombo("##potBuff", PotionName))
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"Default ({P.Config.DefaultConsumables.PotionName})"))
+                if (ImGui.Selectable(Loc.F("Default ({0})", P.Config.DefaultConsumables.PotionName)))
                 {
                     requiredPotion = Default;
                     requiredPotionHQ = false;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(Loc.T("Disable")))
             {
                 requiredPotion = Disabled;
                 requiredPotionHQ = false;
@@ -195,20 +195,20 @@ public class RecipeConfig
     public bool DrawManual(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Manual Usage:");
+        ImGuiEx.TextV(Loc.T("Manual Usage:"));
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         if (ImGui.BeginCombo("##manualBuff", ManualName))
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"Default ({P.Config.DefaultConsumables.ManualName})"))
+                if (ImGui.Selectable(Loc.F("Default ({0})", P.Config.DefaultConsumables.ManualName)))
                 {
                     requiredManual = Default;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(Loc.T("Disable")))
             {
                 requiredManual = Disabled;
                 changed = true;
@@ -231,20 +231,20 @@ public class RecipeConfig
     public bool DrawSquadronManual(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Squadron Manual:");
+        ImGuiEx.TextV(Loc.T("Squadron Manual:"));
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         if (ImGui.BeginCombo("##squadronManualBuff", SquadronManualName))
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"Default ({P.Config.DefaultConsumables.SquadronManualName})"))
+                if (ImGui.Selectable(Loc.F("Default ({0})", P.Config.DefaultConsumables.SquadronManualName)))
                 {
                     requiredSquadronManual = Default;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(Loc.T("Disable")))
             {
                 requiredSquadronManual = Disabled;
                 changed = true;
@@ -265,7 +265,7 @@ public class RecipeConfig
     public bool DrawSolver(CraftState craft, bool hasButton = false, bool liveStats = true)
     {
         bool changed = false;
-        ImGuiEx.TextV($"Solver:");
+        ImGuiEx.TextV(Loc.T("Solver:"));
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         var solver = CraftingProcessor.GetSolverForRecipe(this, craft);
@@ -276,7 +276,7 @@ public class RecipeConfig
                 if (opt == default) continue;
                 if (opt.UnsupportedReason.Length > 0)
                 {
-                    ImGui.Text($"{opt.Name} is unsupported - {opt.UnsupportedReason}");
+                    ImGui.Text(Loc.F("{0} is unsupported - {1}", opt.Name, opt.UnsupportedReason));
                 }
                 else
                 {
@@ -310,15 +310,15 @@ public class RecipeConfig
             if (solver.Name != "Expert Recipe Solver")
             {
                 if (craft.MissionHasMaterialMiracle && solver.Name == "Standard Recipe Solver" && P.Config.UseMaterialMiracle)
-                    ImGuiEx.TextWrapped($"This would use Material Miracle, which is not compatible with the simulator.");
+                    ImGuiEx.TextWrapped(Loc.T("This would use Material Miracle, which is not compatible with the simulator."));
                 else
                 if (solver.Name == "Raphael Recipe Solver" && !RaphaelCache.HasSolution(craft, out _))
-                    ImGuiEx.TextWrapped($"Unable to generate a simulator without a Raphael solution generated.");
+                    ImGuiEx.TextWrapped(Loc.T("Unable to generate a simulator without a Raphael solution generated."));
                 else
                     ImGuiEx.TextWrapped(hintColor, solverHint);
             }
             else
-                ImGuiEx.TextWrapped($"Please run this recipe in the simulator for results.");
+                ImGuiEx.TextWrapped(Loc.T("Please run this recipe in the simulator for results."));
 
             if (ImGui.IsItemClicked())
             {
@@ -361,7 +361,7 @@ public class RecipeConfig
 
             if (ImGui.IsItemHovered())
             {
-                ImGuiEx.Tooltip($"Click to open in simulator");
+                ImGuiEx.Tooltip(Loc.T("Click to open in simulator"));
             }
 
 

@@ -10,7 +10,7 @@ namespace Artisan.CraftingLogic.Solvers;
 
 public class MacroSolverDefinition : ISolverDefinition
 {
-    public string MouseoverDescription { get; set; } = "This is the equivalent of an in-game macro, with less restrictions.";
+    public string MouseoverDescription { get; set; } = Loc.T("This is the equivalent of an in-game macro, with less restrictions.");
 
     public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
     {
@@ -19,7 +19,7 @@ public class MacroSolverDefinition : ISolverDefinition
             if (m.Steps.Count == 0) continue;
 
             var statsOk = m.Options.MinCraftsmanship <= craft.StatCraftsmanship && m.Options.MinControl <= craft.StatControl && m.Options.MinCP <= craft.StatCP;
-            yield return new(this, m.ID, 0, $"Macro: {m.Name}", statsOk ? "" : "You do not meet the minimum stats for this macro");
+            yield return new(this, m.ID, 0, Loc.F("Macro: {0}", m.Name), statsOk ? "" : Loc.T("You do not meet the minimum stats for this macro"));
         }
     }
 
@@ -123,8 +123,8 @@ public class MacroSolver : Solver, ICraftValidator
         // we've run out of macro steps, see if we can use solver to continue
         // TODO: this is not a very good condition, it depends on external state...
         if (!P.Config.DisableMacroArtisanRecommendation || CraftingListUI.Processing)
-            return new(fallback?.Action ?? Skills.None, fallback?.Action is null ? $"Macro has completed, the fallback solver is not working{(craft.UnlockedManipulation ? " " : " (You need to unlock Manipulation) ")}so you will have to manually finish this" : "Macro has completed. Now continuing with solver.");
-        return new(Skills.None, "Macro has completed. Please continue to manually craft.");
+            return new(fallback?.Action ?? Skills.None, fallback?.Action is null ? Loc.F("Macro has completed, the fallback solver is not working{0}so you will have to manually finish this", (craft.UnlockedManipulation ? " " : Loc.T(" (You need to unlock Manipulation) "))) : Loc.T("Macro has completed. Now continuing with solver."));
+        return new(Skills.None, Loc.T("Macro has completed. Please continue to manually craft."));
     }
 
     private static bool ActionIsQuality(Skills skill) => skill is Skills.BasicTouch or Skills.StandardTouch or Skills.AdvancedTouch or Skills.HastyTouch or Skills.PreparatoryTouch
