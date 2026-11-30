@@ -1239,7 +1239,7 @@ ae7bfa160e	Artisan/UI/AssignerUI.cs	220	parser	-
 c3cb7fc43f	Artisan/UI/CraftMenuWindowUI.cs	98	preserve	-	, 			
 b4379aa6e5	Artisan/UI/CraftMenuWindowUI.cs	108	translate	P1	Use Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	使用奇蹟之材	
 ac6cf3295d	Artisan/UI/CraftMenuWindowUI.cs	115	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
-9ed67236b3	Artisan/UI/CraftMenuWindowUI.cs	125	translate	P1	Use multiple material miracles	material=材質#glossary	多次使用奇蹟之材	
+9ed67236b3	Artisan/UI/CraftMenuWindowUI.cs	125	translate	P1	Use multiple material miracles	!material=材質#glossary	多次使用奇蹟之材	
 6b2b9727c4	Artisan/UI/CraftMenuWindowUI.cs	136	translate	P1	"Warning: You have the ""Auto Focus Recipe Search"" SimpleTweak enabled. This is highly incompatible with Artisan and is recommended to disable it."	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Focus=主要活動#Addon:102637:0;!Recipe Search=配方搜尋#Addon:1412:0	警告：您啟用了 SimpleTweaks 的「Auto Focus Recipe Search」。此項目與 Artisan 高度不相容，建議停用。	
 38ac65dcfa	Artisan/UI/CraftingWindow.cs	26	translate	P0	Artisan Crafting Window	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	Artisan 製作視窗	
 190c2e5973	Artisan/UI/CraftingWindow.cs	45	translate	P1	Open Config		開啟設定	
@@ -1586,7 +1586,7 @@ da581c08b4	Artisan/UI/ListEditor.cs	1012	translate	P1	Close Help		關閉說明
 dd5de8cb30	Artisan/UI/ListEditor.cs	1020	translate	P1	Skip Crafting Unnecessary Materials	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;Materials=素材#Addon:1433:0	略過製作不必要的素材	
 88b721cddd	Artisan/UI/ListEditor.cs	1025	translate	P1	Will skip crafting any unnecessary materials required for your list.	Materials Required=所需素材#Addon:6641:0	將略過製作清單中任何不必要的所需素材。	
 bf59b5142c	Artisan/UI/ListEditor.cs	1030	translate	P1	Skip Up To List Amount		僅略過至清單數量	
-dab892a344	Artisan/UI/ListEditor.cs	1035	translate	P1	Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.\n\n	material=材質#glossary	當背包中某材料數量低於清單從零開始應製作的總量時，會繼續製作該材料。\n\n	
+dab892a344	Artisan/UI/ListEditor.cs	1035	translate	P1	Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.\n\n	!material=材質#glossary	當背包中某材料數量低於清單從零開始應製作的總量時，會繼續製作該材料。\n\n	
 0fc1fa5acf	Artisan/UI/ListEditor.cs	1036	translate	P1	[Recipe Amount Result] x [Number of Crafts] is less than [Inventory Amount].\n\n	Inventory=背包#Addon:12209:0	[配方成品數量] x [製作次數] 小於 [背包數量]。\n\n	
 b7e5dc5547	Artisan/UI/ListEditor.cs	1037	translate	P1	Use this when crafting materials for items not on your list (eg FC workshop projects)\n\n	!crafting materials=用於製作的素材#EObjName:2013688:0;Company Workshop=公會工坊#Addon:2122:0	當您要為清單外項目（例如公會工坊專案）製作材料時請使用此選項\n\n	
 3121c68eb2	Artisan/UI/ListEditor.cs	1038	translate	P1	This will also adjust the ingredient table's remaining column and colour validation to exclude checking for crafted items the ingredient may be used in.		這也會調整材料表的剩餘欄位與色彩標示，不再檢查使用該材料的成品庫存。	
@@ -1861,7 +1861,7 @@ fa47bc14ad	Artisan/UI/PluginUI.cs	626	translate	P1	Reset Cosmic Exploration Craf
 22b050b4a0	Artisan/UI/PluginUI.cs	636	translate	P1	Macro Settings	macro=巨集#glossary	巨集設定	glossary: macro=巨集
 0e43a79b99	Artisan/UI/PluginUI.cs	638	translate	P1	Skip Macro Steps if Unable To Use Action	macro=巨集#glossary	無法使用技能時略過巨集步驟	glossary: macro=巨集
 e5a2ca4ff9	Artisan/UI/PluginUI.cs	641	translate	P1	Prevent Artisan from Continuing After Macro Finishes	macro=巨集#glossary	巨集結束後阻止 Artisan 繼續執行	glossary: macro=巨集
-7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings	solver=求解器#glossary	Standard Recipe Solver 設定	glossary: solver=求解器
+7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings	!solver=求解器#glossary	Standard Recipe Solver 設定	glossary: solver=求解器
 093fe058ae	Artisan/UI/PluginUI.cs	646	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 6a5f907cb2	Artisan/UI/PluginUI.cs	652	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 89fb94fb43	Artisan/UI/PluginUI.cs	657	translate	P1	These 2 options allow you to make {0} a priority when condition is {1} or {2}.\n\nThis will replace {3} & {4} usage.\n\n{5} will still be used before learning these or under certain circumstances regardless of settings.	Condition=狀態#Addon:215:0	這 2 個選項可讓您在狀態為 {1} 或 {2} 時優先使用 {0}。\n\n這將會取代 {3} 與 {4} 的使用。\n\n無論設定如何，在學會上述技能前或特定情況下仍會使用 {5}。	
@@ -1879,10 +1879,10 @@ ab2f6d3282	Artisan/UI/PluginUI.cs	681	translate	P1	Middle		中等
 d9fbd1e83e	Artisan/UI/PluginUI.cs	693	translate	P1	Use Quality Starter ({0})	Quality=品質#Addon:216:0	使用品質起手技能（{0}）	
 ca22e42918	Artisan/UI/PluginUI.cs	695	translate	P1	This tends to be more favourable at lower durability crafts.		這通常在耐久較低的製作中較為有利。	
 4720255faf	Artisan/UI/PluginUI.cs	702	translate	P1	{0} - Max {1} stacks		{0} - 最高 {1} 層	
-fa48872791	Artisan/UI/PluginUI.cs	704	translate	P1	Will only use {0} up to the number of {1} stacks. This is useful to tweak conservation of CP.	tweak=調整#glossary	僅在 {1} 層數達到此上限前使用 {0}。這有助於微調 CP 節省。	
+fa48872791	Artisan/UI/PluginUI.cs	704	translate	P1	Will only use {0} up to the number of {1} stacks. This is useful to tweak conservation of CP.	!tweak=調整#glossary	僅在 {1} 層數達到此上限前使用 {0}。這有助於微調 CP 節省。	
 42de4d6416	Artisan/UI/PluginUI.cs	705	internal-id	-				
 d0d5c7b094	Artisan/UI/PluginUI.cs	708	translate	P1	Use Material Miracle when available	Material Miracle=奇蹟之材#Action:41269:0	可用時使用奇蹟之材	
-0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.	solver=求解器#glossary	這會在增益持續期間將 Standard Recipe Solver 切換為 Expert Solver。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
+0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.	!solver=求解器#glossary	這會在增益持續期間將 Standard Recipe Solver 切換為 Expert Solver。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
 1c8b51bc9f	Artisan/UI/PluginUI.cs	712	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
 adf81e6288	Artisan/UI/PluginUI.cs	718	translate	P1	Use more than once per craft.		單次製作中可使用超過一次。	
 8740a8b620	Artisan/UI/PluginUI.cs	726	translate	P1	Expert Recipe Solver Settings	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器設定	glossary: solver=求解器
@@ -1894,7 +1894,7 @@ ad9b356dbf	Artisan/UI/PluginUI.cs	767	translate	P1	This is the box that highligh
 f56e9e81f8	Artisan/UI/PluginUI.cs	769	translate	P1	Disable recommendation toasts	toast=快顯通知#glossary	停用推薦快顯通知	
 2a2c3a9fea	Artisan/UI/PluginUI.cs	775	translate	P1	These are the pop-ups whenever a new action is recommended.		這些是每次推薦新技能時顯示的彈出提示。	
 cf4fdf85b2	Artisan/UI/PluginUI.cs	778	translate	P1	Keep Recipe List mini-menu position attached to Recipe List.		讓配方清單迷你選單保持附著於配方清單。	
-94b3acbf95	Artisan/UI/PluginUI.cs	786	translate	P1	Pin mini-menu position	pin=釘選#glossary	固定迷你選單位置	
+94b3acbf95	Artisan/UI/PluginUI.cs	786	translate	P1	Pin mini-menu position	!pin=釘選#glossary	固定迷你選單位置	
 607d632ba3	Artisan/UI/PluginUI.cs	792	translate	P1	Reset Recipe List mini-menu position		重設配方清單迷你選單位置	
 4228474fdd	Artisan/UI/PluginUI.cs	797	translate	P1	Expanded Search Bar Functionality	Expanded=展開#Addon:7644:0	展開搜尋列功能	
 008a110cb4	Artisan/UI/PluginUI.cs	801	translate	P1	Expands the search bar in the recipe menu with instant results and functionality to click to open recipes.		擴充配方選單中的搜尋列，提供即時結果與點擊開啟配方功能。	
