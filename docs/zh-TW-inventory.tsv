@@ -48,8 +48,8 @@ ea46d02161	Artisan/Autocraft/ConsumableChecker.cs	209	translate	P0	Potion not fo
 ca4436551f	Artisan/Autocraft/ConsumableChecker.cs	210	translate	P0	Potion not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到藥水。正在停用 Endurance。	
 47ad66a41a	Artisan/Autocraft/ConsumableChecker.cs	228	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用 Endurance。	
 e2d00c2784	Artisan/Autocraft/ConsumableChecker.cs	229	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用 Endurance。	
-be5461f90f	Artisan/Autocraft/ConsumableChecker.cs	247	translate	P0	Squadron Manual not found. Disabling Endurance.	Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到冒險者分隊指南。正在停用 Endurance。	
-c1c9ced770	Artisan/Autocraft/ConsumableChecker.cs	248	translate	P0	Squadron Manual not found. Disabling Endurance.	Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到冒險者分隊指南。正在停用 Endurance。	
+be5461f90f	Artisan/Autocraft/ConsumableChecker.cs	247	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用 Endurance。	
+c1c9ced770	Artisan/Autocraft/ConsumableChecker.cs	248	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用 Endurance。	
 24882126b4	Artisan/Autocraft/Endurance.cs	74	translate	P1	No Recipe Selected		未選擇配方	
 312d0fa2c2	Artisan/Autocraft/Endurance.cs	85	log	-	Endurance toggled off			
 cf056324a0	Artisan/Autocraft/Endurance.cs	102	translate	P1	Processing list...		正在處理清單……	
@@ -183,7 +183,7 @@ b251a5f915	Artisan/CraftingList/CraftingList.cs	171	preserve	-	WKSRecipeNotebook
 4bb57d2d51	Artisan/CraftingList/CraftingList.cs	225	log	-	End of Index			
 a910433eb2	Artisan/CraftingList/CraftingList.cs	257	translate	P0	You haven't unlocked the recipe book 	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您尚未解鎖此配方所需的製作秘笈 	
 57c7982d49	Artisan/CraftingList/CraftingList.cs	263	translate	P0	 for this recipe. Moving on.	!Moving On=追星#Quest:66712:0	，將繼續下一個項目。	
-8fa39f15d1	Artisan/CraftingList/CraftingList.cs	288	translate	P0	Skipping {0} due to having enough in inventory [Skip Items you already have enough of]	Items=物品#Addon:3650:0	因背包中已有足夠數量而略過 {0} [略過已有足夠數量的物品]	
+8fa39f15d1	Artisan/CraftingList/CraftingList.cs	288	translate	P0	Skipping {0} due to having enough in inventory [Skip Items you already have enough of]	!Items=物品#Addon:3650:0	因背包中已有足夠數量而略過 {0} [略過已有足夠數量的項目]	
 882b344667	Artisan/CraftingList/CraftingList.cs	305	translate	P0	Insufficient materials for {0}. Moving on.	!Insufficient=供少於求#Addon:15184:0;!Moving On=追星#Quest:66712:0	{0} 的材料不足，將繼續下一個項目。	
 7cf12f78b9	Artisan/CraftingList/CraftingList.cs	338	translate	P0	Insufficient level to craft this item. Moving on.	Insufficient Level=等級不足#Addon:12720:0;!Moving On=追星#Quest:66712:0	等級不足，無法製作此道具，將繼續下一個項目。	
 373a15dc25	Artisan/CraftingList/CraftingList.cs	410	preserve	-	ListQS99WaitStart			
@@ -311,15 +311,15 @@ e38cbfe9b1	Artisan/CraftingList/Teamcraft.cs	121	translate	P1	List Name		清單�
 94c28e7b99	Artisan/CraftingList/Teamcraft.cs	123	translate	P1	Guide to importing lists.\n\n	!Guide=查看說明#Addon:14263:0	清單匯入指南。\n\n	
 8c05b9905d	Artisan/CraftingList/Teamcraft.cs	124	translate	P1	Step 1. Open a list on Teamcraft with the items you wish to craft.\n\n		步驟 1：在 Teamcraft 開啟包含您想製作道具的清單。\n\n	
 b6a66e1205	Artisan/CraftingList/Teamcraft.cs	125	translate	P1	"Step 2. Find the pre crafts section and click the ""Copy as Text"" button.\n\n"		步驟 2：找到半成品區塊並點擊「Copy as Text」按鈕。\n\n	
-22a4139aac	Artisan/CraftingList/Teamcraft.cs	126	translate	P1	Step 3. Paste into the Pre-Craft Items box in this window.\n\n	!Craft=開始製作#Addon:14304:0;Items=物品#Addon:3650:0;pre-craft=半成品#glossary	步驟 3：貼上到此視窗中的半成品物品欄。\n\n	glossary: sub-craft=半成品
+22a4139aac	Artisan/CraftingList/Teamcraft.cs	126	translate	P1	Step 3. Paste into the Pre-Craft Items box in this window.\n\n	!Craft=開始製作#Addon:14304:0;!Items=物品#Addon:3650:0;pre-craft=半成品#glossary	步驟 3：貼到此視窗中的「半成品」輸入框。\n\n	glossary: sub-craft=半成品
 1a60f5e0c0	Artisan/CraftingList/Teamcraft.cs	127	translate	P1	Step 4. Repeat Step 2 & 3 but for the final items section.\n\n		步驟 4：對最終成品區塊重複步驟 2 與步驟 3。\n\n	
 9eae37c6e6	Artisan/CraftingList/Teamcraft.cs	128	translate	P1	Step 5. Give your list a name and click import.		步驟 5：為清單命名並點擊匯入。	
 87ce46e98d	Artisan/CraftingList/Teamcraft.cs	129	internal-id	-				
-10d9b91447	Artisan/CraftingList/Teamcraft.cs	130	translate	P1	Pre-craft Items	Items=物品#Addon:3650:0;pre-craft=半成品#glossary	半成品物品	glossary: sub-craft=半成品
+10d9b91447	Artisan/CraftingList/Teamcraft.cs	130	translate	P1	Pre-craft Items	!Items=物品#Addon:3650:0;pre-craft=半成品#glossary	半成品	glossary: sub-craft=半成品
 3bd438eb35	Artisan/CraftingList/Teamcraft.cs	131	internal-id	-				
 4618a3bda8	Artisan/CraftingList/Teamcraft.cs	134	translate	P1	Import as Quick Synth	quick synth=簡易製作#glossary	以簡易製作匯入	glossary: quick synth=簡易製作
 a64bed46a4	Artisan/CraftingList/Teamcraft.cs	136	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.	quick synth=簡易製作#glossary	因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
-8c956aedf4	Artisan/CraftingList/Teamcraft.cs	137	translate	P1	Final Items	Items=物品#Addon:3650:0	最終成品物品	
+8c956aedf4	Artisan/CraftingList/Teamcraft.cs	137	translate	P1	Final Items	!Items=物品#Addon:3650:0	最終成品	
 c23a4eae05	Artisan/CraftingList/Teamcraft.cs	138	internal-id	-				
 9b92a1a233	Artisan/CraftingList/Teamcraft.cs	140	translate	P1	Import as Quick Synth	quick synth=簡易製作#glossary	以簡易製作匯入	glossary: quick synth=簡易製作
 40a591211b	Artisan/CraftingList/Teamcraft.cs	142	translate	P1	These items will try to be added as quick synth due to the default setting being enabled.	quick synth=簡易製作#glossary	因已啟用預設設定，這些項目將嘗試以簡易製作加入。	glossary: quick synth=簡易製作
@@ -399,7 +399,7 @@ ce60541f7f	Artisan/CraftingLogic/RecipeConfig.cs	166	translate	P1	Disable		停�
 97ca83ff9c	Artisan/CraftingLogic/RecipeConfig.cs	205	translate	P1	Default ({0})		預設（{0}）	
 dfb15f7b28	Artisan/CraftingLogic/RecipeConfig.cs	211	translate	P1	Disable		停用	
 37a70aa397	Artisan/CraftingLogic/RecipeConfig.cs	218	preserve	-	{0}			
-7e08f97cb8	Artisan/CraftingLogic/RecipeConfig.cs	234	translate	P1	Squadron Manual:	Squadron=冒險者分隊#Addon:8586:0	冒險者分隊指南：	
+7e08f97cb8	Artisan/CraftingLogic/RecipeConfig.cs	234	translate	P1	Squadron Manual:	!Squadron=冒險者分隊#Addon:8586:0	軍用工程學指南第三卷：	
 f7d549eb06	Artisan/CraftingLogic/RecipeConfig.cs	237	internal-id	-				
 006bb88f5d	Artisan/CraftingLogic/RecipeConfig.cs	241	translate	P1	Default ({0})		預設（{0}）	
 7736bbc8dc	Artisan/CraftingLogic/RecipeConfig.cs	247	translate	P1	Disable		停用	
@@ -431,7 +431,7 @@ dab7f68f7e	Artisan/CraftingLogic/Simulator.cs	36	translate	P1	Craft has complete
 5456b4bf42	Artisan/CraftingLogic/Simulator.cs	129	translate	P1	Craft completed and managed to hit 2nd quality threshold in {0:f0}s.	!Craft=開始製作#Addon:14304:0;!2nd=第2名#Addon:4583:0	製作已完成，於 {0:f0} 秒內達成第 2 品質門檻。	
 1a3d5b14af	Artisan/CraftingLogic/Simulator.cs	130	translate	P1	Craft completed and managed to hit 3rd quality threshold in {0:f0}s!	!Craft=開始製作#Addon:14304:0;!3rd=第3名#Addon:4584:0	製作已完成，於 {0:f0} 秒內達成第 3 品質門檻！	
 bddad3bc19	Artisan/CraftingLogic/Simulator.cs	131	translate	P1	Craft completed with full quality in {0:f0}s!	!Craft=開始製作#Addon:14304:0	製作已完成，於 {0:f0} 秒內達到滿品質！	
-0f7d6ba179	Artisan/CraftingLogic/Simulator.cs	132	translate	P1	Craft completed but didn't max out quality ({0}%) in {1:f0}s	!Craft=開始製作#Addon:14304:0	製作已完成，於 {1:f0} 秒內未達最高品質（{0}%）	
+0f7d6ba179	Artisan/CraftingLogic/Simulator.cs	132	translate	P1	Craft completed but didn't max out quality ({0}%) in {1:f0}s	!Craft=開始製作#Addon:14304:0	製作已完成但未達最高品質（{0}%），耗時 {1:f0} 秒	
 44a2f693f3	Artisan/CraftingLogic/Simulator.cs	133	translate	P1	Craft completed, no quality required in {0:f0}s!	!Craft=開始製作#Addon:14304:0	製作已完成，無需品質，耗時 {0:f0} 秒！	
 a9f92d56d7	Artisan/CraftingLogic/Simulator.cs	134	translate	P1	You shouldn't be able to see this. Report it please.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您不應該看到此訊息，請回報此問題。	
 6b2549e034	Artisan/CraftingLogic/Simulator.cs	135	translate	P1	You shouldn't be able to see this. Report it please.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您不應該看到此訊息，請回報此問題。	
@@ -574,7 +574,7 @@ b86cec14dc	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	109	translate	P
 6f60a4c412	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	111	translate	P1	Finish {0} before starting {1} phase		在開始 {1} 階段前先完成 {0}	
 d205b438dc	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	112	translate	P1	{0} on {1} {2} if we would otherwise use {3} on {4} {5}		若原本會在 {4} {5} 時使用 {3}，則在 {1} {2} 時使用 {0}	
 bd0b65f95d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	113	translate	P1	Allow {0} to be used if expert solver is stuck. Disabling may interrupt AFK crafting, but is safer for semi-afk	!AFK=離開#Addon:102554:0;solver=求解器#glossary	若高難度求解器卡住，允許使用 {0}。停用可能會中斷掛機製作，但對半掛機較安全	glossary: solver=求解器
-48abe93a6d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	116	translate	P1	Max out Ishgard Restoration recipes instead of just hitting max breakpoint	Ishgard=伊修加爾德#Addon:1585:0;breakpoint=品質門檻#glossary	將伊修加爾德重建配方拉滿品質，而非僅達到最高品質門檻	glossary: breakpoint=品質門檻
+48abe93a6d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	116	translate	P1	Max out Ishgard Restoration recipes instead of just hitting max breakpoint	Ishgard=伊修加爾德#Addon:1585:0;breakpoint=品質門檻#glossary	將重建伊修加爾德配方拉滿品質，而非僅達到最高品質門檻	glossary: breakpoint=品質門檻
 aaa023560d	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	117	translate	P1	This will try to maximise quality to earn more Skyward points.	Skyward Points=累計技巧點#Addon:13475:0	這會嘗試最大化品質以獲得更多累計技巧點。	
 b184feaa49	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	118	translate	P1	Finisher: use {0} to try baiting {1} {2} for {3}		收尾：使用 {0} 嘗試為 {3} 誘導 {1} {2}	
 3b384b5150	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	119	translate	P1	Emergency: use {0} to try baiting {1} {2} for {3} if really low on CP		緊急：若 CP 極低，使用 {0} 嘗試為 {3} 誘導 {1} {2}	
@@ -1279,9 +1279,9 @@ badcd77456	Artisan/UI/DebugTab.cs	75	translate	P2	Crafter's pots	Crafter=能工�
 a6b5f5a9cd	Artisan/UI/DebugTab.cs	106	preserve	-	{0}: {1}			
 e04b989d44	Artisan/UI/DebugTab.cs	109	translate	P2	Manuals in inventory	!Manuals=教材#Addon:9044:0	背包中的工程學指南	
 e6499ef958	Artisan/UI/DebugTab.cs	113	preserve	-	{0}: {1}			
-268fbef702	Artisan/UI/DebugTab.cs	119	translate	P2	Squadron Manuals	Squadron=冒險者分隊#Addon:8586:0;!Manuals=教材#Addon:9044:0	冒險者分隊指南	
+268fbef702	Artisan/UI/DebugTab.cs	119	translate	P2	Squadron Manuals	!Squadron=冒險者分隊#Addon:8586:0;!Manuals=教材#Addon:9044:0	軍用工程學指南第三卷	
 e7cf496a3a	Artisan/UI/DebugTab.cs	123	preserve	-	{0}: {1}			
-8d0f705f1b	Artisan/UI/DebugTab.cs	126	translate	P2	SquadronManuals in inventory		背包中的冒險者分隊指南	
+8d0f705f1b	Artisan/UI/DebugTab.cs	126	translate	P2	SquadronManuals in inventory		背包中的軍用工程學指南第三卷	
 32c30c01bb	Artisan/UI/DebugTab.cs	130	preserve	-	{0}: {1}			
 7ed30f9521	Artisan/UI/DebugTab.cs	136	translate	P2	Recipe Configs		配方設定	
 adf9da0da2	Artisan/UI/DebugTab.cs	138	translate	P2	Clear (Hold Ctrl)	Hold=按住#Addon:7793:0	清除（按住 Ctrl）	
@@ -1476,7 +1476,7 @@ ec62a84a2d	Artisan/UI/ListEditor.cs	309	translate	P1	Please add other lists to c
 9041b3f097	Artisan/UI/ListEditor.cs	314	translate	P1	This will copy:		將會複製：	
 a3dffe16ce	Artisan/UI/ListEditor.cs	316	internal-id	-				
 cd9c234f15	Artisan/UI/ListEditor.cs	320	preserve	-	- {0} x{1}			
-d6f8cc0908	Artisan/UI/ListEditor.cs	326	translate	P1	Copy Items	Items=物品#Addon:3650:0	複製物品	
+d6f8cc0908	Artisan/UI/ListEditor.cs	326	translate	P1	Copy Items	!Items=物品#Addon:3650:0	複製項目	
 3a9f0ebb16	Artisan/UI/ListEditor.cs	337	translate	P0	All items copied from {0} to {1}.		已將所有項目從 {0} 複製到 {1}。	
 991b81f2d6	Artisan/UI/ListEditor.cs	348	internal-id	-				
 ae1764308e	Artisan/UI/ListEditor.cs	350	translate	P1	Ingredient		材料	
@@ -1507,14 +1507,14 @@ a346c49f69	Artisan/UI/ListEditor.cs	481	internal-id	-
 d12c8ef20c	Artisan/UI/ListEditor.cs	567	translate	P1	Sort Recipes		排序配方	
 415304f7d5	Artisan/UI/ListEditor.cs	604	translate	P1	This will sort your list by recipe depth, then difficulty. Recipe depth is defined by how many of the ingredients depend on other recipes on the list.\n\n		這會先依配方深度、再依難度排序您的清單。配方深度是指有多少材料依賴清單中的其他配方。\n\n	
 05e04685d8	Artisan/UI/ListEditor.cs	605	translate	P1	For example: {0} requires {1}, which in turn requires {2}, giving this recipe a depth of 3 if all these items are on the list.\n		例如：{0} 需要 {1}，而其又需要 {2}；若這些項目都在清單中，此配方的深度即為 3。\n	
-0844fea12b	Artisan/UI/ListEditor.cs	606	translate	P1	Items that do not have other recipe dependencies have a depth of 1, so go to the top of the list, e.g {0}\n\n	Items=物品#Addon:3650:0	沒有其他配方依賴的物品深度為 1，會排在清單最上方，例如 {0}\n\n	
+0844fea12b	Artisan/UI/ListEditor.cs	606	translate	P1	Items that do not have other recipe dependencies have a depth of 1, so go to the top of the list, e.g {0}\n\n	!Items=物品#Addon:3650:0	沒有其他配方依賴的項目深度為 1，會排在清單最上方，例如 {0}\n\n	
 90a2b9ce7d	Artisan/UI/ListEditor.cs	607	translate	P1	Finally, this is sorted by the in-game difficulty of the crafts, hopefully grouping together similar crafts.		最後會依遊戲內的製作難度排序，盡可能將相近的製作歸類在一起。	
 3da60d2685	Artisan/UI/ListEditor.cs	614	translate	P1	Unknown		未知	
 9328d4fad4	Artisan/UI/ListEditor.cs	614	translate	P1	{0:D2}d {1:D2}h {2:D2}m {3:D2}s		{0:D2}天 {1:D2}時 {2:D2}分 {3:D2}秒	
 d137e35d14	Artisan/UI/ListEditor.cs	616	translate	P1	Approximate List Time: {0}		預估清單時間：{0}	
 e4d5371236	Artisan/UI/ListEditor.cs	643	translate	P1	Building Retainer Cache: {0}/{1}	Retainer=僱員#Addon:532:0	正在建立僱員快取：{0}/{1}	
 2a4a1cd12e	Artisan/UI/ListEditor.cs	643	preserve	-	0			
-30ab72256d	Artisan/UI/ListEditor.cs	644	translate	P1	Building Craftable Items List: {0}/{1}	!Craftable=可製作數量#Addon:1439:0;Items=物品#Addon:3650:0	正在建立可製作物品清單：{0}/{1}	
+30ab72256d	Artisan/UI/ListEditor.cs	644	translate	P1	Building Craftable Items List: {0}/{1}	!Craftable=可製作數量#Addon:1439:0;!Items=物品#Addon:3650:0	正在建立可製作道具清單：{0}/{1}	
 6e57e73b82	Artisan/UI/ListEditor.cs	648	translate	P1	Search		搜尋	
 b96f765e4a	Artisan/UI/ListEditor.cs	650	internal-id	-				
 d7f0a0c2f1	Artisan/UI/ListEditor.cs	664	preserve	-	{0} ({1} {2})			
@@ -1617,7 +1617,7 @@ d9ec4cf232	Artisan/UI/ListEditor.cs	1166	preserve	-	{0}
 83b5a89c82	Artisan/UI/ListEditor.cs	1274	translate	P1	Apply to all		全部套用	
 d3dec61bf8	Artisan/UI/ListEditor.cs	1295	translate	P1	Requirements:	Requirements=所需條件#Addon:8947:0	所需條件：	
 0d368872c5	Artisan/UI/ListEditor.cs	1299	translate	P1	Difficulty: {0} | Durability: {1} | Quality: {2}	Difficulty=難度#Addon:1431:0;Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0	難度：{0} | 耐久：{1} | 品質：{2}	
-7715ce3895	Artisan/UI/ListEditor.cs	1300	translate	P1	Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired.	Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0;Progress=進展#Addon:213:0;macro=巨集#glossary	顯示製作要求：完成製作所需的進展、配方的耐久，以及達到最高品質所需的品質目標（收藏品亦同）。如有需要，可依此資訊選擇合適的巨集。	glossary: macro=巨集
+7715ce3895	Artisan/UI/ListEditor.cs	1300	translate	P1	Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired.	Durability=耐久#Addon:214:0;Quality=品質#Addon:216:0;Progress=進展#Addon:213:0;macro=巨集#glossary	顯示製作要求：完成製作所需的進展、配方的耐久，以及達到最高品質等級所需的品質目標（若為收藏品）。如有需要，可依此資訊選擇合適的巨集。	glossary: macro=巨集
 b828ca4e0c	Artisan/UI/ListEditor.cs	1302	translate	P1	Assume Max Starting Quality (for simulator)	Quality=初期品質#Addon:1432:0	假設最大初期品質（供模擬器使用）	
 1211311b34	Artisan/UI/ListEditor.cs	1308	translate	P1	Please run this recipe in the simulator for results.		請在模擬器中執行此配方以查看結果。	
 6fe5cd54ff	Artisan/UI/ListEditor.cs	1315	preserve	-	{0}			
@@ -1749,7 +1749,7 @@ aaf9515b9e	Artisan/UI/MacroUI.cs	297	translate	P0	Unable to parse action: {0}		�
 273a159f7e	Artisan/UI/MacroUI.cs	311	internal-id	-	{0}{1}			
 0d60f44e4e	Artisan/UI/PluginUI.cs	56	preserve	-	{0} {1}			
 5da78d6b87	Artisan/UI/PluginUI.cs	67	translate	P1	Open Config		開啟設定	
-85dfb9dac5	Artisan/UI/PluginUI.cs	105	translate	P1	Listen buddy, you're on Dalamud staging, there's every chance any problems you might encounter is specific to Dalamud's testing and not Artisan. I don't make this plugin to work on staging, so don't expect any fixes unless the problem makes it to Dalamud release.	!Listen=試聽#Addon:1524:0;!encounter=戰鬥#glossary;plugin=插件#glossary;Dalamud=Dalamud#glossary	聽著，您目前使用的是 Dalamud 測試版，您遇到的任何問題都很可能是 Dalamud 測試版特有，而非 Artisan 的問題。我並不是針對測試版開發此插件，因此除非問題進入 Dalamud 正式版，否則請勿期待修正。	
+85dfb9dac5	Artisan/UI/PluginUI.cs	105	translate	P1	Listen buddy, you're on Dalamud staging, there's every chance any problems you might encounter is specific to Dalamud's testing and not Artisan. I don't make this plugin to work on staging, so don't expect any fixes unless the problem makes it to Dalamud release.	!Listen=試聽#Addon:1524:0;!encounter=戰鬥#glossary;plugin=插件#glossary;Dalamud=Dalamud#glossary	聽著，您目前使用的是 Dalamud 測試通道，您遇到的任何問題都很可能是 Dalamud 測試版特有，而非 Artisan 的問題。我並不是針對測試通道開發此插件，因此除非問題進入 Dalamud 正式版，否則請勿期待修正。	
 b234cbf713	Artisan/UI/PluginUI.cs	123	internal-id	-	ArtisanTableContainer			
 0fa35b0be9	Artisan/UI/PluginUI.cs	128	internal-id	-				
 47e2876d52	Artisan/UI/PluginUI.cs	135	internal-id	-				
@@ -1791,7 +1791,7 @@ ab9140c479	Artisan/UI/PluginUI.cs	338	internal-id	-
 95805b2a4e	Artisan/UI/PluginUI.cs	344	translate	P1	"By clicking the ""Execute recommended action"" button, you are instructing the plugin to perform the suggestion it has recommended."	Execute=執行#Addon:103:0;plugin=插件#glossary	點擊「執行推薦技能」按鈕即可指示插件執行它所推薦的技能。	
 c2731d2853	Artisan/UI/PluginUI.cs	345	translate	P1	 This considered semi-manual as you still have to click each action, but you don't have to worry about finding them on your hotbars.		 這種方式稱為半手動，因為您仍需逐一點擊每個技能，但不必在快速鍵上尋找它們。	
 a9f73686c7	Artisan/UI/PluginUI.cs	346	translate	P1	" ""Full-Manual"" mode is performed by pressing the buttons on your hotbar as normal."		 「全手動」模式則是照常按下您快速鍵上的技能按鈕。	
-2335190375	Artisan/UI/PluginUI.cs	347	translate	P1	 You are provided with an aid by default as Artisan will highlight the action on your hotbar if it is slotted. (This can be disabled in the settings)	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	 預設會提供輔助，只要該技能已放入快速鍵，Artisan 就會將其高亮顯示。（可在設定中停用）	
+2335190375	Artisan/UI/PluginUI.cs	347	translate	P1	 You are provided with an aid by default as Artisan will highlight the action on your hotbar if it is slotted. (This can be disabled in the settings)	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;highlight=標示#glossary	 預設會提供輔助，只要該技能已放入快速鍵，Artisan 就會將其標示出來。（可在設定中停用）	
 fef8ef69b7	Artisan/UI/PluginUI.cs	349	preserve	-	Images/OutlineExample.png			
 3c893dda24	Artisan/UI/PluginUI.cs	353	internal-id	-				
 70bebeb7c2	Artisan/UI/PluginUI.cs	360	internal-id	-				
@@ -1831,7 +1831,7 @@ fb128a16dd	Artisan/UI/PluginUI.cs	455	translate	P1	If you have questions about t
 78cbe33c53	Artisan/UI/PluginUI.cs	469	translate	P1	Github page.		GitHub 頁面回報問題。	
 07c01bc980	Artisan/UI/PluginUI.cs	476	preserve	-	https://github.com/PunishXIV/Artisan			
 2430a2f652	Artisan/UI/PluginUI.cs	484	translate	P1	Here you can change some settings Artisan will use. Some of these can also be toggled during a craft.	!Some=簡單顯示#Addon:4151:0	您可以在此更改 Artisan 使用的各項設定。其中部分設定也可在製作期間切換。	
-ffdb8253ea	Artisan/UI/PluginUI.cs	485	translate	P1	In order to use Artisan's manual highlight, please slot every crafting action you have unlocked to a visible hotbar.		若要使用 Artisan 的手動高亮提示，請將您已解鎖的所有製作技能放入可見的快速鍵中。	
+ffdb8253ea	Artisan/UI/PluginUI.cs	485	translate	P1	In order to use Artisan's manual highlight, please slot every crafting action you have unlocked to a visible hotbar.	highlight=標示#glossary	若要使用 Artisan 的手動標示，請將您已解鎖的所有製作技能放入可見的快速鍵中。	
 4788a10c40	Artisan/UI/PluginUI.cs	500	translate	P1	General Settings	General Settings=基本設定#Addon:7790:0	基本設定	
 7ee265c62a	Artisan/UI/PluginUI.cs	502	translate	P1	Automatic Action Execution Mode		自動執行技能模式	
 92c3726c63	Artisan/UI/PluginUI.cs	507	translate	P1	Automatically use each recommended action.		自動使用每個推薦技能。	
@@ -1851,7 +1851,7 @@ fc3641e894	Artisan/UI/PluginUI.cs	579	translate	P1	Once you hit the repair thres
 aca8cd113c	Artisan/UI/PluginUI.cs	585	translate	P1	Have Artisan turn off Endurance / pause lists when Duty Finder is ready	!Endurance=體力#Addon:9380:0;Duty Finder=任務搜尋器#Addon:2500:0	任務搜尋器就緒時讓 Artisan 關閉 Endurance ／ 暫停清單	
 9c5df2a565	Artisan/UI/PluginUI.cs	593	translate	P1	Have Artisan resume Endurance / unpause lists after leaving Duty	!Endurance=體力#Addon:9380:0;Duty=任務#Addon:2225:0	離開任務後讓 Artisan 恢復 Endurance ／ 繼續清單	
 8b568fc79a	Artisan/UI/PluginUI.cs	601	translate	P1	Delay to resume (seconds)	!Delay=攻擊間隔#Addon:268:0	恢復延遲（秒）	
-4d5a24fbdc	Artisan/UI/PluginUI.cs	608	translate	P1	Disable Automatically Equipping Required Items for Crafts	Items=物品#Addon:3650:0	停用自動裝備製作所需的物品	
+4d5a24fbdc	Artisan/UI/PluginUI.cs	608	translate	P1	Disable Automatically Equipping Required Items for Crafts	!Items=物品#Addon:3650:0	停用自動裝備製作所需的道具	
 5725c4ece4	Artisan/UI/PluginUI.cs	611	translate	P1	Play Sound After Endurance Is Complete	!Endurance=體力#Addon:9380:0;Complete=完成#Addon:472:0	Endurance 完成後播放音效	
 cde949b0b1	Artisan/UI/PluginUI.cs	614	translate	P1	Play Sound After Crafting Has Errored	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	製作發生錯誤後播放音效	
 8a6b08c9f6	Artisan/UI/PluginUI.cs	617	translate	P1	Play Sound After List Is Complete	Complete=完成#Addon:472:0	清單完成後播放音效	
@@ -1889,14 +1889,14 @@ adf81e6288	Artisan/UI/PluginUI.cs	718	translate	P1	Use more than once per craft.
 637f9245a9	Artisan/UI/PluginUI.cs	746	translate	P1	Raphael Solver Settings	solver=求解器#glossary	Raphael 求解器設定	glossary: solver=求解器
 7754dd9cdf	Artisan/UI/PluginUI.cs	754	translate	P1	Script Solver Settings (Currently Disabled)	solver=求解器#glossary	腳本求解器設定（目前已停用）	glossary: solver=求解器
 2cc05de992	Artisan/UI/PluginUI.cs	760	translate	P1	UI Settings	UI Settings=介面設定#Addon:7511:0	介面設定	
-207f46c643	Artisan/UI/PluginUI.cs	762	translate	P1	Disable highlighting box		停用高亮框	
-ad9b356dbf	Artisan/UI/PluginUI.cs	767	translate	P1	This is the box that highlights the actions on your hotbars for manual play.		這是在手動操作時用來標示快速鍵上技能的高亮框。	
+207f46c643	Artisan/UI/PluginUI.cs	762	translate	P1	Disable highlighting box		停用標示框	
+ad9b356dbf	Artisan/UI/PluginUI.cs	767	translate	P1	This is the box that highlights the actions on your hotbars for manual play.		這是在手動操作時用來標示快速鍵上技能的標示框。	
 f56e9e81f8	Artisan/UI/PluginUI.cs	769	translate	P1	Disable recommendation toasts	toast=快顯通知#glossary	停用推薦快顯通知	
 2a2c3a9fea	Artisan/UI/PluginUI.cs	775	translate	P1	These are the pop-ups whenever a new action is recommended.		這些是每次推薦新技能時顯示的彈出提示。	
 cf4fdf85b2	Artisan/UI/PluginUI.cs	778	translate	P1	Keep Recipe List mini-menu position attached to Recipe List.		讓配方清單迷你選單保持附著於配方清單。	
 94b3acbf95	Artisan/UI/PluginUI.cs	786	translate	P1	Pin mini-menu position	!pin=釘選#glossary	固定迷你選單位置	
 607d632ba3	Artisan/UI/PluginUI.cs	792	translate	P1	Reset Recipe List mini-menu position		重設配方清單迷你選單位置	
-4228474fdd	Artisan/UI/PluginUI.cs	797	translate	P1	Expanded Search Bar Functionality	Expanded=展開#Addon:7644:0	展開搜尋列功能	
+4228474fdd	Artisan/UI/PluginUI.cs	797	translate	P1	Expanded Search Bar Functionality	!Expanded=展開#Addon:7644:0	擴充搜尋列功能	
 008a110cb4	Artisan/UI/PluginUI.cs	801	translate	P1	Expands the search bar in the recipe menu with instant results and functionality to click to open recipes.		擴充配方選單中的搜尋列，提供即時結果與點擊開啟配方功能。	
 611a0b45a3	Artisan/UI/PluginUI.cs	804	translate	P1	Hide Quest Helper	Quest=任務#Addon:12723:0	隱藏任務小幫手	
 091339bf96	Artisan/UI/PluginUI.cs	811	translate	P1	Disable Custom Theme		停用自訂佈景主題	
@@ -1966,7 +1966,7 @@ ced26c5c3d	Artisan/UI/QuestHelper.cs	16	translate	P0	Quest Helper	Quest=任務#A
 ac8184f13d	Artisan/UI/QuestHelper.cs	61	preserve	-	{0}			
 d30e8dab4b	Artisan/UI/QuestHelper.cs	79	translate	P1	Quest Helper (click to say)	Quest=任務#Addon:12723:0	任務小幫手（點擊說話）	
 fc85684933	Artisan/UI/QuestHelper.cs	83	parser	-				
-35afa1dd82	Artisan/UI/QuestHelper.cs	85	translate	P1	"Say ""{0}"""	Say=說話#Addon:653:0	說話「{0}」	
+35afa1dd82	Artisan/UI/QuestHelper.cs	85	translate	P1	"Say ""{0}"""	!Say=說話#Addon:653:0	說出「{0}」	
 be23708033	Artisan/UI/QuestHelper.cs	87	preserve	-	/say {0}			
 cefdfd3dbb	Artisan/UI/QuestHelper.cs	95	translate	P1	Quest Helper (click to target and emote)	Quest=任務#Addon:12723:0	任務小幫手（點擊選取目標並做出動作）	
 cf939eb96e	Artisan/UI/QuestHelper.cs	102	translate	P1	Target {0} and do {1}		選取目標 {0} 並執行 {1}	
@@ -2051,7 +2051,7 @@ a4ebe898de	Artisan/UI/SimulatorUI.cs	97	translate	P1	{0} +{1}% - max {2}		{0} +{
 52e4f1b3c6	Artisan/UI/SimulatorUI.cs	104	translate	P1	GUI Sim		圖形模擬器	
 4c493cabf1	Artisan/UI/SimulatorUI.cs	110	translate	P1	Mass Sim Mode		批次模擬模式	
 ae4f0de9b1	Artisan/UI/SimulatorUI.cs	139	internal-id	-	ModeSelection			
-fb711e5e83	Artisan/UI/SimulatorUI.cs	141	translate	P1	Preconfigured Mode		預設模式	
+fb711e5e83	Artisan/UI/SimulatorUI.cs	141	translate	P1	Preconfigured Mode		預先配置模式	
 e18a771b86	Artisan/UI/SimulatorUI.cs	153	translate	P1	Manual Mode		手動模式	
 d615ae248c	Artisan/UI/SimulatorUI.cs	167	translate	P1	"In this simulator, you can test out different solvers against recipes and analyze how well they perform. You can set your HQ ingredient layouts, set consumables and even which gearset to use. The simulator can be configured to randomize conditions or use ""Normal"" condition only, so actual execution mileage may vary."	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;HQ=優質#Addon:493:0;Condition=狀態#Addon:215:0;Normal=通常#Addon:226:0;Gear Set=套裝#Addon:756:0	在此模擬器中，您可以針對配方測試不同的求解器並分析其表現。您可以設定優質材料配置、消耗品，甚至指定要使用的套裝。模擬器可設定為隨機狀態或僅使用「通常」狀態，因此實際執行結果可能有所不同。	glossary: solver=求解器
 eeff921d29	Artisan/UI/SimulatorUI.cs	180	preserve	-				
@@ -2289,7 +2289,7 @@ ece190b3a1	Artisan/UI/Tables/IngredientTable.cs	393	preserve	-	{0}
 d493652c0c	Artisan/UI/Tables/IngredientTable.cs	406	preserve	-	/li {0} mb			
 30c7d8ba8f	Artisan/UI/Tables/IngredientTable.cs	414	translate	P1	No need to buy		無需購買	
 3ce2ceb5cb	Artisan/UI/Tables/IngredientTable.cs	419	translate	P1	Fetch Prices	!Fetch=領出#Addon:6515:0	取得價格	
-c27973dac2	Artisan/UI/Tables/IngredientTable.cs	453	translate	P1	{0:N0} listings - {1:N0} total items		{0:N0} 筆上架 - 共 {1:N0} 件物品	
+c27973dac2	Artisan/UI/Tables/IngredientTable.cs	453	translate	P1	{0:N0} listings - {1:N0} total items		{0:N0} 筆上架 - 共 {1:N0} 個道具	
 88bbc82f6c	Artisan/UI/Tables/IngredientTable.cs	455	preserve	-				
 86a2f9ef43	Artisan/UI/Tables/IngredientTable.cs	460	preserve	-	{0}			
 c6ad5ae46f	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Gather Zone	zone=區域#glossary	有採集區域	
@@ -2298,8 +2298,8 @@ a65de33f2b	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Timed Node	time
 098aa1aa6e	Artisan/UI/Tables/IngredientTable.cs	471	translate	P1	Non-Timed Node	timed node=限時採集點#glossary	非限時採集點	
 c2a2efd7e6	Artisan/UI/Tables/IngredientTable.cs	509	translate	P1	Non-Crystals	Crystals=水晶#Addon:2882:0	非水晶	
 2ee551fdf5	Artisan/UI/Tables/IngredientTable.cs	509	translate	P1	Crystals	Crystals=水晶#Addon:2882:0	水晶	
-262e373088	Artisan/UI/Tables/IngredientTable.cs	580	translate	P1	Missing Items	Items=物品#Addon:3650:0	缺少物品	
-10f9e045c0	Artisan/UI/Tables/IngredientTable.cs	580	translate	P1	No Missing Items	Items=物品#Addon:3650:0	無缺少物品	
+262e373088	Artisan/UI/Tables/IngredientTable.cs	580	translate	P1	Missing Items	!Items=物品#Addon:3650:0	缺少道具	
+10f9e045c0	Artisan/UI/Tables/IngredientTable.cs	580	translate	P1	No Missing Items	!Items=物品#Addon:3650:0	無缺少道具	
 5c42fa9700	Artisan/UI/Tables/IngredientTable.cs	593	preserve	-	{0}			
 be56bfd5fd	Artisan/UI/Tables/IngredientTable.cs	605	translate	P1	{0} less is required due to having {1}{2}x {3}		因已持有{1}{2} 個 {3}，所需數量減少 {0}	
 d1436434ba	Artisan/UI/Tables/IngredientTable.cs	605	translate	P1	at least 		至少 	
