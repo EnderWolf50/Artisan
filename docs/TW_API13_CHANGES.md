@@ -38,7 +38,7 @@ dotnet restore Artisan/Artisan.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_
 dotnet build Artisan/Artisan.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-11-30, commit `58bd261`, through `scripts/build_plugins.py` in the home repo. The commit that updates this record changes documentation only, so its source is identical to that commit.
+Last verified build: 2026-11-30, commit `ef215cf`, through `scripts/build_plugins.py` in the home repo. The commit that updates this record changes documentation only, so its source is identical to that commit.
 
 - `DalamudApiLevel`: 13.
 - `AssemblyVersion`: 4.0.4.8 in the DLL. The published manifest says 4.0.4.802 (Taiwan patch 2; see the home repo's `AGENTS.md`, Registry).
