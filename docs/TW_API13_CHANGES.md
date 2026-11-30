@@ -37,14 +37,14 @@ dotnet restore Artisan/Artisan.csproj --locked-mode "-p:DalamudLibPath=$DALAMUD_
 dotnet build Artisan/Artisan.csproj -c Release --no-restore "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo
 ```
 
-Last verified build: 2026-11-29, commit `34b22aac2f89c92b8e09ca16b4c47cd0eb46d6ee`, through `scripts/build_plugins.py` in the home repo. The commit that updates this record changes documentation only, so its source is identical to that commit.
+Last verified build: 2026-11-30, commit `58bd261`, through `scripts/build_plugins.py` in the home repo. The commit that updates this record changes documentation only, so its source is identical to that commit.
 
 - `DalamudApiLevel`: 13.
-- `AssemblyVersion`: 4.0.4.8 in the DLL. The published manifest says 4.0.4.801 (Taiwan patch 1; see the home repo's `AGENTS.md`, Registry).
+- `AssemblyVersion`: 4.0.4.8 in the DLL. The published manifest says 4.0.4.802 (Taiwan patch 2; see the home repo's `AGENTS.md`, Registry).
 - Package: `.local/packages/Artisan/latest.zip` in the home repo, the build's `Artisan/bin/Release/Artisan/latest.zip` with that manifest version.
-- `latest.zip` SHA-256: `72050a9095a15e7a066e8230be88482f08f138005fde138e4facfe975179d602`.
+- `latest.zip` SHA-256: `e7551ccda66347726fde9cd8866b63955a844dcc1f9e52e37e489fd2517c223f`.
 
-The reference fork ships `Version` 4.0.4.28 at its `api13-tw` tip, so a client with that build installed sees 4.0.4.801 as newer.
+The reference fork ships `Version` 4.0.4.28 at its `api13-tw` tip, so a client with that build installed sees 4.0.4.802 as newer.
 
 Signature scan against the Taiwan `ffxiv_dx11.exe` (`scripts/sigscan.py` in the home repo): 6 patterns, 5 match once each (`Artisan/GameInterop/Crafting.cs`, `Artisan/GameInterop/PreCrafting.cs` three, `Artisan/RawInformation/Character/CharacterInfo.cs`). The one without a match, `StaticRetainerContainer` in `Artisan/Tasks/TaskSelectRetainer.cs`, is never scanned: the `SeAddressBase` constructor returns before calling `GetStaticAddressFromSig`.
 
