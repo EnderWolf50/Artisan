@@ -451,18 +451,21 @@ public static class Simulator
         if (potency == 0)
             return 0;
 
-        float buffMod = (1 + (step.GreatStridesLeft > 0 ? 1 : 0) + (step.InnovationLeft > 0 ? 0.5f : 0)) * (100 + 10 * step.IQStacks) / 100;
-        float effPotency = potency * buffMod;
-
-        float condMod = step.Condition switch
+        int buffPct = 100 + (step.GreatStridesLeft > 0 ? 100 : 0) + (step.InnovationLeft > 0 ? 50 : 0);
+        int condPct = step.Condition switch
         {
-            Condition.Good => craft.SplendorCosmic ? 1.75f : 1.5f,
-            Condition.Excellent => 4,
-            Condition.Poor => 0.5f,
-            _ => 1
+            Condition.Good => craft.SplendorCosmic ? 175 : 150,
+            Condition.Excellent => 400,
+            Condition.Poor => 50,
+            _ => 100
         };
-        return (int)(BaseQuality(craft) * condMod * effPotency / 100);
+        return QualityFromPercentages(BaseQuality(craft), potency, buffPct, step.IQStacks, condPct);
     }
+
+    // Integer arithmetic: the IQ multiplier (1.1, 1.2, ...) has no exact float form, so a float product such as
+    // 300 * 200 * 1.5 * 1.4 lands on 1259.9999 and truncates one short of the game's 1260.
+    public static int QualityFromPercentages(int baseQuality, int potency, int buffPct, int iqStacks, int condPct)
+        => (int)((long)baseQuality * potency * buffPct * (100 + 10 * iqStacks) * condPct / 100_000_000);
 
     public static bool WillFinishCraft(CraftState craft, StepState step, Skills action) => step.FinalAppraisalLeft == 0 && step.Progress + CalculateProgress(craft, step, action) >= craft.CraftProgress;
 

@@ -678,30 +678,24 @@ public class ExpertSolver : Solver
         if (step.GreatStridesLeft > 1 && step.InnovationLeft == 0 && availableCP >= Simulator.GetCPCost(step, Skills.Innovation) + 24)
         {
             // try [gs]+inno+byregot
-            var adjBuffMod = (1 + 0.1f * step.IQStacks) * 2.5f;
-            float effPotency = (100 + 20 * step.IQStacks) * adjBuffMod;
-            float condMod = step.Condition != Condition.GoodOmen ? 1 : craft.SplendorCosmic ? 1.75f : 1.5f;
-            var adjQuality = (int)(Simulator.BaseQuality(craft) * condMod * effPotency / 100);
+            int condPct = step.Condition != Condition.GoodOmen ? 100 : craft.SplendorCosmic ? 175 : 150;
+            var adjQuality = Simulator.QualityFromPercentages(Simulator.BaseQuality(craft), 100 + 20 * step.IQStacks, 250, step.IQStacks, condPct);
             if (missingQuality <= adjQuality && CU(craft, step, Skills.Innovation))
                 return new(Skills.Innovation, "fq: inno->byregot");
         }
         else if (step.GreatStridesLeft == 0 && availableCP >= Simulator.GetCPCost(step, Skills.GreatStrides) + 24)
         {
             // try gs+byregot
-            var adjBuffMod = (1 + 0.1f * step.IQStacks) * (step.InnovationLeft > 1 ? 2.5f : 2.0f);
-            float effPotency = (100 + 20 * step.IQStacks) * adjBuffMod;
-            float condMod = step.Condition != Condition.GoodOmen ? 1 : craft.SplendorCosmic ? 1.75f : 1.5f;
-            var adjQuality = (int)(Simulator.BaseQuality(craft) * condMod * effPotency / 100);
+            int condPct = step.Condition != Condition.GoodOmen ? 100 : craft.SplendorCosmic ? 175 : 150;
+            var adjQuality = Simulator.QualityFromPercentages(Simulator.BaseQuality(craft), 100 + 20 * step.IQStacks, step.InnovationLeft > 1 ? 250 : 200, step.IQStacks, condPct);
             if (missingQuality <= adjQuality && CU(craft, step, Skills.GreatStrides))
                 return new(Skills.GreatStrides, "fq: gs->byregot");
 
             if (step.InnovationLeft <= 1 && availableCP >= Simulator.GetCPCost(step, Skills.GreatStrides) + 18 + 24)
             {
                 // try gs+inno+byregot
-                adjBuffMod = (1 + 0.1f * step.IQStacks) * 2.5f;
-                effPotency = (100 + 20 * step.IQStacks) * adjBuffMod;
                 // condmod is always 1
-                adjQuality = (int)(Simulator.BaseQuality(craft) * effPotency / 100);
+                adjQuality = Simulator.QualityFromPercentages(Simulator.BaseQuality(craft), 100 + 20 * step.IQStacks, 250, step.IQStacks, 100);
                 if (missingQuality <= adjQuality && CU(craft, step, Skills.GreatStrides))
                     return new(Skills.GreatStrides, "fq: gs->inno->byregot");
             }
