@@ -1,5 +1,4 @@
 {
-  "": "高難度配方求解器",
   " \"Full-Manual\" mode is performed by pressing the buttons on your hotbar as normal.": " 「全手動」模式則是照常按下您快速鍵上的技能按鈕。",
   " \"Semi-Manual Mode\" will appear in a small pop-up window when you start crafting.": " 「半手動模式」會在您開始製作時顯示為一個小型彈出視窗。",
   " (You need to unlock Manipulation) ": "（您需要解鎖掌握）",
@@ -662,7 +661,7 @@
   "Required": "需求",
   "Required items copied to clipboard.": "所需項目已複製到剪貼簿。",
   "Requirements:": "所需條件：",
-  "Requires Level 90": "高難度配方求解器",
+  "Requires Level 90": "需要等級 90",
   "Reset": "重設",
   "Reset \"Number of Times to Add\" after adding to list.": "加入清單後重設「新增次數」。",
   "Reset Cosmic Exploration Crafting Configs": "重設宇宙探索製作設定",
@@ -927,7 +926,7 @@
   "You have turned off Allagan Tools integration.": "您已關閉 Allagan Tools 整合。",
   "You haven't unlocked Manipulation": "您尚未解鎖掌握",
   "You haven't unlocked the recipe book ": "您尚未解鎖此配方所需的製作秘笈 ",
-  "You need to unlock Manipulation": "高難度配方求解器",
+  "You need to unlock Manipulation": "您需要解鎖掌握",
   "You shouldn't be able to see this. Report it please.": "您不應該看到此訊息，請回報此問題。",
   "You will have to click a button to fetch the price per item.": "您必須逐一點擊按鈕來取得各道具的價格。",
   "You've cancelled a craft. Disabling Endurance.": "您已取消製作。正在停用連續製作。",
