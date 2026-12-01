@@ -176,6 +176,9 @@ namespace Artisan
         public static Configuration Load()
         {
             var fallback = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new();
+            if (!File.Exists(Svc.PluginInterface.ConfigFile.FullName))
+                return fallback;
+
             try
             {
                 var contents = File.ReadAllText(Svc.PluginInterface.ConfigFile.FullName);
