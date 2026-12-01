@@ -345,7 +345,7 @@ namespace Artisan.FCWorkshops
             if (existingList == null)
             {
                 existingList = new NewCraftingList();
-                existingList.Name = Loc.F("{0} - Part {1} x{2}", CurrentProject.ResultItem.Value.Name.ToString(), partNum, NumberOfLoops);
+                existingList.Name = $"{CurrentProject.ResultItem.Value.Name.ToString()} - Part {partNum} x{NumberOfLoops}";
                 existingList.SetID();
                 existingList.Save(true);
             }
@@ -385,11 +385,11 @@ namespace Artisan.FCWorkshops
                 existingList = new NewCraftingList();
                 if (projectOverride != null)
                 {
-                    existingList.Name = Loc.F("{0} - {1}, Phase {2} x{3}", projectOverride.Value.ResultItem.Value.Name.ToString(), partNum, phaseNum, NumberOfLoops);
+                    existingList.Name = $"{projectOverride.Value.ResultItem.Value.Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
                 }
                 else
                 {
-                    existingList.Name = Loc.F("{0} - {1}, Phase {2} x{3}", CurrentProject.ResultItem.Value.Name.ToString(), partNum, phaseNum, NumberOfLoops);
+                    existingList.Name = $"{CurrentProject.ResultItem.Value.Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
                 }
                 existingList.SetID();
                 existingList.Save(true);

@@ -55,7 +55,7 @@ namespace Artisan.UI
                 //    P.PluginUi.IsOpen = true;
                 //}
 
-                ImGui.Text(Loc.F("Now Processing: {0}", CraftingListUI.selectedList.Name));
+                ImGui.Text(Loc.F("Now Processing: {0}", CraftingListUI.selectedList.DisplayName()));
                 ImGui.Separator();
                 ImGui.Spacing();
                 if (CraftingListUI.CurrentProcessedItem != 0)

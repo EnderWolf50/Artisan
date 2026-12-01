@@ -178,27 +178,34 @@ cc73024610	Artisan/ContextMenus/CraftingListContextMenu.cs	235	parser	-	ItemSear
 a3d31207e6	Artisan/ContextMenus/CraftingListContextMenu.cs	267	preserve	-	SatisfactionSupply			
 3a2ab1d614	Artisan/ContextMenus/CraftingListContextMenu.cs	281	internal-id	-	HWDSupply			agent name
 af9e47c7b9	Artisan/ContextMenus/CraftingListContextMenu.cs	333	parser	-	###{0}			
-6a93d2147e	Artisan/CraftingList/CraftingList.cs	166	preserve	-	RecipeNote			
-b251a5f915	Artisan/CraftingList/CraftingList.cs	171	preserve	-	WKSRecipeNotebook			
-4bb57d2d51	Artisan/CraftingList/CraftingList.cs	225	log	-	End of Index			
-a910433eb2	Artisan/CraftingList/CraftingList.cs	257	translate	P0	You haven't unlocked the recipe book 	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您尚未解鎖此配方所需的製作秘笈 	
-57c7982d49	Artisan/CraftingList/CraftingList.cs	263	translate	P0	 for this recipe. Moving on.	!Moving On=追星#Quest:66712:0	，將繼續下一個項目。	
-8fa39f15d1	Artisan/CraftingList/CraftingList.cs	288	translate	P0	Skipping {0} due to having enough in inventory [Skip Items you already have enough of]	!Items=物品#Addon:3650:0	因背包中已有足夠數量而略過 {0} [略過已有足夠數量的項目]	
-882b344667	Artisan/CraftingList/CraftingList.cs	305	translate	P0	Insufficient materials for {0}. Moving on.	!Insufficient=供少於求#Addon:15184:0;!Moving On=追星#Quest:66712:0	{0} 的材料不足，將繼續下一個項目。	
-7cf12f78b9	Artisan/CraftingList/CraftingList.cs	338	translate	P0	Insufficient level to craft this item. Moving on.	Insufficient Level=等級不足#Addon:12720:0;!Moving On=追星#Quest:66712:0	等級不足，無法製作此道具，將繼續下一個項目。	
-373a15dc25	Artisan/CraftingList/CraftingList.cs	410	preserve	-	ListQS99WaitStart			
-eb5a1ceab3	Artisan/CraftingList/CraftingList.cs	416	preserve	-	ListQSCountWaitStart			
-2fd50c26fb	Artisan/CraftingList/CraftingList.cs	421	translate	P0	For some reason tried to quick synth 0 of {0}. Skipping.	quick synth=簡易製作#glossary	因不明原因嘗試簡易製作 0 個 {0}。正在略過。	glossary: quick synth=簡易製作
-b7c14ec358	Artisan/CraftingList/CraftingList.cs	435	preserve	-	SettingIngredients			
-90a27117fc	Artisan/CraftingList/CraftingList.cs	436	preserve	-	ListCraft			
-d1c1016845	Artisan/CraftingList/CraftingList.cs	437	preserve	-	ListNormalWaitStart			
-6ebb553cc2	Artisan/CraftingList/CraftingList.cs	466	log	-	{0} {1} {2}			
-3be0546635	Artisan/CraftingList/CraftingList.cs	481	preserve	-	WKSRecipeNotebook			
-144fc48260	Artisan/CraftingList/CraftingList.cs	493	preserve	-	RecipeNote			
-07588362d2	Artisan/CraftingList/CraftingList.cs	521	log	-	Opening context menu to select ingredient			
-1318f49490	Artisan/CraftingList/CraftingList.cs	523	preserve	-	ContextIconMenu			
-ea4cf04770	Artisan/CraftingList/CraftingList.cs	526	log	-	Firing callback for context icon menu			
-cb16c4b64e	Artisan/CraftingList/CraftingList.cs	573	log	-	{0} {1} {2} {3} {4}			
+aab74550b0	Artisan/CraftingList/CraftingList.cs	106	parser	-	^GC Supply List \\((.+)\\)$			
+ec70271f92	Artisan/CraftingList/CraftingList.cs	107	parser	-	^(.+) - Part (.+) x(\\d+)$			
+5feb5ec852	Artisan/CraftingList/CraftingList.cs	108	parser	-	^(.+) - (.+), Phase (\\d+) x(\\d+)$			
+ef24e85c92	Artisan/CraftingList/CraftingList.cs	112	preserve	-				
+2ca290420b	Artisan/CraftingList/CraftingList.cs	118	translate	P1	GC Supply List ({0})	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0	軍隊籌備軍需品清單（{0}）	
+3658566f62	Artisan/CraftingList/CraftingList.cs	122	translate	P1	{0} - {1}, Phase {2} x{3}	Phase=工程#Addon:6638:0	{0} - {1}，工程 {2} x{3}	
+0914abe72e	Artisan/CraftingList/CraftingList.cs	126	translate	P1	{0} - Part {1} x{2}		{0} - 組件 {1} x{2}	
+6a93d2147e	Artisan/CraftingList/CraftingList.cs	192	preserve	-	RecipeNote			
+b251a5f915	Artisan/CraftingList/CraftingList.cs	197	preserve	-	WKSRecipeNotebook			
+4bb57d2d51	Artisan/CraftingList/CraftingList.cs	251	log	-	End of Index			
+a910433eb2	Artisan/CraftingList/CraftingList.cs	283	translate	P0	You haven't unlocked the recipe book 	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您尚未解鎖此配方所需的製作秘笈 	
+57c7982d49	Artisan/CraftingList/CraftingList.cs	289	translate	P0	 for this recipe. Moving on.	!Moving On=追星#Quest:66712:0	，將繼續下一個項目。	
+8fa39f15d1	Artisan/CraftingList/CraftingList.cs	314	translate	P0	Skipping {0} due to having enough in inventory [Skip Items you already have enough of]	!Items=物品#Addon:3650:0	因背包中已有足夠數量而略過 {0} [略過已有足夠數量的項目]	
+882b344667	Artisan/CraftingList/CraftingList.cs	331	translate	P0	Insufficient materials for {0}. Moving on.	!Insufficient=供少於求#Addon:15184:0;!Moving On=追星#Quest:66712:0	{0} 的材料不足，將繼續下一個項目。	
+7cf12f78b9	Artisan/CraftingList/CraftingList.cs	364	translate	P0	Insufficient level to craft this item. Moving on.	Insufficient Level=等級不足#Addon:12720:0;!Moving On=追星#Quest:66712:0	等級不足，無法製作此道具，將繼續下一個項目。	
+373a15dc25	Artisan/CraftingList/CraftingList.cs	436	preserve	-	ListQS99WaitStart			
+eb5a1ceab3	Artisan/CraftingList/CraftingList.cs	442	preserve	-	ListQSCountWaitStart			
+2fd50c26fb	Artisan/CraftingList/CraftingList.cs	447	translate	P0	For some reason tried to quick synth 0 of {0}. Skipping.	quick synth=簡易製作#glossary	因不明原因嘗試簡易製作 0 個 {0}。正在略過。	glossary: quick synth=簡易製作
+b7c14ec358	Artisan/CraftingList/CraftingList.cs	461	preserve	-	SettingIngredients			
+90a27117fc	Artisan/CraftingList/CraftingList.cs	462	preserve	-	ListCraft			
+d1c1016845	Artisan/CraftingList/CraftingList.cs	463	preserve	-	ListNormalWaitStart			
+6ebb553cc2	Artisan/CraftingList/CraftingList.cs	492	log	-	{0} {1} {2}			
+3be0546635	Artisan/CraftingList/CraftingList.cs	507	preserve	-	WKSRecipeNotebook			
+144fc48260	Artisan/CraftingList/CraftingList.cs	519	preserve	-	RecipeNote			
+07588362d2	Artisan/CraftingList/CraftingList.cs	547	log	-	Opening context menu to select ingredient			
+1318f49490	Artisan/CraftingList/CraftingList.cs	549	preserve	-	ContextIconMenu			
+ea4cf04770	Artisan/CraftingList/CraftingList.cs	552	log	-	Firing callback for context icon menu			
+cb16c4b64e	Artisan/CraftingList/CraftingList.cs	599	log	-	{0} {1} {2} {3} {4}			
 090345f4f6	Artisan/CraftingList/CraftingListHelpers.cs	69	log	-	ERROR			
 5408e0aa8f	Artisan/CraftingList/CraftingListUI.cs	50	preserve	-	GatherBuddy			
 d4d037dbbf	Artisan/CraftingList/CraftingListUI.cs	51	preserve	-	Item Vendor Location	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0;Location=所在地#Addon:296:0;Location=地點#Addon:416:0;Location=地點/記錄#Addon:2577:0;Location=位置#Addon:12208:0		plugin name lookup
@@ -820,10 +827,10 @@ d157ba2cf5	Artisan/FCWorkshops/FCWorkshopUI.cs	319	translate	P1	Number of Times	
 71874bb162	Artisan/FCWorkshops/FCWorkshopUI.cs	327	translate	P1	Create Crafting List for this Phase (Including pre-crafts)	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;Phase=工程#Addon:6638:0	為此工程建立製作清單（含半成品）	glossary: sub-craft=半成品
 e02229df0a	Artisan/FCWorkshops/FCWorkshopUI.cs	329	translate	P0	Creating List. Please wait.		正在建立清單，請稍候。	
 f280e49e04	Artisan/FCWorkshops/FCWorkshopUI.cs	330	translate	P0	FC Workshop List Created	!Workshop=開拓工坊#Addon:15542:0;Company Workshop=公會工坊#Addon:2122:0	已建立公會工坊清單	
-4c4ec54eb6	Artisan/FCWorkshops/FCWorkshopUI.cs	348	translate	P1	{0} - Part {1} x{2}		{0} - 組件 {1} x{2}	
+4c4ec54eb6	Artisan/FCWorkshops/FCWorkshopUI.cs	348	preserve	-	{0} - Part {1} x{2}			saved in English; translated in CraftingListFunctions.DisplayName
 6ac56487f6	Artisan/FCWorkshops/FCWorkshopUI.cs	364	preserve	-	{0} x{1}			
-bd5e6cfa2d	Artisan/FCWorkshops/FCWorkshopUI.cs	388	translate	P1	{0} - {1}, Phase {2} x{3}	Phase=工程#Addon:6638:0	{0} - {1}，工程 {2} x{3}	
-ed28ec2b0b	Artisan/FCWorkshops/FCWorkshopUI.cs	392	translate	P1	{0} - {1}, Phase {2} x{3}	Phase=工程#Addon:6638:0	{0} - {1}，工程 {2} x{3}	
+bd5e6cfa2d	Artisan/FCWorkshops/FCWorkshopUI.cs	388	preserve	-	{0} - {1}, Phase {2} x{3}			saved in English; translated in CraftingListFunctions.DisplayName
+ed28ec2b0b	Artisan/FCWorkshops/FCWorkshopUI.cs	392	preserve	-	{0} - {1}, Phase {2} x{3}			saved in English; translated in CraftingListFunctions.DisplayName
 442c4b119c	Artisan/FCWorkshops/FCWorkshopUI.cs	408	log	-	I want to add {0} {1} times			
 7f33150d36	Artisan/GameInterop/ActionManagerEx.cs	29	log	-	Using skill {0}: {1} {2}			
 af9ce8ca17	Artisan/GameInterop/CSExt.cs	31	preserve	-	RecipeNote			
@@ -2012,9 +2019,9 @@ f5185d61e5	Artisan/UI/RecipeWindowUI.cs	400	translate	P1	Create Crafting List (S
 f19805f6bb	Artisan/UI/RecipeWindowUI.cs	412	translate	P1	Create Crafting List (with subcrafts) (Star only)	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;star=星號#glossary	建立製作清單（含半成品）（僅星號）	glossary: sub-craft=半成品
 fa21e05fb2	Artisan/UI/RecipeWindowUI.cs	423	translate	P1	Create Crafting List	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	建立製作清單	
 c6b5c0a3e6	Artisan/UI/RecipeWindowUI.cs	430	translate	P1	Create Crafting List (with subcrafts)	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	建立製作清單（含半成品）	glossary: sub-craft=半成品
-ba65fa4227	Artisan/UI/RecipeWindowUI.cs	454	translate	P1	GC Supply List ({0})	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0	軍隊籌備軍需品清單（{0}）	
+ba65fa4227	Artisan/UI/RecipeWindowUI.cs	454	preserve	-	GC Supply List ({0})			saved in English; translated in CraftingListFunctions.DisplayName
 943570c3fe	Artisan/UI/RecipeWindowUI.cs	491	translate	P0	Crafting List Created	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	已建立製作清單	
-0c048488f9	Artisan/UI/RecipeWindowUI.cs	513	translate	P1	GC Supply List ({0})	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0	軍隊籌備軍需品清單（{0}）	
+0c048488f9	Artisan/UI/RecipeWindowUI.cs	513	preserve	-	GC Supply List ({0})			saved in English; translated in CraftingListFunctions.DisplayName
 34cc42c29f	Artisan/UI/RecipeWindowUI.cs	549	translate	P0	Crafting List Created	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	已建立製作清單	
 5af89ac065	Artisan/UI/RecipeWindowUI.cs	556	preserve	-	SubmarinePartsMenu			
 09e6840bef	Artisan/UI/RecipeWindowUI.cs	575	translate	P1	Create crafting list for this phase		為此工程建立製作清單	

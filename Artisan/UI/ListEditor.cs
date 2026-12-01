@@ -287,7 +287,7 @@ internal class ListEditor : Window, IDisposable
         {
             ImGuiEx.TextWrapped(Loc.T("Select List"));
             ImGuiEx.SetNextItemFullWidth();
-            if (ImGui.BeginCombo("###ListCopyCombo", copyList is null ? "" : copyList.Name))
+            if (ImGui.BeginCombo("###ListCopyCombo", copyList is null ? "" : copyList.DisplayName()))
             {
                 if (ImGui.Selectable($""))
                 {
@@ -295,7 +295,7 @@ internal class ListEditor : Window, IDisposable
                 }
                 foreach (var list in P.Config.NewCraftingLists.Where(x => x.ID != SelectedList.ID))
                 {
-                    if (ImGui.Selectable($"{list.Name}###CopyList{list.ID}"))
+                    if (ImGui.Selectable($"{list.DisplayName()}###CopyList{list.ID}"))
                     {
                         copyList = list.JSONClone();
                     }
@@ -334,7 +334,7 @@ internal class ListEditor : Window, IDisposable
                     else
                         SelectedList.Recipes.Add(new ListItem() { Quantity = recipe.Quantity, ID = recipe.ID });
                 }
-                Notify.Success(Loc.F("All items copied from {0} to {1}.", copyList.Name, SelectedList.Name));
+                Notify.Success(Loc.F("All items copied from {0} to {1}.", copyList.DisplayName(), SelectedList.DisplayName()));
                 RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
                 RefreshTable(null, true);
                 P.Config.Save();
@@ -1312,7 +1312,7 @@ internal class ListEditor : Window, IDisposable
     {
         if (!RenameMode)
         {
-            if (IconButtons.IconTextButton(FontAwesomeIcon.Pen, $"{SelectedList.Name.Replace($"%", "%%")}"))
+            if (IconButtons.IconTextButton(FontAwesomeIcon.Pen, $"{SelectedList.DisplayName().Replace($"%", "%%")}"))
             {
                 newName = SelectedList.Name;
                 RenameMode = true;
@@ -1507,7 +1507,7 @@ internal class ListFolders : ItemSelector<NewCraftingList>
             ImGui.BeginDisabled();
 
         using var id = ImRaii.PushId(idx);
-        var selected = ImGui.Selectable(Loc.F("{0} (ID: {1})", P.Config.NewCraftingLists[idx].Name, P.Config.NewCraftingLists[idx].ID), idx == CurrentIdx);
+        var selected = ImGui.Selectable(Loc.F("{0} (ID: {1})", P.Config.NewCraftingLists[idx].DisplayName(), P.Config.NewCraftingLists[idx].ID), idx == CurrentIdx);
         if (selected)
         {
             if (!P.ws.Windows.Any(x => x.WindowName.Contains(P.Config.NewCraftingLists[idx].ID.ToString())))

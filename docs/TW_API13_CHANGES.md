@@ -11,6 +11,7 @@
 ## Changes
 
 - Localize simulator progress, quality and durability hover text and the Veyn simulator's manual-action control and status using the `tw` catalog and game sheets. The opening and drawing calls share the manual-action popup's ID.
+- Translation breakage fix (2026-12-01, item 9): generated FC workshop part/phase lists (`FCWorkshops/FCWorkshopUI.cs`) and Grand Company supply lists (`UI/RecipeWindowUI.cs`) are saved and exported with their upstream English names; `CraftingListFunctions.DisplayName` translates matching generated names at draw sites (`UI/ListEditor.cs`, `UI/ProcessingWindow.cs`) under `tw`.
 - Traditional Chinese kept-English decisions and World glossary (2026-12-01): replaced `Endurance` (`連續製作`), `Expert Recipe Solver` (`高難度配方求解器`), `Expert Solver` (`高難度求解器`), `Progress Only Solver` (`僅進度求解器`), `Raphael Recipe Solver` (`Raphael 配方求解器`), `Standard Recipe Solver` (`標準配方求解器`) and `World` (`伺服器`) in `Artisan/Localization/zh-TW.json`; wrapped the `Endurance` tab/heading (`PluginUI.cs`) and solver display names at draw sites (`RecipeConfig.cs`, `CraftingWindow.cs`, `SimulatorUI.cs`, `SimulatorUIVeynVersion.cs`) while keeping stored/compared solver `Desc.Name` values English.
 
 - The Veyn simulator's Manual button uses `Loc.Label("Manual...")`, so its English label and ID are upstream's again; under `tw` each manual action menu item gets `###<Skill>` as its ID.
@@ -61,6 +62,7 @@ Signature scan against the Taiwan `ffxiv_dx11.exe` (`scripts/sigscan.py` in the 
 
 - With Dalamud language `tw`, open Simulator and inspect a crafting step tooltip. Select the Veyn simulator, open Manual, and verify the action popup opens with Taiwan game names, that an available action can be selected, and that the status and condition use Chinese. Check the same controls after switching Dalamud to English.
 - Kept-English decisions: with Dalamud language `tw`, check the Endurance tab (`連續製作`), solver dropdowns in Recipe Config and Simulator (`標準配方求解器`, `高難度配方求解器`, `僅進度求解器`, `Raphael 配方求解器`), Crafting Window `Using ...` readout, and Ingredient Table `伺服器` headers; verify solver selection/IPC still matches and English returns when switching language.
+- Breakage fix: with Dalamud language `tw`, generate an FC workshop part/phase list and a GC supply list, verify they display Chinese names in the list selector, list editor header, copy combo and processing window, verify exported clipboard JSON carries the English list name, and switch to English to confirm the names show in English.
 
 Confirmed in game: none.
 

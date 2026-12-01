@@ -451,7 +451,7 @@ namespace Artisan
         private static unsafe void CreateGCListAgent(AtkUnitBase* atkUnitBase, bool withSubcrafts, bool boostedCraftsOnly)
         {
             NewCraftingList craftingList = new NewCraftingList();
-            craftingList.Name = Loc.F("GC Supply List ({0})", DateTime.Now.ToShortDateString());
+            craftingList.Name = $"GC Supply List ({DateTime.Now.ToShortDateString()})";
 
             for (int i = 425; i <= 432; i++)
             {
@@ -510,7 +510,7 @@ namespace Artisan
         private static unsafe void CreateGCList(AtkUnitBase* atkUnitBase, bool withSubcrafts, bool boostedCraftOnly)
         {
             NewCraftingList craftingList = new NewCraftingList();
-            craftingList.Name = Loc.F("GC Supply List ({0})", DateTime.Now.ToShortDateString());
+            craftingList.Name = $"GC Supply List ({DateTime.Now.ToShortDateString()})";
 
             for (int i = 233; i <= 240; i++)
             {

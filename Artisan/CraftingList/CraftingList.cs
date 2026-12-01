@@ -22,6 +22,7 @@ using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using static ECommons.GenericHelpers;
 
 namespace Artisan.CraftingLists
@@ -101,6 +102,31 @@ namespace Artisan.CraftingLists
         public static TaskManager CLTM = new();
 
         public static TimeSpan ListEndTime = default(TimeSpan);
+
+        private static readonly Regex GcSupplyListNameRegex = new(@"^GC Supply List \((.+)\)$", RegexOptions.Compiled);
+        private static readonly Regex WorkshopPartListNameRegex = new(@"^(.+) - Part (.+) x(\d+)$", RegexOptions.Compiled);
+        private static readonly Regex WorkshopPhaseListNameRegex = new(@"^(.+) - (.+), Phase (\d+) x(\d+)$", RegexOptions.Compiled);
+
+        public static string DisplayName(this NewCraftingList list)
+        {
+            var name = list.Name ?? "";
+            if (name.Length == 0)
+                return name;
+
+            var m = GcSupplyListNameRegex.Match(name);
+            if (m.Success)
+                return Loc.F("GC Supply List ({0})", m.Groups[1].Value);
+
+            m = WorkshopPhaseListNameRegex.Match(name);
+            if (m.Success)
+                return Loc.F("{0} - {1}, Phase {2} x{3}", m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value);
+
+            m = WorkshopPartListNameRegex.Match(name);
+            if (m.Success)
+                return Loc.F("{0} - Part {1} x{2}", m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value);
+
+            return name;
+        }
 
         public static void SetID(this NewCraftingList list)
         {
