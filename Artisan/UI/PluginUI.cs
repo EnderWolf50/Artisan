@@ -162,7 +162,7 @@ namespace Artisan.UI
                             OpenWindow = OpenWindow.Main;
                         }
                         ImGui.Spacing();
-                        if (ImGui.Selectable("Endurance", OpenWindow == OpenWindow.Endurance))
+                        if (ImGui.Selectable(Loc.Label("Endurance"), OpenWindow == OpenWindow.Endurance))
                         {
                             OpenWindow = OpenWindow.Endurance;
                         }
@@ -401,7 +401,7 @@ namespace Artisan.UI
             ImGui.Spacing();
             ImGuiEx.LineCentered("###Endurance", () =>
             {
-                ImGuiEx.TextUnderlined("Endurance");
+                ImGuiEx.TextUnderlined(Loc.T("Endurance"));
             });
             ImGui.Spacing();
 

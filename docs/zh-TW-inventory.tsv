@@ -9,8 +9,8 @@ aff41f0986	Artisan/Artisan.cs	49	preserve	-	Artisan
 779f674663	Artisan/Artisan.cs	73	translate	P0	/artisan lists <ID> start → Starts specific list by ID.\n	!ID=編號#Addon:1897:0	/artisan lists <ID> start → 依 ID 開始執行指定清單。\n	
 3cc825dfbb	Artisan/Artisan.cs	74	translate	P0	/artisan macros → Open Macros.\n		/artisan macros → 開啟巨集。\n	glossary: macro=巨集
 dbbf989428	Artisan/Artisan.cs	75	translate	P0	/artisan macros <ID> → Opens specific macro by ID.\n	!ID=編號#Addon:1897:0;macro=巨集#glossary	/artisan macros <ID> → 依 ID 開啟指定巨集。\n	glossary: macro=巨集
-55bad722da	Artisan/Artisan.cs	76	translate	P0	/artisan endurance → Open Endurance.\n	!Endurance=體力#Addon:9380:0	/artisan endurance → 開啟 Endurance。\n	
-5d89c0b681	Artisan/Artisan.cs	77	translate	P0	/artisan endurance start|stop → Starts or stops endurance mode.\n		/artisan endurance start|stop → 啟動或停止 Endurance 模式。\n	
+55bad722da	Artisan/Artisan.cs	76	translate	P0	/artisan endurance → Open Endurance.\n	!Endurance=體力#Addon:9380:0	/artisan endurance → 開啟連續製作。\n	
+5d89c0b681	Artisan/Artisan.cs	77	translate	P0	/artisan endurance start|stop → Starts or stops endurance mode.\n		/artisan endurance start|stop → 啟動或停止連續製作模式。\n	
 f37cdf786a	Artisan/Artisan.cs	78	translate	P0	/artisan settings → Open Settings.\n		/artisan settings → 開啟設定。\n	
 6027f64d2b	Artisan/Artisan.cs	79	translate	P0	/artisan workshops → Open FC Workshops.\n	!Workshops=開拓工坊#Addon:14267:0;Company Workshop=公會工坊#Addon:2122:0	/artisan workshops → 開啟公會工坊。\n	
 c11db83124	Artisan/Artisan.cs	80	translate	P0	/artisan builder → Open List Builder.\n		/artisan builder → 開啟清單建立器。\n	
@@ -28,11 +28,11 @@ de1d3dac3c	Artisan/Artisan.cs	342	translate	P0	Unable to parse ID as a number.	!
 16ed7970eb	Artisan/Artisan.cs	348	translate	P0	Unable to open edit macros whilst crafting.		製作期間無法開啟編輯巨集。	glossary: macro=巨集
 52d0fb920e	Artisan/Artisan.cs	353	preserve	-	endurance			
 4694608298	Artisan/Artisan.cs	355	preserve	-	start			
-bd3394fa38	Artisan/Artisan.cs	359	translate	P0	Cannot start endurance whilst processing a list.		處理清單期間無法啟動 Endurance。	
-8eca6425df	Artisan/Artisan.cs	364	translate	P0	Cannot start endurance without setting a recipe.		未設定配方時無法啟動 Endurance。	
-1cdba5dc95	Artisan/Artisan.cs	369	translate	P0	Cannot start endurance as you do not possess all ingredients for your recipe in your inventory.		背包中沒有此配方所需的全部材料，無法啟動 Endurance。	
+bd3394fa38	Artisan/Artisan.cs	359	translate	P0	Cannot start endurance whilst processing a list.		處理清單期間無法啟動連續製作。	
+8eca6425df	Artisan/Artisan.cs	364	translate	P0	Cannot start endurance without setting a recipe.		未設定配方時無法啟動連續製作。	
+1cdba5dc95	Artisan/Artisan.cs	369	translate	P0	Cannot start endurance as you do not possess all ingredients for your recipe in your inventory.		背包中沒有此配方所需的全部材料，無法啟動連續製作。	
 a4e9ce696e	Artisan/Artisan.cs	380	preserve	-	stop			
-40e758e2dc	Artisan/Artisan.cs	384	translate	P0	Endurance is not running so cannot be stopped.	!Endurance=體力#Addon:9380:0	Endurance 尚未執行，無法停止。	
+40e758e2dc	Artisan/Artisan.cs	384	translate	P0	Endurance is not running so cannot be stopped.	!Endurance=體力#Addon:9380:0	連續製作尚未執行，無法停止。	
 0db0eeed0b	Artisan/Artisan.cs	399	preserve	-	lists			
 c3cddac28d	Artisan/Artisan.cs	400	preserve	-	endurance			
 027a714f4a	Artisan/Artisan.cs	401	preserve	-	settings			
@@ -42,22 +42,22 @@ c3cddac28d	Artisan/Artisan.cs	400	preserve	-	endurance
 ef156bf7e4	Artisan/Artisan.cs	405	preserve	-	sim			
 7cf5cbded2	Artisan/Artisan.json	4	hardcoded	P0	A 'simple' crafting plugin.	plugin=插件#glossary	一個「簡單」的製作插件。	
 f5cb46bc91	Artisan/Artisan.json	5	hardcoded	P0	The all-in-one crafting plugin.	plugin=插件#glossary	全方位的製作插件。	
-8a5a738c48	Artisan/Autocraft/ConsumableChecker.cs	190	translate	P0	Food not found. Disabling Endurance.	!Food=飽腹度#Addon:15209:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到食品。正在停用 Endurance。	
-d163adc7a7	Artisan/Autocraft/ConsumableChecker.cs	191	translate	P0	Food not found. Disabling Endurance.	!Food=飽腹度#Addon:15209:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到食品。正在停用 Endurance。	
-ea46d02161	Artisan/Autocraft/ConsumableChecker.cs	209	translate	P0	Potion not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到藥水。正在停用 Endurance。	
-ca4436551f	Artisan/Autocraft/ConsumableChecker.cs	210	translate	P0	Potion not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到藥水。正在停用 Endurance。	
-47ad66a41a	Artisan/Autocraft/ConsumableChecker.cs	228	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用 Endurance。	
-e2d00c2784	Artisan/Autocraft/ConsumableChecker.cs	229	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用 Endurance。	
-be5461f90f	Artisan/Autocraft/ConsumableChecker.cs	247	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用 Endurance。	
-c1c9ced770	Artisan/Autocraft/ConsumableChecker.cs	248	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用 Endurance。	
+8a5a738c48	Artisan/Autocraft/ConsumableChecker.cs	190	translate	P0	Food not found. Disabling Endurance.	!Food=飽腹度#Addon:15209:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到食品。正在停用連續製作。	
+d163adc7a7	Artisan/Autocraft/ConsumableChecker.cs	191	translate	P0	Food not found. Disabling Endurance.	!Food=飽腹度#Addon:15209:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到食品。正在停用連續製作。	
+ea46d02161	Artisan/Autocraft/ConsumableChecker.cs	209	translate	P0	Potion not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到藥水。正在停用連續製作。	
+ca4436551f	Artisan/Autocraft/ConsumableChecker.cs	210	translate	P0	Potion not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到藥水。正在停用連續製作。	
+47ad66a41a	Artisan/Autocraft/ConsumableChecker.cs	228	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用連續製作。	
+e2d00c2784	Artisan/Autocraft/ConsumableChecker.cs	229	translate	P0	Manual not found. Disabling Endurance.	!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到工程學指南。正在停用連續製作。	
+be5461f90f	Artisan/Autocraft/ConsumableChecker.cs	247	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用連續製作。	
+c1c9ced770	Artisan/Autocraft/ConsumableChecker.cs	248	translate	P0	Squadron Manual not found. Disabling Endurance.	!Squadron=冒險者分隊#Addon:8586:0;!Not Found=不存在#OnlineStatus:9:6;!Endurance=體力#Addon:9380:0	找不到軍用工程學指南第三卷。正在停用連續製作。	
 24882126b4	Artisan/Autocraft/Endurance.cs	74	translate	P1	No Recipe Selected		未選擇配方	
 312d0fa2c2	Artisan/Autocraft/Endurance.cs	85	log	-	Endurance toggled off			
 cf056324a0	Artisan/Autocraft/Endurance.cs	102	translate	P1	Processing list...		正在處理清單……	
-c59f7cfb77	Artisan/Autocraft/Endurance.cs	106	translate	P1	Endurance mode is Artisan's way to repeat the same craft over and over, either so many times or until you run out of materials. It has full capabilities to automatically repair your gear once a piece is under a certain percentage, use food/potions/exp manuals and extract materia from spiritbonding. Please note these settings are independent of crafting list settings, and only intended to be used to craft the one item repeatedly.	!Endurance=體力#Addon:9380:0;Extract Materia=精製魔晶石#Addon:4435:0	Endurance 模式是 Artisan 用來反覆執行同一項製作的方式，可指定次數或持續到材料耗盡。它完整支援在任何裝備耐久度低於特定百分比時自動修理裝備、使用食品／藥水／經驗值指南，以及在精煉度滿時精製魔晶石。請注意，這些設定與製作清單設定各自獨立，且僅適用於反覆製作單一道具。	
+c59f7cfb77	Artisan/Autocraft/Endurance.cs	106	translate	P1	Endurance mode is Artisan's way to repeat the same craft over and over, either so many times or until you run out of materials. It has full capabilities to automatically repair your gear once a piece is under a certain percentage, use food/potions/exp manuals and extract materia from spiritbonding. Please note these settings are independent of crafting list settings, and only intended to be used to craft the one item repeatedly.	!Endurance=體力#Addon:9380:0;Extract Materia=精製魔晶石#Addon:4435:0	連續製作模式是 Artisan 用來反覆執行同一項製作的方式，可指定次數或持續到材料耗盡。它完整支援在任何裝備耐久度低於特定百分比時自動修理裝備、使用食品／藥水／經驗值指南，以及在精煉度滿時精製魔晶石。請注意，這些設定與製作清單設定各自獨立，且僅適用於反覆製作單一道具。	
 69993a9a88	Artisan/Autocraft/Endurance.cs	112	translate	P1	No recipe selected		未選擇配方	
-01c23dc215	Artisan/Autocraft/Endurance.cs	119	translate	P1	Enable Endurance Mode	!Endurance=體力#Addon:9380:0	啟用 Endurance 模式	
-ff2f492bc9	Artisan/Autocraft/Endurance.cs	131	translate	P1	You cannot start Endurance as you do not possess ingredients to craft this recipe.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您沒有製作此配方所需的材料，無法啟動 Endurance。	
-5c074a02e8	Artisan/Autocraft/Endurance.cs	136	translate	P1	In order to begin Endurance Mode crafting you should first select the recipe in the crafting menu.\nEndurance Mode will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.	!Endurance=體力#Addon:9380:0;!Craft=開始製作#Addon:14304:0;!Factor In=因數還原#Action:33607:0;Medicine=藥品#ItemUICategory:44:0	要開始 Endurance 模式製作，請先在製作選單中選擇配方。\nEndurance 模式會類似自動製作般自動重複所選配方，但會在開始前將食品／藥品增益納入考量。	
+01c23dc215	Artisan/Autocraft/Endurance.cs	119	translate	P1	Enable Endurance Mode	!Endurance=體力#Addon:9380:0	啟用連續製作模式	
+ff2f492bc9	Artisan/Autocraft/Endurance.cs	131	translate	P1	You cannot start Endurance as you do not possess ingredients to craft this recipe.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您沒有製作此配方所需的材料，無法啟動連續製作。	
+5c074a02e8	Artisan/Autocraft/Endurance.cs	136	translate	P1	In order to begin Endurance Mode crafting you should first select the recipe in the crafting menu.\nEndurance Mode will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.	!Endurance=體力#Addon:9380:0;!Craft=開始製作#Addon:14304:0;!Factor In=因數還原#Action:33607:0;Medicine=藥品#ItemUICategory:44:0	要開始連續製作模式製作，請先在製作選單中選擇配方。\n連續製作模式會類似自動製作般自動重複所選配方，但會在開始前將食品／藥品增益納入考量。	
 e509b3f209	Artisan/Autocraft/Endurance.cs	138	translate	P1	Recipe: {0} {1}		配方：{0} {1}	
 32911cdecb	Artisan/Autocraft/Endurance.cs	138	preserve	-	({0})			
 5644e00b6c	Artisan/Autocraft/Endurance.cs	138	preserve	-				
@@ -72,24 +72,24 @@ f1fecddec6	Artisan/Autocraft/Endurance.cs	177	translate	P1	Will automatically ex
 26299f30c2	Artisan/Autocraft/Endurance.cs	182	translate	P1	Number of Times:		次數：	
 51888eb875	Artisan/Autocraft/Endurance.cs	185	internal-id	-				
 61fa93511d	Artisan/Autocraft/Endurance.cs	192	translate	P1	Use Quick Synthesis where possible	Quick Synthesis=簡易製作#Addon:220:0	盡可能使用簡易製作	
-d4841f8773	Artisan/Autocraft/Endurance.cs	198	translate	P1	Disable Endurance Mode Upon Failed Craft	!Endurance=體力#Addon:9380:0;!Craft=開始製作#Addon:14304:0	製作失敗時停用 Endurance 模式	
-8e0e75025f	Artisan/Autocraft/Endurance.cs	205	translate	P1	Disable Endurance Mode Upon Crafting an NQ item	!Endurance=體力#Addon:9380:0;!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;NQ=普通#Addon:1434:0	製作出普通道具時停用 Endurance 模式	
+d4841f8773	Artisan/Autocraft/Endurance.cs	198	translate	P1	Disable Endurance Mode Upon Failed Craft	!Endurance=體力#Addon:9380:0;!Craft=開始製作#Addon:14304:0	製作失敗時停用連續製作模式	
+8e0e75025f	Artisan/Autocraft/Endurance.cs	205	translate	P1	Disable Endurance Mode Upon Crafting an NQ item	!Endurance=體力#Addon:9380:0;!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0;NQ=普通#Addon:1434:0	製作出普通道具時停用連續製作模式	
 cbe7f39920	Artisan/Autocraft/Endurance.cs	211	translate	P1	Max Quantity Mode	Quantity=數量#Addon:1899:0	最大數量模式	
 da8eaee007	Artisan/Autocraft/Endurance.cs	216	translate	P1	Will set ingredients for you, to maximise the amount of crafts possible.		會自動為您設定材料，以最大化可製作次數。	
 3c4a49caa9	Artisan/Autocraft/Endurance.cs	247	log	-	Setting Recipe ID			
 4f19002b5b	Artisan/Autocraft/Endurance.cs	300	translate	P0	Craft X has completed.	!Craft=開始製作#Addon:14304:0	製作 X 次已完成。	
-5920a09d88	Artisan/Autocraft/Endurance.cs	309	translate	P0	No recipe has been set for Endurance mode. Disabling Endurance mode.	!Endurance=體力#Addon:9380:0	尚未為 Endurance 模式設定配方。正在停用 Endurance 模式。	
-dfdeeca496	Artisan/Autocraft/Endurance.cs	310	translate	P0	No recipe has been set for Endurance mode. Disabling Endurance mode.	!Endurance=體力#Addon:9380:0	尚未為 Endurance 模式設定配方。正在停用 Endurance 模式。	
+5920a09d88	Artisan/Autocraft/Endurance.cs	309	translate	P0	No recipe has been set for Endurance mode. Disabling Endurance mode.	!Endurance=體力#Addon:9380:0	尚未為連續製作模式設定配方。正在停用連續製作模式。	
+dfdeeca496	Artisan/Autocraft/Endurance.cs	310	translate	P0	No recipe has been set for Endurance mode. Disabling Endurance mode.	!Endurance=體力#Addon:9380:0	尚未為連續製作模式設定配方。正在停用連續製作模式。	
 968b416ade	Artisan/Autocraft/Endurance.cs	381	preserve	-	EnduranceQSStart			
 486a655305	Artisan/Autocraft/Endurance.cs	382	preserve	-	EnduranceQSWaitStart			
 69d2afc47d	Artisan/Autocraft/Endurance.cs	389	preserve	-	EnduranceSetIngredientsNonLayout			
 f19a0b6fd7	Artisan/Autocraft/Endurance.cs	391	preserve	-	EnduranceSetIngredientsLayout			
 12aaf4c390	Artisan/Autocraft/Endurance.cs	393	preserve	-	EnduranceNormalStart			
 c7271c8061	Artisan/Autocraft/Endurance.cs	394	preserve	-	EnduranceNormalWaitStart			
-25167fa654	Artisan/Autocraft/Endurance.cs	406	translate	P0	Unable to start crafting. Disabling Endurance. {0}	!Endurance=體力#Addon:9380:0	無法開始製作。正在停用 Endurance。{0}	
+25167fa654	Artisan/Autocraft/Endurance.cs	406	translate	P0	Unable to start crafting. Disabling Endurance. {0}	!Endurance=體力#Addon:9380:0	無法開始製作。正在停用連續製作。{0}	
 b7c6b612f2	Artisan/Autocraft/Endurance.cs	406	translate	P0	Please enable Max Quantity mode or set your ingredients before starting.	Quantity=數量#Addon:1899:0	請在開始前啟用最大數量模式或設定您的材料。	
 7a696d1709	Artisan/Autocraft/Endurance.cs	406	preserve	-				
-5b46b677fb	Artisan/Autocraft/Endurance.cs	410	translate	P0	Something has gone wrong whilst another plugin tried to control Artisan. Disabling Endurance.	plugin=插件#glossary;!Endurance=體力#Addon:9380:0	其他插件嘗試控制 Artisan 時發生錯誤。正在停用 Endurance。	
+5b46b677fb	Artisan/Autocraft/Endurance.cs	410	translate	P0	Something has gone wrong whilst another plugin tried to control Artisan. Disabling Endurance.	plugin=插件#glossary;!Endurance=體力#Addon:9380:0	其他插件嘗試控制 Artisan 時發生錯誤。正在停用連續製作。	
 16040b1975	Artisan/Autocraft/Endurance.cs	451	log	-	Error Warnings [{0}]: {1}			
 c4f8dc4a2d	Artisan/Autocraft/Endurance.cs	454	translate	P0	Current crafting mode has been {0} due to too many errors in succession.		因連續發生過多錯誤，目前的製作模式已被{0}。	
 5c4c33fbb3	Artisan/Autocraft/Endurance.cs	454	translate	P0	disabled		停用	
@@ -97,14 +97,14 @@ e25714bc51	Artisan/Autocraft/Endurance.cs	454	translate	P0	paused		暫停
 b9b2e927ee	Artisan/Autocraft/Endurance.cs	455	translate	P0	Current crafting mode has been {0} due to too many errors in succession.		因連續發生過多錯誤，目前的製作模式已被{0}。	
 84592c4781	Artisan/Autocraft/Endurance.cs	455	translate	P0	disabled		停用	
 946bb2ea8e	Artisan/Autocraft/Endurance.cs	455	translate	P0	paused		暫停	
-3574b9d2cb	Artisan/Autocraft/EnduranceCraftWatcher.cs	38	translate	P0	You crafted a non-HQ item. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;HQ=優質#Addon:493:0;!Endurance=體力#Addon:9380:0	您製作出非優質道具。正在停用 Endurance。	
-f863a3d633	Artisan/Autocraft/EnduranceCraftWatcher.cs	39	translate	P0	You crafted a non-HQ item. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;HQ=優質#Addon:493:0;!Endurance=體力#Addon:9380:0	您製作出非優質道具。正在停用 Endurance。	
+3574b9d2cb	Artisan/Autocraft/EnduranceCraftWatcher.cs	38	translate	P0	You crafted a non-HQ item. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;HQ=優質#Addon:493:0;!Endurance=體力#Addon:9380:0	您製作出非優質道具。正在停用連續製作。	
+f863a3d633	Artisan/Autocraft/EnduranceCraftWatcher.cs	39	translate	P0	You crafted a non-HQ item. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;HQ=優質#Addon:493:0;!Endurance=體力#Addon:9380:0	您製作出非優質道具。正在停用連續製作。	
 9b4463d2d0	Artisan/Autocraft/EnduranceCraftWatcher.cs	55	log	-	Craft Finished			
 d935fe60af	Artisan/Autocraft/EnduranceCraftWatcher.cs	61	log	-	Advancing Crafting List			
-468905470e	Artisan/Autocraft/EnduranceCraftWatcher.cs	76	translate	P0	You've cancelled a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您已取消製作。正在停用 Endurance。	
-905b0805f7	Artisan/Autocraft/EnduranceCraftWatcher.cs	77	translate	P0	You've cancelled a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您已取消製作。正在停用 Endurance。	
-b3ee6081de	Artisan/Autocraft/EnduranceCraftWatcher.cs	82	translate	P0	You failed a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	製作失敗。正在停用 Endurance。	
-3ed628200e	Artisan/Autocraft/EnduranceCraftWatcher.cs	83	translate	P0	You failed a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	製作失敗。正在停用 Endurance。	
+468905470e	Artisan/Autocraft/EnduranceCraftWatcher.cs	76	translate	P0	You've cancelled a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您已取消製作。正在停用連續製作。	
+905b0805f7	Artisan/Autocraft/EnduranceCraftWatcher.cs	77	translate	P0	You've cancelled a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您已取消製作。正在停用連續製作。	
+b3ee6081de	Artisan/Autocraft/EnduranceCraftWatcher.cs	82	translate	P0	You failed a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	製作失敗。正在停用連續製作。	
+3ed628200e	Artisan/Autocraft/EnduranceCraftWatcher.cs	83	translate	P0	You failed a craft. Disabling Endurance.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	製作失敗。正在停用連續製作。	
 5f4cfa741a	Artisan/Autocraft/EnduranceCraftWatcher.cs	94	translate	P0	Craft X has completed.	!Craft=開始製作#Addon:14304:0	製作 X 次已完成。	
 3be7259d99	Artisan/Autocraft/RepairManager.cs	29	internal-id	-	Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0		addon name
 ca90ec324c	Artisan/Autocraft/RepairManager.cs	37	internal-id	-	Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0		addon name
@@ -116,7 +116,7 @@ e9a815a143	Artisan/Autocraft/RepairManager.cs	195	internal-id	-	Repair	Repair=�
 97baba2b67	Artisan/Autocraft/RepairManager.cs	200	log	-	Repair visible			
 bd8f3c0f44	Artisan/Autocraft/RepairManager.cs	201	log	-	Closing repair window			
 83fd7999a6	Artisan/Autocraft/RepairManager.cs	212	internal-id	-	Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0		addon name
-51e4526154	Artisan/Autocraft/RepairManager.cs	253	translate	P0	Endurance has stopped due to being unable to repair.	!Endurance=體力#Addon:9380:0	因無法修理裝備，Endurance 已停止。	
+51e4526154	Artisan/Autocraft/RepairManager.cs	253	translate	P0	Endurance has stopped due to being unable to repair.	!Endurance=體力#Addon:9380:0	因無法修理裝備，連續製作已停止。	
 b0b7c3883a	Artisan/Autocraft/RepairManager.cs	261	translate	P0	List has been paused due to being unable to repair.		因無法修理裝備，清單已暫停。	
 f0da1d1cf2	Artisan/Configuration.cs	186	external-schema	-	Version			
 0e93c67723	Artisan/Configuration.cs	192	log	-	Failed to load config from {0}: {1}			
@@ -469,10 +469,10 @@ a4cbfe2772	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	{0}
 a981826fc8	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	2nd	2nd=第2名#Addon:4583:0		unused helper
 01c4f30c1c	Artisan/CraftingLogic/SolverUtils.cs	68	preserve	-	1st	1st=第1名#Addon:4582:0		unused helper
 802f45c0af	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	10	translate	P1	This is for expert recipes, it is not a more advanced standard recipe solver.	solver=求解器#glossary	此求解器專用於高難度配方，並非更進階的標準配方求解器。	glossary: solver=求解器
-f7548f8e4f	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	preserve	-	Expert Recipe Solver	Expert Recipe=高難度配方#Addon:1452:0		solver name matched by string equality
-57095d8f0e	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	Requires Level 90		需要等級 90	
-77ba90b754	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	You need to unlock Manipulation	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;Manipulation=掌握#Action:278:0	您需要解鎖掌握	
-668ae97427	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	preserve	-				
+f7548f8e4f	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	Expert Recipe Solver	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
+57095d8f0e	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	Requires Level 90	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
+77ba90b754	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1	You need to unlock Manipulation	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
+668ae97427	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	15	translate	P1		Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
 15db8a36d8	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	84	preserve	-	opener			solver diagnostic tag
 124510d3dd	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	88	preserve	-	mume			solver diagnostic tag
 55d03118c9	Artisan/CraftingLogic/Solvers/ExpertSolver.cs	108	preserve	-	mid: emergency cp			solver diagnostic tag
@@ -592,8 +592,8 @@ e0372ccadc	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	 (You n
 3b0eaea3da	Artisan/CraftingLogic/Solvers/MacroSolver.cs	126	translate	P1	Macro has completed. Now continuing with solver.	macro=巨集#glossary;solver=求解器#glossary	巨集已完成。現在改由求解器繼續。	glossary: macro=巨集; glossary: solver=求解器
 383a860f61	Artisan/CraftingLogic/Solvers/MacroSolver.cs	127	translate	P1	Macro has completed. Please continue to manually craft.	macro=巨集#glossary	巨集已完成。請繼續手動製作。	glossary: macro=巨集
 81bbf118c7	Artisan/CraftingLogic/Solvers/MacroSolverSettings.cs	12	preserve	-				
-aa43855667	Artisan/CraftingLogic/Solvers/ProgressOnlySolver.cs	13	preserve	-	Progress Only Solver			solver name
-f3aed9a40d	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	43	preserve	-	Raphael Recipe Solver			solver name matched by string equality
+aa43855667	Artisan/CraftingLogic/Solvers/ProgressOnlySolver.cs	13	translate	P1	Progress Only Solver	solver=求解器#glossary	僅進度求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
+f3aed9a40d	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	43	translate	P1	Raphael Recipe Solver	solver=求解器#glossary	Raphael 配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
 f02d9d61f1	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	61	log	-	Spawning Raphael process			
 8059e3e598	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	63	preserve	-	--manipulation			CLI argument
 7ee5826c2e	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	63	preserve	-				
@@ -714,7 +714,7 @@ deb03fee8a	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	96	translate	P1
 0cfbb3db48	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	99	preserve	-				
 4821be2df9	Artisan/CraftingLogic/Solvers/ScriptSolverSettings.cs	105	translate	P1	Deletion in progress		刪除中	
 99e6328412	Artisan/CraftingLogic/Solvers/StandardSolver.cs	11	translate	P1	This is the normal recipe solver.	solver=求解器#glossary	這是標準配方求解器。	glossary: solver=求解器
-b87a002a1a	Artisan/CraftingLogic/Solvers/StandardSolver.cs	16	preserve	-	Standard Recipe Solver			solver name matched by string equality
+b87a002a1a	Artisan/CraftingLogic/Solvers/StandardSolver.cs	16	translate	P1	Standard Recipe Solver	solver=求解器#glossary	標準配方求解器	wrapped at use: Artisan/CraftingLogic/RecipeConfig.cs:272, Artisan/UI/CraftingWindow.cs:137, Artisan/UI/SimulatorUI.cs:718, Artisan/UI/SimulatorUIVeynVersion.cs:70
 bf8bdde872	Artisan/CraftingLogic/Solvers/StandardSolver.cs	230	preserve	-	Synth is {0}			solver diagnostic tag
 d9ff43e2e3	Artisan/CraftingLogic/Solvers/StandardSolver.cs	260	preserve	-	GS Combo	Combo=連擊#Addon:1041:0		solver diagnostic tag
 ad9efcff18	Artisan/CraftingLogic/State.cs	86	log	-	#{0} {1}: {2}/{3}/{4}/{5}; {6}; Prev={7}{8}			
@@ -1234,8 +1234,8 @@ c3b8210689	Artisan/UI/AssignerUI.cs	209	parser	-
 ae7bfa160e	Artisan/UI/AssignerUI.cs	220	parser	-				
 8ce86101c3	Artisan/UI/CraftMenuWindowUI.cs	31	translate	P1	Open Config		開啟設定	
 3d5c9b34c7	Artisan/UI/CraftMenuWindowUI.cs	72	translate	P1	Automatic Action Execution Mode		自動執行技能模式	
-8df7358843	Artisan/UI/CraftMenuWindowUI.cs	85	translate	P1	Endurance Mode Toggle	!Endurance=體力#Addon:9380:0	Endurance 模式開關	
-8d633eda49	Artisan/UI/CraftMenuWindowUI.cs	98	translate	P1	You cannot start Endurance as you do not possess ingredients to craft this recipe.\nMissing: {0}	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您沒有製作此配方所需的材料，無法啟動 Endurance。\n缺少：{0}	
+8df7358843	Artisan/UI/CraftMenuWindowUI.cs	85	translate	P1	Endurance Mode Toggle	!Endurance=體力#Addon:9380:0	連續製作模式開關	
+8d633eda49	Artisan/UI/CraftMenuWindowUI.cs	98	translate	P1	You cannot start Endurance as you do not possess ingredients to craft this recipe.\nMissing: {0}	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!Endurance=體力#Addon:9380:0	您沒有製作此配方所需的材料，無法啟動連續製作。\n缺少：{0}	
 c3cb7fc43f	Artisan/UI/CraftMenuWindowUI.cs	98	preserve	-	, 			
 b4379aa6e5	Artisan/UI/CraftMenuWindowUI.cs	108	translate	P1	Use Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	使用奇蹟之材	
 ac6cf3295d	Artisan/UI/CraftMenuWindowUI.cs	115	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
@@ -1247,7 +1247,7 @@ ac6cf3295d	Artisan/UI/CraftMenuWindowUI.cs	115	translate	P1	Minimum steps to exe
 6c4088b264	Artisan/UI/CraftingWindow.cs	97	translate	P1	This is a current level master recipe. Your success rate may vary so it is recommended to use an Artisan macro or manually solve this.	Success Rate=成功率#Addon:11644:0;Master Recipes=秘笈#Addon:14212:0;macro=巨集#glossary	此為當前等級的秘笈配方。成功率可能會有所變動，建議使用 Artisan 巨集或手動製作。	glossary: macro=巨集
 ba21bba31e	Artisan/UI/CraftingWindow.cs	101	translate	P1	Auto Action Mode		自動技能模式	
 323f47b75e	Artisan/UI/CraftingWindow.cs	111	translate	P1	Set delay (ms)		設定延遲（ms）	
-1bef7cdf6e	Artisan/UI/CraftingWindow.cs	123	translate	P1	Disable Endurance	!Endurance=體力#Addon:9380:0	停用 Endurance	
+1bef7cdf6e	Artisan/UI/CraftingWindow.cs	123	translate	P1	Disable Endurance	!Endurance=體力#Addon:9380:0	停用連續製作	
 7bdffa1758	Artisan/UI/CraftingWindow.cs	133	translate	P1	Trial Craft Repeat	!Craft=開始製作#Addon:14304:0	重複練習製作	
 bed99bc64f	Artisan/UI/CraftingWindow.cs	137	translate	P1	Using {0}		正在使用 {0}	
 5c69b04353	Artisan/UI/CraftingWindow.cs	139	preserve	-	 ({0})			
@@ -1355,7 +1355,7 @@ eff04f2a78	Artisan/UI/DebugTab.cs	241	translate	P2	Spiritbond Ready Any: {0}	Spi
 eee393bc0c	Artisan/UI/DebugTab.cs	257	translate	P2	AutoRetainer: {0}		AutoRetainer：{0}	
 f1d5bbe440	Artisan/UI/DebugTab.cs	258	translate	P2	Suppress		抑制	
 fc4f5815b0	Artisan/UI/DebugTab.cs	262	translate	P2	Unsuppress		取消抑制	
-23dc831951	Artisan/UI/DebugTab.cs	267	translate	P2	Endurance IPC: {0}	!Endurance=體力#Addon:9380:0	Endurance IPC：{0}	
+23dc831951	Artisan/UI/DebugTab.cs	267	translate	P2	Endurance IPC: {0}	!Endurance=體力#Addon:9380:0	連續製作 IPC：{0}	
 b4a15dee10	Artisan/UI/DebugTab.cs	267	preserve	-	Artisan.GetEnduranceStatus			
 ecbc6e67a2	Artisan/UI/DebugTab.cs	268	translate	P2	List IPC: {0}		清單 IPC：{0}	
 2a3db22080	Artisan/UI/DebugTab.cs	268	preserve	-	Artisan.IsListRunning			
@@ -1391,8 +1391,8 @@ e7396ab07a	Artisan/UI/DebugTab.cs	345	translate	P2	Gear condition: {0}	Gear=裝�
 7c8e344c80	Artisan/UI/DebugTab.cs	351	translate	P2	Interact with RepairNPC		與修理 NPC 互動	
 ce10d3e1e2	Artisan/UI/DebugTab.cs	353	preserve	-	RepairManagerDebug			
 c87cf85fc6	Artisan/UI/DebugTab.cs	356	translate	P2	Repair Price: {0}	Repair=修理#Addon:902:0	修理費用：{0}	
-2f5373a458	Artisan/UI/DebugTab.cs	362	translate	P2	Endurance Item: {0} {1}	!Endurance=體力#Addon:9380:0;Item=道具#Addon:355:0	Endurance 道具：{0} {1}	
-4e2cd92839	Artisan/UI/DebugTab.cs	363	translate	P2	Open Endurance Item	!Endurance=體力#Addon:9380:0;Item=道具#Addon:355:0	開啟 Endurance 道具	
+2f5373a458	Artisan/UI/DebugTab.cs	362	translate	P2	Endurance Item: {0} {1}	!Endurance=體力#Addon:9380:0;Item=道具#Addon:355:0	連續製作道具：{0} {1}	
+4e2cd92839	Artisan/UI/DebugTab.cs	363	translate	P2	Open Endurance Item	!Endurance=體力#Addon:9380:0;Item=道具#Addon:355:0	開啟連續製作道具	
 3664467388	Artisan/UI/DebugTab.cs	367	translate	P2	Craft X IPC	!Craft=開始製作#Addon:14304:0	製作 X 次 IPC	
 84a79c705b	Artisan/UI/DebugTab.cs	372	translate	P2	Debug Value		偵錯數值	
 2093096e4a	Artisan/UI/DebugTab.cs	373	translate	P2	Open Recipe		開啟配方	
@@ -1685,7 +1685,7 @@ e3f32aabc8	Artisan/UI/MacroEditor.cs	271	translate	P1	Exclude options		排除選
 72b466dc6f	Artisan/UI/MacroEditor.cs	272	translate	P1	Instead of skipping replace with:		不略過，改為替換成：	
 b7dcd9b385	Artisan/UI/MacroEditor.cs	277	internal-id	-				
 efad5d25d4	Artisan/UI/MacroEditor.cs	279	translate	P1	Artisan Recommendation		Artisan 推薦	
-d5d064d2cb	Artisan/UI/MacroEditor.cs	285	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
+d5d064d2cb	Artisan/UI/MacroEditor.cs	285	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用標準配方求解器，高難度配方使用高難度配方求解器。	glossary: solver=求解器
 4f76d55cef	Artisan/UI/MacroEditor.cs	287	translate	P1	Touch Combo	Combo=連擊#Addon:1041:0	加工連擊	
 42d3f31498	Artisan/UI/MacroEditor.cs	293	translate	P1	This will use the appropriate step of the 3-step touch combo, depending on the last action actually used. Useful if upgrading quality actions or skipping on conditions.		依上一個實際使用的技能執行三段加工連擊中的對應步驟。在升級品質技能或依狀態略過時相當實用。	
 ff0cda8474	Artisan/UI/MacroEditor.cs	295	translate	P1	Touch Combo (Refined Touch Route)	Combo=連擊#Addon:1041:0;Refined Touch=精煉加工#CraftAction:100443:0	加工連擊（精煉加工路線）	
@@ -1694,7 +1694,7 @@ ff0cda8474	Artisan/UI/MacroEditor.cs	295	translate	P1	Touch Combo (Refined Touch
 b05766a296	Artisan/UI/MacroEditor.cs	328	internal-id	-				
 d55d18a555	Artisan/UI/MacroEditor.cs	328	translate	P1	Replace Action		替換技能	
 56452e1158	Artisan/UI/MacroEditor.cs	330	translate	P1	Artisan Recommendation		Artisan 推薦	
-7e02e84593	Artisan/UI/MacroEditor.cs	336	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用 Standard Recipe Solver，高難度配方使用 Expert Recipe Solver。	glossary: solver=求解器
+7e02e84593	Artisan/UI/MacroEditor.cs	336	translate	P1	Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	使用對應預設求解器的推薦，亦即一般配方使用標準配方求解器，高難度配方使用高難度配方求解器。	glossary: solver=求解器
 47e1e800f8	Artisan/UI/MacroEditor.cs	338	translate	P1	Touch Combo	Combo=連擊#Addon:1041:0	加工連擊	
 261a62d8d5	Artisan/UI/MacroEditor.cs	344	translate	P1	This will use the appropriate step of the 3-step touch combo, depending on the last action actually used. Useful if upgrading quality actions or skipping on conditions.		依上一個實際使用的技能執行三段加工連擊中的對應步驟。在升級品質技能或依狀態略過時相當實用。	
 22cbffd213	Artisan/UI/MacroEditor.cs	346	translate	P1	Touch Combo (Refined Touch Route)	Combo=連擊#Addon:1041:0;Refined Touch=精煉加工#CraftAction:100443:0	加工連擊（精煉加工路線）	
@@ -1758,7 +1758,7 @@ b1964ce64c	Artisan/UI/PluginUI.cs	141	internal-id	-
 186481b52d	Artisan/UI/PluginUI.cs	147	translate	P1	You are the 69th person to find this secret. Nice!	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0	您是第 69 位發現這個秘密的人。讚喔！	
 a667ac299b	Artisan/UI/PluginUI.cs	156	translate	P1	Overview	Overview=概要#Addon:15942:0	概要	
 bc5ce9a210	Artisan/UI/PluginUI.cs	160	translate	P1	Settings		設定	
-e78f6f29eb	Artisan/UI/PluginUI.cs	165	preserve	-	Endurance	Endurance=體力#Addon:9380:0		Artisan mode name
+e78f6f29eb	Artisan/UI/PluginUI.cs	165	translate	P1	Endurance	!Endurance=體力#Addon:9380:0	連續製作	
 43bcb69bf5	Artisan/UI/PluginUI.cs	170	translate	P1	Macros		巨集	glossary: macro=巨集
 00e9a96d52	Artisan/UI/PluginUI.cs	175	translate	P1	Raphael Cache		Raphael 快取	
 a856d8c734	Artisan/UI/PluginUI.cs	180	translate	P1	Recipe Assigner		配方指派器	
@@ -1808,14 +1808,14 @@ faece9ce80	Artisan/UI/PluginUI.cs	386	preserve	-	Images/RecipeWindowExample.png
 51de3912b7	Artisan/UI/PluginUI.cs	397	translate	P1	Select a macro you have created from the dropdown box. 	macro=巨集#glossary	從下拉選單中選擇您建立的巨集。	glossary: macro=巨集
 7e7fb8f8fa	Artisan/UI/PluginUI.cs	398	translate	P1	When you go to craft this item, the suggestions will be replaced by the contents of your macro.	macro=巨集#glossary	當您開始製作此道具時，技能建議將會改為您巨集的內容。	glossary: macro=巨集
 e4e008869d	Artisan/UI/PluginUI.cs	402	internal-id	-				
-ceadc9daad	Artisan/UI/PluginUI.cs	404	preserve	-	Endurance	Endurance=體力#Addon:9380:0		Artisan mode name
-e7c67dd5ca	Artisan/UI/PluginUI.cs	408	translate	P1	"Artisan has a mode titled ""Endurance Mode"" which is basically a fancier way of saying ""Auto-repeat mode"" which will continually try to craft the same item for you. "	!Endurance=體力#Addon:9380:0	Artisan 有一個名為「Endurance 模式」的功能，簡單來說就是「自動重複模式」，會持續為您反覆製作同一個道具。	
-72d87a17a5	Artisan/UI/PluginUI.cs	409	translate	P1	Endurance Mode works by selecting a recipe from the in-game crafting log and enabling the feature. 	!Endurance=體力#Addon:9380:0;Crafting Log=製作筆記#Addon:1400:0	Endurance 模式的用法是先在遊戲內製作筆記中選擇配方，再啟用此功能。	
+ceadc9daad	Artisan/UI/PluginUI.cs	404	translate	P1	Endurance	!Endurance=體力#Addon:9380:0	連續製作	
+e7c67dd5ca	Artisan/UI/PluginUI.cs	408	translate	P1	"Artisan has a mode titled ""Endurance Mode"" which is basically a fancier way of saying ""Auto-repeat mode"" which will continually try to craft the same item for you. "	!Endurance=體力#Addon:9380:0	Artisan 有一個名為「連續製作模式」的功能，簡單來說就是「自動重複模式」，會持續為您反覆製作同一個道具。	
+72d87a17a5	Artisan/UI/PluginUI.cs	409	translate	P1	Endurance Mode works by selecting a recipe from the in-game crafting log and enabling the feature. 	!Endurance=體力#Addon:9380:0;Crafting Log=製作筆記#Addon:1400:0	連續製作模式的用法是先在遊戲內製作筆記中選擇配方，再啟用此功能。	
 480b673430	Artisan/UI/PluginUI.cs	410	translate	P1	Your character will then attempt to keep crafting that item as many times as you have materials for it. 		接著您的角色就會不斷嘗試製作該道具，直到材料用完為止。	
 73bf799857	Artisan/UI/PluginUI.cs	411	preserve	-	\n\n			
-7c070064a9	Artisan/UI/PluginUI.cs	412	translate	P1	The other features should hopefully be self-explanatory as Endurance Mode can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. 	!Other Features=耳尖毛與眉毛與眼線#Lobby:1047:3;!Other Features=鱗片與飾品#Lobby:1747:3;!Endurance=體力#Addon:9380:0;Materia Extraction=精製魔晶石#Addon:4400:0	其他功能應該相當直覺，Endurance 模式也能在每次製作之間管理您的食品、藥水、指南、修理以及精製魔晶石。	
+7c070064a9	Artisan/UI/PluginUI.cs	412	translate	P1	The other features should hopefully be self-explanatory as Endurance Mode can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. 	!Other Features=耳尖毛與眉毛與眼線#Lobby:1047:3;!Other Features=鱗片與飾品#Lobby:1747:3;!Endurance=體力#Addon:9380:0;Materia Extraction=精製魔晶石#Addon:4400:0	其他功能應該相當直覺，連續製作模式也能在每次製作之間管理您的食品、藥水、指南、修理以及精製魔晶石。	
 146c4f47d9	Artisan/UI/PluginUI.cs	413	translate	P1	The repair feature only supports repairing with dark matter and does not support repair NPCs.	Dark Matter=黑暗物質#Addon:858:0;NPCs=NPC#glossary	修理功能僅支援使用黑暗物質修理，不支援修理 NPC。	
-da33a18388	Artisan/UI/PluginUI.cs	416	translate	P1	Click here to be taken to the Endurance menu.	!Endurance=體力#Addon:9380:0	點擊此處前往 Endurance 選單。	
+da33a18388	Artisan/UI/PluginUI.cs	416	translate	P1	Click here to be taken to the Endurance menu.	!Endurance=體力#Addon:9380:0	點擊此處前往連續製作選單。	
 45e18dcdf3	Artisan/UI/PluginUI.cs	427	internal-id	-				
 5ef9fdda13	Artisan/UI/PluginUI.cs	429	translate	P1	Crafting Lists	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	製作清單	
 e9788083f1	Artisan/UI/PluginUI.cs	433	translate	P1	Artisan also has the ability to create a list of items and have it start crafting each of them, one after another, automatically. 		Artisan 也支援建立道具清單，並自動依序逐一製作清單中的每個項目。	
@@ -1844,15 +1844,15 @@ b9512ff684	Artisan/UI/PluginUI.cs	538	translate	P1	Use Consumables for Trial Cra
 3ee752f683	Artisan/UI/PluginUI.cs	549	translate	P1	Default Consumables		預設消耗品	
 318bd741e5	Artisan/UI/PluginUI.cs	564	translate	P1	Prioritize NPC repairs above self-repairs	NPC=NPC#glossary	優先向 NPC 修理而非自行修理	
 7ba66755d9	Artisan/UI/PluginUI.cs	569	translate	P1	When repairing, if a repair NPC is nearby it will try to repair with them instead of self-repairs. Will still try to use self-repairs if no NPC is found and you have the required levels to repair.	NPC=NPC#glossary	修理時若附近有修理 NPC，會優先請 NPC 修理而非自行修理。若找不到 NPC 且您的等級足以修理，仍會嘗試自行修理。	
-b4951ad9e6	Artisan/UI/PluginUI.cs	571	translate	P1	Disable Endurance if unable to repair	!Endurance=體力#Addon:9380:0	無法修理時停用 Endurance	
-960c96984b	Artisan/UI/PluginUI.cs	574	translate	P1	Once you hit the repair threshold, if you're unable to repair either yourself or through an NPC, disable Endurance.	NPC=NPC#glossary;!Endurance=體力#Addon:9380:0	達到修理門檻後，若無法自行修理也無法透過 NPC 修理，則停用 Endurance。	
+b4951ad9e6	Artisan/UI/PluginUI.cs	571	translate	P1	Disable Endurance if unable to repair	!Endurance=體力#Addon:9380:0	無法修理時停用連續製作	
+960c96984b	Artisan/UI/PluginUI.cs	574	translate	P1	Once you hit the repair threshold, if you're unable to repair either yourself or through an NPC, disable Endurance.	NPC=NPC#glossary;!Endurance=體力#Addon:9380:0	達到修理門檻後，若無法自行修理也無法透過 NPC 修理，則停用連續製作。	
 82f7e8507b	Artisan/UI/PluginUI.cs	576	translate	P1	Pause lists if unable to repair		無法修理時暫停清單	
 fc3641e894	Artisan/UI/PluginUI.cs	579	translate	P1	Once you hit the repair threshold, if you're unable to repair either yourself or through an NPC, pause the current list.	NPC=NPC#glossary	達到修理門檻後，若無法自行修理也無法透過 NPC 修理，則暫停目前清單。	
-aca8cd113c	Artisan/UI/PluginUI.cs	585	translate	P1	Have Artisan turn off Endurance / pause lists when Duty Finder is ready	!Endurance=體力#Addon:9380:0;Duty Finder=任務搜尋器#Addon:2500:0	任務搜尋器就緒時讓 Artisan 關閉 Endurance ／ 暫停清單	
-9c5df2a565	Artisan/UI/PluginUI.cs	593	translate	P1	Have Artisan resume Endurance / unpause lists after leaving Duty	!Endurance=體力#Addon:9380:0;Duty=任務#Addon:2225:0	離開任務後讓 Artisan 恢復 Endurance ／ 繼續清單	
+aca8cd113c	Artisan/UI/PluginUI.cs	585	translate	P1	Have Artisan turn off Endurance / pause lists when Duty Finder is ready	!Endurance=體力#Addon:9380:0;Duty Finder=任務搜尋器#Addon:2500:0	任務搜尋器就緒時讓 Artisan 關閉連續製作／暫停清單	
+9c5df2a565	Artisan/UI/PluginUI.cs	593	translate	P1	Have Artisan resume Endurance / unpause lists after leaving Duty	!Endurance=體力#Addon:9380:0;Duty=任務#Addon:2225:0	離開任務後讓 Artisan 恢復連續製作／繼續清單	
 8b568fc79a	Artisan/UI/PluginUI.cs	601	translate	P1	Delay to resume (seconds)	!Delay=攻擊間隔#Addon:268:0	恢復延遲（秒）	
 4d5a24fbdc	Artisan/UI/PluginUI.cs	608	translate	P1	Disable Automatically Equipping Required Items for Crafts	!Items=物品#Addon:3650:0	停用自動裝備製作所需的道具	
-5725c4ece4	Artisan/UI/PluginUI.cs	611	translate	P1	Play Sound After Endurance Is Complete	!Endurance=體力#Addon:9380:0;Complete=完成#Addon:472:0	Endurance 完成後播放音效	
+5725c4ece4	Artisan/UI/PluginUI.cs	611	translate	P1	Play Sound After Endurance Is Complete	!Endurance=體力#Addon:9380:0;Complete=完成#Addon:472:0	連續製作完成後播放音效	
 cde949b0b1	Artisan/UI/PluginUI.cs	614	translate	P1	Play Sound After Crafting Has Errored	!Crafting=製作特性#Addon:273:0;!Crafting=能工巧匠#Addon:13233:0	製作發生錯誤後播放音效	
 8a6b08c9f6	Artisan/UI/PluginUI.cs	617	translate	P1	Play Sound After List Is Complete	Complete=完成#Addon:472:0	清單完成後播放音效	
 1ac0fdb735	Artisan/UI/PluginUI.cs	622	translate	P1	Sound Volume		音效音量	
@@ -1861,7 +1861,7 @@ fa47bc14ad	Artisan/UI/PluginUI.cs	626	translate	P1	Reset Cosmic Exploration Craf
 22b050b4a0	Artisan/UI/PluginUI.cs	636	translate	P1	Macro Settings	macro=巨集#glossary	巨集設定	glossary: macro=巨集
 0e43a79b99	Artisan/UI/PluginUI.cs	638	translate	P1	Skip Macro Steps if Unable To Use Action	macro=巨集#glossary	無法使用技能時略過巨集步驟	glossary: macro=巨集
 e5a2ca4ff9	Artisan/UI/PluginUI.cs	641	translate	P1	Prevent Artisan from Continuing After Macro Finishes	macro=巨集#glossary	巨集結束後阻止 Artisan 繼續執行	glossary: macro=巨集
-7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings	!solver=求解器#glossary	Standard Recipe Solver 設定	glossary: solver=求解器
+7e848a0d97	Artisan/UI/PluginUI.cs	644	translate	P1	Standard Recipe Solver Settings	solver=求解器#glossary	標準配方求解器設定	glossary: solver=求解器
 093fe058ae	Artisan/UI/PluginUI.cs	646	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 6a5f907cb2	Artisan/UI/PluginUI.cs	652	translate	P1	Use {0} - {1}		使用 {0} - {1}	
 89fb94fb43	Artisan/UI/PluginUI.cs	657	translate	P1	These 2 options allow you to make {0} a priority when condition is {1} or {2}.\n\nThis will replace {3} & {4} usage.\n\n{5} will still be used before learning these or under certain circumstances regardless of settings.	Condition=狀態#Addon:215:0	這 2 個選項可讓您在狀態為 {1} 或 {2} 時優先使用 {0}。\n\n這將會取代 {3} 與 {4} 的使用。\n\n無論設定如何，在學會上述技能前或特定情況下仍會使用 {5}。	
@@ -1882,7 +1882,7 @@ ca22e42918	Artisan/UI/PluginUI.cs	695	translate	P1	This tends to be more favoura
 fa48872791	Artisan/UI/PluginUI.cs	704	translate	P1	Will only use {0} up to the number of {1} stacks. This is useful to tweak conservation of CP.	!tweak=調整#glossary	僅在 {1} 層數達到此上限前使用 {0}。這有助於微調 CP 節省。	
 42de4d6416	Artisan/UI/PluginUI.cs	705	internal-id	-				
 d0d5c7b094	Artisan/UI/PluginUI.cs	708	translate	P1	Use Material Miracle when available	Material Miracle=奇蹟之材#Action:41269:0	可用時使用奇蹟之材	
-0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.	!solver=求解器#glossary	這會在增益持續期間將 Standard Recipe Solver 切換為 Expert Solver。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
+0d20664e4b	Artisan/UI/PluginUI.cs	710	translate	P1	This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff. This will not give you proper simulator results as it's a timed buff, not a permanent one with stacks, so we can't really simulate it properly.	solver=求解器#glossary	這會在增益持續期間將標準配方求解器切換為高難度求解器。由於此增益為限時效果而非固定層數，模擬器無法正確模擬，因此無法提供準確的模擬結果。	glossary: solver=求解器
 1c8b51bc9f	Artisan/UI/PluginUI.cs	712	translate	P1	Minimum steps to execute before trying Material Miracle	Material Miracle=奇蹟之材#Action:41269:0	嘗試使用奇蹟之材前的最少執行步數	
 adf81e6288	Artisan/UI/PluginUI.cs	718	translate	P1	Use more than once per craft.		單次製作中可使用超過一次。	
 8740a8b620	Artisan/UI/PluginUI.cs	726	translate	P1	Expert Recipe Solver Settings	Expert Recipe=高難度配方#Addon:1452:0;solver=求解器#glossary	高難度配方求解器設定	glossary: solver=求解器
@@ -1945,10 +1945,10 @@ be5a0a1f3c	Artisan/UI/PluginUI.cs	958	translate	P1	Only Fetch Prices on Demand	!
 f5bd78f17a	Artisan/UI/PluginUI.cs	961	translate	P1	You will have to click a button to fetch the price per item.	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;!the Price=死亡誘惑#Action:10278:0	您必須逐一點擊按鈕來取得各道具的價格。	
 2a92ff07c2	Artisan/UI/PluginUI.cs	976	internal-id	-	EndurancePopup			
 200cab67d3	Artisan/UI/PluginUI.cs	983	preserve	-	EndurancePopup			
-652df868cd	Artisan/UI/PluginUI.cs	988	translate	P1	"I have been receiving quite a number of messages regarding ""buggy"" Endurance mode not setting ingredients anymore. As of the previous update, the old functionality of Endurance has been moved to a new setting."	!Endurance=體力#Addon:9380:0	我收到不少訊息反映 Endurance 模式「出錯」不再自動設定材料。自上次更新起，Endurance 原有的功能已移至新設定中。	
+652df868cd	Artisan/UI/PluginUI.cs	988	translate	P1	"I have been receiving quite a number of messages regarding ""buggy"" Endurance mode not setting ingredients anymore. As of the previous update, the old functionality of Endurance has been moved to a new setting."	!Endurance=體力#Addon:9380:0	我收到不少訊息反映連續製作模式「出錯」不再自動設定材料。自上次更新起，連續製作原有的功能已移至新設定中。	
 a7fdb2d4cc	Artisan/UI/PluginUI.cs	991	preserve	-	Images/EnduranceNewSetting.png			
 57eec1843f	Artisan/UI/PluginUI.cs	995	internal-id	-				
-a32789caf3	Artisan/UI/PluginUI.cs	1003	translate	P1	This change was made to bring back the very original behaviour of Endurance mode. If you do not care about your ingredient ratio, please make sure to enable Max Quantity Mode.	!Endurance=體力#Addon:9380:0;Quantity=數量#Addon:1899:0	此變更是為了恢復 Endurance 模式最初的行為。若您不在意材料比例，請務必啟用最大數量模式。	
+a32789caf3	Artisan/UI/PluginUI.cs	1003	translate	P1	This change was made to bring back the very original behaviour of Endurance mode. If you do not care about your ingredient ratio, please make sure to enable Max Quantity Mode.	!Endurance=體力#Addon:9380:0;Quantity=數量#Addon:1899:0	此變更是為了恢復連續製作模式最初的行為。若您不在意材料比例，請務必啟用最大數量模式。	
 1f70af828d	Artisan/UI/PluginUI.cs	1006	translate	P1	Close		關閉	
 c535b9630e	Artisan/UI/ProcessingWindow.cs	13	translate	P0	Processing List		處理清單	
 9be372c81d	Artisan/UI/ProcessingWindow.cs	58	translate	P1	Now Processing: {0}		正在處理：{0}	
@@ -2264,8 +2264,8 @@ f152d2cd4d	Artisan/UI/Tables/IngredientTable.cs	46	translate	P1	Retainers		僱�
 9226df35bf	Artisan/UI/Tables/IngredientTable.cs	50	translate	P1	Used to Craft	!Craft=開始製作#Addon:14304:0	用於製作	
 2e261192c3	Artisan/UI/Tables/IngredientTable.cs	51	translate	P1	Category	Category=分類#Addon:9075:0	分類	
 fdccc21869	Artisan/UI/Tables/IngredientTable.cs	52	translate	P1	Gathered Zone	zone=區域#glossary	採集區域	
-6319cd691d	Artisan/UI/Tables/IngredientTable.cs	53	translate	P1	Optimal World For Buying	World=World#Addon:13634:0	最適合購買的 World	
-0593f96980	Artisan/UI/Tables/IngredientTable.cs	54	translate	P1	Quantity For Sale (All Worlds)	Quantity=數量#Addon:1899:0;For Sale=出售#Addon:946:0	出售數量（全 World）	
+6319cd691d	Artisan/UI/Tables/IngredientTable.cs	53	translate	P1	Optimal World For Buying	World=伺服器#glossary	最適合購買的伺服器	
+0593f96980	Artisan/UI/Tables/IngredientTable.cs	54	translate	P1	Quantity For Sale (All Worlds)	Quantity=數量#Addon:1899:0;For Sale=出售#Addon:946:0	出售數量（全伺服器）	
 cac72fb8d8	Artisan/UI/Tables/IngredientTable.cs	57	preserve	-	GatherBuddy			
 40d242483b	Artisan/UI/Tables/IngredientTable.cs	60	preserve	-	ItemVendorLocation			
 50540f43ea	Artisan/UI/Tables/IngredientTable.cs	63	preserve	-	MonsterLootHunter			

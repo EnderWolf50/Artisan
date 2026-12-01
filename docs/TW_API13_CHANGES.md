@@ -11,6 +11,7 @@
 ## Changes
 
 - Localize simulator progress, quality and durability hover text and the Veyn simulator's manual-action control and status using the `tw` catalog and game sheets. The opening and drawing calls share the manual-action popup's ID.
+- Traditional Chinese kept-English decisions and World glossary (2026-12-01): replaced `Endurance` (`連續製作`), `Expert Recipe Solver` (`高難度配方求解器`), `Expert Solver` (`高難度求解器`), `Progress Only Solver` (`僅進度求解器`), `Raphael Recipe Solver` (`Raphael 配方求解器`), `Standard Recipe Solver` (`標準配方求解器`) and `World` (`伺服器`) in `Artisan/Localization/zh-TW.json`; wrapped the `Endurance` tab/heading (`PluginUI.cs`) and solver display names at draw sites (`RecipeConfig.cs`, `CraftingWindow.cs`, `SimulatorUI.cs`, `SimulatorUIVeynVersion.cs`) while keeping stored/compared solver `Desc.Name` values English.
 
 - The Veyn simulator's Manual button uses `Loc.Label("Manual...")`, so its English label and ID are upstream's again; under `tw` each manual action menu item gets `###<Skill>` as its ID.
 
@@ -59,6 +60,7 @@ Signature scan against the Taiwan `ffxiv_dx11.exe` (`scripts/sigscan.py` in the 
 ## Runtime verification
 
 - With Dalamud language `tw`, open Simulator and inspect a crafting step tooltip. Select the Veyn simulator, open Manual, and verify the action popup opens with Taiwan game names, that an available action can be selected, and that the status and condition use Chinese. Check the same controls after switching Dalamud to English.
+- Kept-English decisions: with Dalamud language `tw`, check the Endurance tab (`連續製作`), solver dropdowns in Recipe Config and Simulator (`標準配方求解器`, `高難度配方求解器`, `僅進度求解器`, `Raphael 配方求解器`), Crafting Window `Using ...` readout, and Ingredient Table `伺服器` headers; verify solver selection/IPC still matches and English returns when switching language.
 
 Confirmed in game: none.
 

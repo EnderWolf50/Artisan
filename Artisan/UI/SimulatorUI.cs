@@ -715,7 +715,7 @@ namespace Artisan.UI
             ImGui.Text(Loc.T("Select Solver"));
             ImGui.SameLine(120f);
             ImGuiEx.SetNextItemFullWidth();
-            using var solverCombo = ImRaii.Combo("###SolverCombo", _selectedSolver == null ? "" : $"{_selectedSolver?.Name}");
+            using var solverCombo = ImRaii.Combo("###SolverCombo", _selectedSolver == null ? "" : $"{Loc.T(_selectedSolver.Value.Name)}");
             if (!solverCombo)
                 return;
 
@@ -723,7 +723,7 @@ namespace Artisan.UI
             foreach (var opt in CraftingProcessor.GetAvailableSolversForRecipe(_selectedCraft, false))
             {
                 if (opt == default) continue;
-                bool selected = ImGui.Selectable(opt.Name);
+                bool selected = ImGui.Selectable(Loc.Label(opt.Name));
                 if (selected)
                 {
                     _selectedSolver = new(opt.Name, opt.CreateSolver(_selectedCraft));
