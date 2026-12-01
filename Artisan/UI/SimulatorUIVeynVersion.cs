@@ -1,5 +1,6 @@
 ﻿using Artisan.CraftingLogic;
 using Artisan.GameInterop;
+using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.DalamudServices;
@@ -234,15 +235,17 @@ internal static class SimulatorUIVeynVersion
         if (ImGui.Button(Loc.T("Solve all")))
             SolveRestSimulator(craft);
         ImGui.SameLine();
-        if (ImGui.Button("Manual..."))
+        if (ImGui.Button(Loc.T("Manual...") + "###ManualButton"))
             ImGui.OpenPopup("Manual");
         ImGui.SameLine();
 
         if (_simCurSteps.Count == 0) return;
 
-        ImGui.TextUnformatted(Loc.F("Status: {0}, Suggestion: {1} ({2})", Simulator.Status(craft, _simCurSteps.Last().step), _simNextRec.Action, _simNextRec.Comment));
+        var status = Simulator.Status(craft, _simCurSteps.Last().step);
+        ImGui.TextUnformatted(Loc.F("Status: {0}, Suggestion: {1} ({2})",
+            Loc.IsTraditionalChinese ? status.ToOutputString() : status.ToString(), SkillLabel(_simNextRec.Action), _simNextRec.Comment));
 
-        using var popup = ImRaii.Popup(Loc.T("Manual"));
+        using var popup = ImRaii.Popup("Manual");
         if (popup)
         {
             var step = _simCurSteps.Last().step;
@@ -251,7 +254,7 @@ internal static class SimulatorUIVeynVersion
                 if (opt == Skills.None)
                     continue;
 
-                if (ImGui.MenuItem(Loc.F("{0} ({1}cp, {2}dur)", opt, Simulator.GetCPCost(step, opt), Simulator.GetDurabilityCost(step, opt)), Simulator.CanUseAction(craft, step, opt)))
+                if (ImGui.MenuItem(Loc.F("{0} ({1}cp, {2}dur)", SkillLabel(opt), Simulator.GetCPCost(step, opt), Simulator.GetDurabilityCost(step, opt)), Simulator.CanUseAction(craft, step, opt)))
                 {
                     var (res, next) = Simulator.Execute(craft, step, opt, _simRngForSim.NextSingle(), _simRngForSim.NextSingle());
                     if (res != Simulator.ExecuteResult.CantUse)
@@ -263,6 +266,14 @@ internal static class SimulatorUIVeynVersion
                 }
             }
         }
+    }
+
+    private static string SkillLabel(Skills skill)
+    {
+        if (!Loc.IsTraditionalChinese)
+            return skill.ToString();
+
+        return skill == Skills.None ? Loc.T("None") : Loc.T(skill.NameOfAction());
     }
 
     private static void DrawSimulatorSteps(CraftState craft)
@@ -284,9 +295,10 @@ internal static class SimulatorUIVeynVersion
             DrawProgress(step.RemainingCP, craft.StatCP);
             ImGui.SameLine();
 
-            var sb = new StringBuilder($"{step.Condition}; {step.BuffsString()}");
+            var condition = Loc.IsTraditionalChinese ? step.Condition.ToLocalizedString() : step.Condition.ToString();
+            var sb = new StringBuilder($"{condition}; {step.BuffsString()}");
             if (i + 1 < _simCurSteps.Count)
-                sb.Append(Loc.F("; used {0}{1} ({2})", _simCurSteps[i + 1].step.PrevComboAction, (_simCurSteps[i + 1].step.PrevActionFailed ? Loc.T(" (fail)") : ""), _simCurSteps[i].comment));
+                sb.Append(Loc.F("; used {0}{1} ({2})", SkillLabel(_simCurSteps[i + 1].step.PrevComboAction), (_simCurSteps[i + 1].step.PrevActionFailed ? Loc.T(" (fail)") : ""), _simCurSteps[i].comment));
             ImGui.TextUnformatted(sb.ToString());
         }
 

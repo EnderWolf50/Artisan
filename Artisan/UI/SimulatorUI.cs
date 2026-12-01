@@ -303,11 +303,14 @@ namespace Artisan.UI
                         {
                             ImGui.BeginTooltip();
                             ImGuiEx.Text($"{step.Index - 1}. {currentAction.NameOfAction()}");
-                            ImGuiEx.Text($"P: {step.Progress} / {_selectedCraft.CraftProgress} ({Math.Round((float)step.Progress / _selectedCraft.CraftProgress * 100, 0)}%)");
-                            ImGuiEx.Text($"Q: {step.Quality} / {_selectedCraft.CraftQualityMax} ({Math.Round((float)step.Quality / _selectedCraft.CraftQualityMax * 100, 0)}%)");
-                            ImGuiEx.Text($"D: {step.Durability} / {_selectedCraft.CraftDurability} ({Math.Round((float)step.Durability / _selectedCraft.CraftDurability * 100, 0)}%)");
+                            ImGuiEx.Text(Loc.F("P: {0} / {1} ({2}%)", step.Progress, _selectedCraft.CraftProgress, Math.Round((float)step.Progress / _selectedCraft.CraftProgress * 100, 0)));
+                            ImGuiEx.Text(Loc.F("Q: {0} / {1} ({2}%)", step.Quality, _selectedCraft.CraftQualityMax, Math.Round((float)step.Quality / _selectedCraft.CraftQualityMax * 100, 0)));
+                            ImGuiEx.Text(Loc.F("D: {0} / {1} ({2}%)", step.Durability, _selectedCraft.CraftDurability, Math.Round((float)step.Durability / _selectedCraft.CraftDurability * 100, 0)));
                             ImGuiEx.Text(Loc.F("CP: {0} / {1} ({2}%)", step.RemainingCP, _selectedCraft.StatCP, Math.Round((float)step.RemainingCP / _selectedCraft.StatCP * 100, 0)));
-                            ImGuiEx.Text(Loc.F("Condition: {0} -> {1}", _simCurSteps[i].step.Condition, step.Condition));
+                            var priorCondition = _simCurSteps[i].step.Condition;
+                            ImGuiEx.Text(Loc.F("Condition: {0} -> {1}",
+                                Loc.IsTraditionalChinese ? priorCondition.ToLocalizedString() : priorCondition.ToString(),
+                                Loc.IsTraditionalChinese ? step.Condition.ToLocalizedString() : step.Condition.ToString()));
                             ImGui.EndTooltip();
                         }
                         if (ImGui.IsItemClicked())
@@ -582,11 +585,14 @@ namespace Artisan.UI
                             {
                                 ImGui.BeginTooltip();
                                 ImGuiEx.Text($"{step.Index - 1}. {currentAction.NameOfAction()}");
-                                ImGuiEx.Text($"P: {step.Progress} / {_selectedCraft.CraftProgress} ({Math.Round((float)step.Progress / _selectedCraft.CraftProgress * 100, 0)}%)");
-                                ImGuiEx.Text($"Q: {step.Quality} / {_selectedCraft.CraftQualityMax} ({Math.Round((float)step.Quality / _selectedCraft.CraftQualityMax * 100, 0)}%)");
-                                ImGuiEx.Text($"D: {step.Durability} / {_selectedCraft.CraftDurability} ({Math.Round((float)step.Durability / _selectedCraft.CraftDurability * 100, 0)}%)");
+                                ImGuiEx.Text(Loc.F("P: {0} / {1} ({2}%)", step.Progress, _selectedCraft.CraftProgress, Math.Round((float)step.Progress / _selectedCraft.CraftProgress * 100, 0)));
+                                ImGuiEx.Text(Loc.F("Q: {0} / {1} ({2}%)", step.Quality, _selectedCraft.CraftQualityMax, Math.Round((float)step.Quality / _selectedCraft.CraftQualityMax * 100, 0)));
+                                ImGuiEx.Text(Loc.F("D: {0} / {1} ({2}%)", step.Durability, _selectedCraft.CraftDurability, Math.Round((float)step.Durability / _selectedCraft.CraftDurability * 100, 0)));
                                 ImGuiEx.Text(Loc.F("CP: {0} / {1} ({2}%)", step.RemainingCP, _selectedCraft.StatCP, Math.Round((float)step.RemainingCP / _selectedCraft.StatCP * 100, 0)));
-                                ImGuiEx.Text(Loc.F("Condition: {0} -> {1}", _simCurSteps[i].step.Condition, step.Condition));
+                                var priorCondition = _simCurSteps[i].step.Condition;
+                                ImGuiEx.Text(Loc.F("Condition: {0} -> {1}",
+                                    Loc.IsTraditionalChinese ? priorCondition.ToLocalizedString() : priorCondition.ToString(),
+                                    Loc.IsTraditionalChinese ? step.Condition.ToLocalizedString() : step.Condition.ToString()));
                                 ImGuiEx.Text($"{comment}");
                                 ImGui.EndTooltip();
                             }

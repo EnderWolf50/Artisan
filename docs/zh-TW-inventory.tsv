@@ -118,22 +118,22 @@ bd8f3c0f44	Artisan/Autocraft/RepairManager.cs	201	log	-	Closing repair window
 83fd7999a6	Artisan/Autocraft/RepairManager.cs	212	internal-id	-	Repair	Repair=裝備修理#Addon:107:0;Repair=修理#Addon:902:0;Repair=同意修理#Addon:14939:0		addon name
 51e4526154	Artisan/Autocraft/RepairManager.cs	253	translate	P0	Endurance has stopped due to being unable to repair.	!Endurance=體力#Addon:9380:0	因無法修理裝備，Endurance 已停止。	
 b0b7c3883a	Artisan/Autocraft/RepairManager.cs	261	translate	P0	List has been paused due to being unable to repair.		因無法修理裝備，清單已暫停。	
-f0da1d1cf2	Artisan/Configuration.cs	183	external-schema	-	Version			
-0e93c67723	Artisan/Configuration.cs	189	log	-	Failed to load config from {0}: {1}			
-e0de4e14ee	Artisan/Configuration.cs	198	preserve	-	UserMacros			
-45d9b99cf3	Artisan/Configuration.cs	203	external-schema	-	Options			
-c64ffd53ae	Artisan/Configuration.cs	203	preserve	-	MacroOptions			
-51916bd9eb	Artisan/Configuration.cs	204	preserve	-	MacroActions			
-5acba82716	Artisan/Configuration.cs	207	preserve	-	MacroStepOptions			
-818692585e	Artisan/Configuration.cs	212	external-schema	-	Action			
-076b1a8c99	Artisan/Configuration.cs	215	external-schema	-	Steps			
-4c94429ea8	Artisan/Configuration.cs	218	preserve	-	MacroSolverConfig			
-11bb7097f1	Artisan/Configuration.cs	218	external-schema	-	Macros			
-e8a11f2b58	Artisan/Configuration.cs	221	external-schema	-	IRM			
-723f75d3ef	Artisan/Configuration.cs	227	parser	-	$type			
-1ec1dcc8ac	Artisan/Configuration.cs	230	preserve	-	SolverType			
-82574ecdb6	Artisan/Configuration.cs	231	preserve	-	SolverFlavour			
-611ea0205e	Artisan/Configuration.cs	234	preserve	-	RecipeConfigs			
+f0da1d1cf2	Artisan/Configuration.cs	186	external-schema	-	Version			
+0e93c67723	Artisan/Configuration.cs	192	log	-	Failed to load config from {0}: {1}			
+e0de4e14ee	Artisan/Configuration.cs	201	preserve	-	UserMacros			
+45d9b99cf3	Artisan/Configuration.cs	206	external-schema	-	Options			
+c64ffd53ae	Artisan/Configuration.cs	206	preserve	-	MacroOptions			
+51916bd9eb	Artisan/Configuration.cs	207	preserve	-	MacroActions			
+5acba82716	Artisan/Configuration.cs	210	preserve	-	MacroStepOptions			
+818692585e	Artisan/Configuration.cs	215	external-schema	-	Action			
+076b1a8c99	Artisan/Configuration.cs	218	external-schema	-	Steps			
+4c94429ea8	Artisan/Configuration.cs	221	preserve	-	MacroSolverConfig			
+11bb7097f1	Artisan/Configuration.cs	221	external-schema	-	Macros			
+e8a11f2b58	Artisan/Configuration.cs	224	external-schema	-	IRM			
+723f75d3ef	Artisan/Configuration.cs	230	parser	-	$type			
+1ec1dcc8ac	Artisan/Configuration.cs	233	preserve	-	SolverType			
+82574ecdb6	Artisan/Configuration.cs	234	preserve	-	SolverFlavour			
+611ea0205e	Artisan/Configuration.cs	237	preserve	-	RecipeConfigs			
 2bff69f4a6	Artisan/ContextMenus/CraftingListContextMenu.cs	52	log	-	Init Context Menus.			
 c9912f19b3	Artisan/ContextMenus/CraftingListContextMenu.cs	63	translate	P1	Open Recipe Log		開啟製作筆記	
 47eb7d8a4e	Artisan/ContextMenus/CraftingListContextMenu.cs	78	log	-	{0}			
@@ -2066,191 +2066,193 @@ d0f3d3b947	Artisan/UI/SimulatorUI.cs	240	internal-id	-
 ab764742bb	Artisan/UI/SimulatorUI.cs	267	translate	P1	This will also automatically assign the macro to this recipe.	macro=巨集#glossary	這也會自動將此巨集指派給此配方。	glossary: macro=巨集
 9e6b95e2ac	Artisan/UI/SimulatorUI.cs	276	translate	P1	Reset		重設	
 c3ccf544a1	Artisan/UI/SimulatorUI.cs	305	preserve	-	{0}. {1}			
-5c6ffbcb0c	Artisan/UI/SimulatorUI.cs	306	preserve	-	P: {0} / {1} ({2}%)			
-b114fa99f4	Artisan/UI/SimulatorUI.cs	307	preserve	-	Q: {0} / {1} ({2}%)			
-bfba93ff56	Artisan/UI/SimulatorUI.cs	308	preserve	-	D: {0} / {1} ({2}%)			
+5c6ffbcb0c	Artisan/UI/SimulatorUI.cs	306	translate	P1	P: {0} / {1} ({2}%)	P=進展#Addon:213:0	進展：{0} / {1}（{2}%）	
+b114fa99f4	Artisan/UI/SimulatorUI.cs	307	translate	P1	Q: {0} / {1} ({2}%)	Q=品質#Addon:216:0	品質：{0} / {1}（{2}%）	
+bfba93ff56	Artisan/UI/SimulatorUI.cs	308	translate	P1	D: {0} / {1} ({2}%)	D=耐久#Addon:214:0	耐久：{0} / {1}（{2}%）	
 86f4fdd0b7	Artisan/UI/SimulatorUI.cs	309	translate	P1	CP: {0} / {1} ({2}%)		CP：{0} / {1}（{2}%）	
-382b3d4a37	Artisan/UI/SimulatorUI.cs	310	translate	P1	Condition: {0} -> {1}	Condition=狀態#Addon:215:0	狀態：{0} -> {1}	
-ffa6828ac2	Artisan/UI/SimulatorUI.cs	319	preserve	-	{0}.			
-7954666cbe	Artisan/UI/SimulatorUI.cs	323	preserve	-	{0}.			
-bf71592142	Artisan/UI/SimulatorUI.cs	340	preserve	-				
-129d59a5cc	Artisan/UI/SimulatorUI.cs	351	preserve	-				
-1964e2e10c	Artisan/UI/SimulatorUI.cs	356	preserve	-				
-d694aa98d9	Artisan/UI/SimulatorUI.cs	363	preserve	-	{0:f2}% ({1}/{2})			
-cf013c2ddc	Artisan/UI/SimulatorUI.cs	371	internal-id	-	{0}			
-7038f58940	Artisan/UI/SimulatorUI.cs	371	preserve	-	{0}			
-29a18a0d44	Artisan/UI/SimulatorUI.cs	377	translate	P1	Progress Actions	Actions=技能#Addon:4997:0;Progress=進展#Addon:213:0	進展技能	
-3fefd95f32	Artisan/UI/SimulatorUI.cs	388	translate	P1	Quality Actions	Quality=品質#Addon:216:0;Actions=技能#Addon:4997:0	品質技能	
-2f0b666ce3	Artisan/UI/SimulatorUI.cs	404	translate	P1	Buff Actions	Actions=技能#Addon:4997:0	增益技能	
-71f6305dc5	Artisan/UI/SimulatorUI.cs	418	translate	P1	Repair	Repair=修理#Addon:902:0	修理	
-00e7ddf4e6	Artisan/UI/SimulatorUI.cs	426	translate	P1	Other		其他	
-7cd4b859a7	Artisan/UI/SimulatorUI.cs	450	translate	P1	{0} - {1} CP		{0} - {1} CP	
-93e6ffb95f	Artisan/UI/SimulatorUI.cs	451	preserve	-	{0}			
-b71f431cf7	Artisan/UI/SimulatorUI.cs	465	preserve	-				
-880de867e5	Artisan/UI/SimulatorUI.cs	483	translate	P0	Cannot use {0}.		無法使用 {0}。	
-d271b66903	Artisan/UI/SimulatorUI.cs	487	translate	P0	{0} has failed		{0} 失敗	
-f282e05f5a	Artisan/UI/SimulatorUI.cs	497	preserve	-				
-19f2b9048f	Artisan/UI/SimulatorUI.cs	501	translate	P0	Cannot use {0}.		無法使用 {0}。	
-7c8cce4a94	Artisan/UI/SimulatorUI.cs	505	translate	P0	{0} has failed		{0} 失敗	
-ff74e367a2	Artisan/UI/SimulatorUI.cs	510	preserve	-				
-5e20965f18	Artisan/UI/SimulatorUI.cs	518	translate	P0	Cannot use {0}.		無法使用 {0}。	
-52b4a05b1d	Artisan/UI/SimulatorUI.cs	522	translate	P0	{0} has failed		{0} 失敗	
-8e1538db13	Artisan/UI/SimulatorUI.cs	527	preserve	-				
-7d41bc23ee	Artisan/UI/SimulatorUI.cs	540	translate	P1	Please have a gearset selected from above to use this feature.	Gear Set=套裝#Addon:756:0	請先在上方選擇一組套裝以使用此功能。	
-27a522f2a3	Artisan/UI/SimulatorUI.cs	552	translate	P1	Run Simulated Solver	solver=求解器#glossary	執行模擬求解器	glossary: solver=求解器
-21dba3d938	Artisan/UI/SimulatorUI.cs	560	translate	P1	Assume Normal Condition only	Condition=狀態#Addon:215:0;Normal=通常#Addon:226:0	假設僅出現通常狀態	
-295837a9f0	Artisan/UI/SimulatorUI.cs	584	preserve	-	{0}. {1}			
-25565f44c7	Artisan/UI/SimulatorUI.cs	585	preserve	-	P: {0} / {1} ({2}%)			
-a8f4749727	Artisan/UI/SimulatorUI.cs	586	preserve	-	Q: {0} / {1} ({2}%)			
-6d79ef1309	Artisan/UI/SimulatorUI.cs	587	preserve	-	D: {0} / {1} ({2}%)			
-e71ba6c142	Artisan/UI/SimulatorUI.cs	588	translate	P1	CP: {0} / {1} ({2}%)		CP：{0} / {1}（{2}%）	
-d746b39c12	Artisan/UI/SimulatorUI.cs	589	translate	P1	Condition: {0} -> {1}	Condition=狀態#Addon:215:0	狀態：{0} -> {1}	
-a6a680d44a	Artisan/UI/SimulatorUI.cs	590	preserve	-	{0}			
-d489ecf3f2	Artisan/UI/SimulatorUI.cs	628	internal-id	-	SimResults			
-87ba580a0d	Artisan/UI/SimulatorUI.cs	628	translate	P1	Simulator Result - {0}		模擬器結果 - {0}	
-74d47a0031	Artisan/UI/SimulatorUI.cs	630	translate	P1	Quality (IQ: {0})	Quality=品質#Addon:216:0	品質（內靜：{0}）	
-82cf2cdd40	Artisan/UI/SimulatorUI.cs	634	translate	P1	Progress	Progress=進展#Addon:213:0	進展	
-917e1a972e	Artisan/UI/SimulatorUI.cs	638	preserve	-	CP			kept in English
-7e1c820c3b	Artisan/UI/SimulatorUI.cs	642	translate	P1	Durability	Durability=耐久#Addon:214:0	耐久	
-769cc7c673	Artisan/UI/SimulatorUI.cs	646	preserve	-	{0}: {1}			
-bd77d496df	Artisan/UI/SimulatorUI.cs	647	preserve	-	{0}: {1}			
-9df960cac8	Artisan/UI/SimulatorUI.cs	649	preserve	-	{0}: {1}			
-24210ca43d	Artisan/UI/SimulatorUI.cs	650	preserve	-	{0}: {1}			
-8fd15175bf	Artisan/UI/SimulatorUI.cs	652	preserve	-	{0}: {1}			
-bef989ece8	Artisan/UI/SimulatorUI.cs	653	preserve	-	{0}: {1}			
-a67bb63a50	Artisan/UI/SimulatorUI.cs	655	preserve	-	{0}: {1}			
-3ff559ac26	Artisan/UI/SimulatorUI.cs	656	preserve	-	{0}: {1}			
-79aa65f548	Artisan/UI/SimulatorUI.cs	672	preserve	-				
-9c9ebd1c58	Artisan/UI/SimulatorUI.cs	709	translate	P1	Select Solver	solver=求解器#glossary	選擇求解器	glossary: solver=求解器
-e00270f981	Artisan/UI/SimulatorUI.cs	712	internal-id	-				
-17df672c2b	Artisan/UI/SimulatorUI.cs	712	preserve	-				
-e6dbadfb43	Artisan/UI/SimulatorUI.cs	712	preserve	-	{0}			
-49b21aaf4d	Artisan/UI/SimulatorUI.cs	737	translate	P1	Select Food	!Food=飽腹度#Addon:15209:0	選擇食品	
-f3afeb6eef	Artisan/UI/SimulatorUI.cs	740	internal-id	-				
-6cf46b659b	Artisan/UI/SimulatorUI.cs	740	preserve	-				
-61b0acb265	Artisan/UI/SimulatorUI.cs	740	preserve	-	{0} {1} ({2})			
-19f6d5c12e	Artisan/UI/SimulatorUI.cs	740	preserve	-	 			
-0520486740	Artisan/UI/SimulatorUI.cs	740	preserve	-				
-811068b909	Artisan/UI/SimulatorUI.cs	744	preserve	-				
-970cbd9743	Artisan/UI/SimulatorUI.cs	751	preserve	-	{0} ({1})			
-dc3a448e7f	Artisan/UI/SimulatorUI.cs	764	preserve	-	 {0} ({1})			
-61e4de6025	Artisan/UI/SimulatorUI.cs	777	translate	P1	Select Medicine	Medicine=藥品#ItemUICategory:44:0	選擇藥品	
-ad4abb31be	Artisan/UI/SimulatorUI.cs	780	internal-id	-				
-a4f694a60d	Artisan/UI/SimulatorUI.cs	780	preserve	-				
-e247128014	Artisan/UI/SimulatorUI.cs	780	preserve	-	{0} {1} ({2})			
-ccd7be23db	Artisan/UI/SimulatorUI.cs	780	preserve	-	 			
-1ed5c63cb5	Artisan/UI/SimulatorUI.cs	780	preserve	-				
-f933529233	Artisan/UI/SimulatorUI.cs	784	preserve	-				
-5f834e6565	Artisan/UI/SimulatorUI.cs	795	preserve	-	{0} ({1})			
-ae2da5b19c	Artisan/UI/SimulatorUI.cs	808	preserve	-	 {0} ({1})			
-72142420bf	Artisan/UI/SimulatorUI.cs	823	internal-id	-	SimulatorStats			
-9886251c70	Artisan/UI/SimulatorUI.cs	823	translate	P1	Crafter Stats	Crafter=能工巧匠#Addon:1294:0	能工巧匠屬性	
-8d13c10328	Artisan/UI/SimulatorUI.cs	831	translate	P1	Craftsmanship: {0} ({1} + {2})	Craftsmanship=作業精度#Addon:274:0	作業精度：{0}（{1} + {2}）	
-f8de1feaa0	Artisan/UI/SimulatorUI.cs	833	translate	P1	Control: {0} ({1} + {2})	Control=加工精度#Addon:275:0	加工精度：{0}（{1} + {2}）	
-c4bbda59a1	Artisan/UI/SimulatorUI.cs	835	translate	P1	CP: {0} ({1} + {2})		CP：{0}（{1} + {2}）	
-b9bb8fc857	Artisan/UI/SimulatorUI.cs	837	translate	P1	Splendorous/Cosmic Tool: {0}		卓越／宇宙工具：{0}	
-aefeb5be8a	Artisan/UI/SimulatorUI.cs	839	translate	P1	Specialist: {0}	!Specialist=專家技能#Addon:8570:0	專家：{0}	
-a598244145	Artisan/UI/SimulatorUI.cs	841	translate	P1	Manipulation Unlocked: {0}	Manipulation=掌握#Action:278:0	已解鎖掌握：{0}	
-d7b99a07cc	Artisan/UI/SimulatorUI.cs	862	translate	P1	Switch to Custom Stat Mode		切換至自訂屬性模式	
-69545cdf2f	Artisan/UI/SimulatorUI.cs	867	translate	P1	Switch to Gearset Mode	Gear Set=套裝#Addon:756:0	切換至套裝模式	
-7094536589	Artisan/UI/SimulatorUI.cs	877	translate	P1	Please add a gearset for {0}	Gear Set=套裝#Addon:756:0	請為 {0} 新增套裝	
-544994960e	Artisan/UI/SimulatorUI.cs	887	translate	P1	Gearset	Gear Set=套裝#Addon:756:0	套裝	
-e354e86943	Artisan/UI/SimulatorUI.cs	890	translate	P1	{0} (ilvl {1}){2}		{0}（品級 {1}）{2}	
-ee0b5db865	Artisan/UI/SimulatorUI.cs	890	translate	P1	 Warning: Detected Materia difference. Please update gearset	Materia=魔晶石#Addon:481:0;Gear Set=套裝#Addon:756:0	 警告：偵測到魔晶石差異。請更新套裝	
-f8515bf57e	Artisan/UI/SimulatorUI.cs	890	preserve	-				
-e554c777e1	Artisan/UI/SimulatorUI.cs	895	translate	P1	Select Gearset	Gear Set=套裝#Addon:756:0	選擇套裝	
-c5a5de14de	Artisan/UI/SimulatorUI.cs	898	internal-id	-				
-952e7557cb	Artisan/UI/SimulatorUI.cs	898	preserve	-				
-231dedb78c	Artisan/UI/SimulatorUI.cs	902	preserve	-				
-27ccc8068a	Artisan/UI/SimulatorUI.cs	915	translate	P1	{0} (ilvl {1}){2}		{0}（品級 {1}）{2}	
-eb6d765f3a	Artisan/UI/SimulatorUI.cs	915	translate	P1	 Warning: Detected Materia difference. Please update gearset	Materia=魔晶石#Addon:481:0;Gear Set=套裝#Addon:756:0	 警告：偵測到魔晶石差異。請更新套裝	
-fb6edb4681	Artisan/UI/SimulatorUI.cs	915	preserve	-				
-4bd1235288	Artisan/UI/SimulatorUI.cs	928	translate	P1	Level:		等級：	
-af8d2e0301	Artisan/UI/SimulatorUI.cs	930	translate	P1	Craftsmanship:	Craftsmanship=作業精度#Addon:274:0	作業精度：	
-285d30b303	Artisan/UI/SimulatorUI.cs	932	translate	P1	Control:	Control=加工精度#Addon:275:0	加工精度：	
-6f0b32d02a	Artisan/UI/SimulatorUI.cs	934	translate	P1	CP:		CP：	
-24aa4aa5c2	Artisan/UI/SimulatorUI.cs	937	translate	P1	Splendorous/Cosmic:		卓越／宇宙：	
-8edfded773	Artisan/UI/SimulatorUI.cs	939	translate	P1	Specialist:	!Specialist=專家技能#Addon:8570:0	專家：	
-3aecb6604c	Artisan/UI/SimulatorUI.cs	941	translate	P1	Manipulation Unlocked:	Manipulation=掌握#Action:278:0	已解鎖掌握：	
-e585f23334	Artisan/UI/SimulatorUI.cs	968	internal-id	-	StartingQuality			
-73d33d520a	Artisan/UI/SimulatorUI.cs	970	translate	P1	Starting Quality: {0} / {1} ({2}% HQ chance, {3}% quality)	Quality=初期品質#Addon:1432:0;HQ=優質率#Addon:217:0	初期品質：{0} / {1}（{2}% 優質率，{3}% 品質）	
-9620f9b26d	Artisan/UI/SimulatorUI.cs	970	preserve	-	N0			
-5b6a2d4638	Artisan/UI/SimulatorUI.cs	972	internal-id	-	ExpertInfo			
-f34702ed74	Artisan/UI/SimulatorUI.cs	974	preserve	-	{0}			
-83fcdbc78a	Artisan/UI/SimulatorUI.cs	974	translate	P1	Expert Recipe	Expert Recipe=高難度配方#Addon:1452:0	高難度配方	
-6a54bd0715	Artisan/UI/SimulatorUI.cs	974	translate	P1	Master Recipe	!Master=公會長#Addon:2622:0;!Master=管理員#Addon:2811:0;!Master=會長#Addon:12952:0;Master Recipes=秘笈#Addon:14212:0	秘笈配方	
-2ccc3b9677	Artisan/UI/SimulatorUI.cs	974	translate	P1	Normal Recipe		一般配方	
-990076efc6	Artisan/UI/SimulatorUI.cs	993	internal-id	-				
-60e9912e4a	Artisan/UI/SimulatorUI.cs	993	translate	P1	Ingredient Layouts		材料配置	
-f817987cce	Artisan/UI/SimulatorUI.cs	994	internal-id	-				
-788928e436	Artisan/UI/SimulatorUI.cs	998	translate	P1	Material	!Material=必要素材#Addon:10372:0	素材	
-e4248aff51	Artisan/UI/SimulatorUI.cs	999	translate	P1	NQ	NQ=普通#Addon:1434:0	普通	
-4df2a8ef78	Artisan/UI/SimulatorUI.cs	1000	translate	P1	HQ	HQ=優質#Addon:493:0	優質	
-01f0125b36	Artisan/UI/SimulatorUI.cs	1014	preserve	-	{0}			
-b6c3ca2434	Artisan/UI/SimulatorUI.cs	1019	internal-id	-				
-7357c36419	Artisan/UI/SimulatorUI.cs	1032	preserve	-	{0}			
-a3f59ee823	Artisan/UI/SimulatorUI.cs	1038	internal-id	-				
-0269e37a16	Artisan/UI/SimulatorUI.cs	1051	preserve	-	{0}			
-2a48361a3f	Artisan/UI/SimulatorUI.cs	1081	preserve	-	{0} ({1})			
-c3ca14f97b	Artisan/UI/SimulatorUI.cs	1083	translate	P1	Select Recipe		選擇配方	
-bb21928ba6	Artisan/UI/SimulatorUI.cs	1086	internal-id	-				
-4618e24864	Artisan/UI/SimulatorUI.cs	1090	translate	P1	Search		搜尋	
-90b9dfce02	Artisan/UI/SimulatorUI.cs	1092	internal-id	-				
-f6ee5864b8	Artisan/UI/SimulatorUI.cs	1102	internal-id	-				
-dce4da5c4c	Artisan/UI/SimulatorUI.cs	1103	preserve	-	{0} ({1} {2})			
-51f0bea2b5	Artisan/UI/SimulatorUIVeynVersion.cs	58	translate	P1	Please select a recipe to use simulator		請選擇配方以使用模擬器	
-247cd839cb	Artisan/UI/SimulatorUIVeynVersion.cs	69	translate	P1	Recipe: #{0} {1} '{2}', solver: {3}	solver=求解器#glossary	配方：#{0} {1}「{2}」，求解器：{3}	glossary: solver=求解器
-15f5307e67	Artisan/UI/SimulatorUIVeynVersion.cs	73	translate	P1	Refresh stats		重新整理屬性	
-fad9080af5	Artisan/UI/SimulatorUIVeynVersion.cs	75	translate	P1	Starting quality percent		初期品質百分比	
-ad582b8cb8	Artisan/UI/SimulatorUIVeynVersion.cs	77	translate	P1	Transition probability to {0}		轉移至 {0} 的機率	
-d51ee5fc1d	Artisan/UI/SimulatorUIVeynVersion.cs	82	translate	P1	Statistics		統計	
-10bec3500d	Artisan/UI/SimulatorUIVeynVersion.cs	86	translate	P1	Num iterations		迭代次數	
-34e94d279c	Artisan/UI/SimulatorUIVeynVersion.cs	91	translate	P1	Please wait...		請稍候……	
-5bd0e6fc32	Artisan/UI/SimulatorUIVeynVersion.cs	93	translate	P1	Run!		執行！	
-f6be52562c	Artisan/UI/SimulatorUIVeynVersion.cs	107	translate	P1	Execution errors		執行錯誤	
-4893f38437	Artisan/UI/SimulatorUIVeynVersion.cs	108	translate	P1	Fails (durability)		失敗（耐久）	
-4dee174c50	Artisan/UI/SimulatorUIVeynVersion.cs	109	translate	P1	Fails (quality)		失敗（品質）	
-5d8b976c87	Artisan/UI/SimulatorUIVeynVersion.cs	112	translate	P1	Success Q1		成功 Q1	
-98083a1a01	Artisan/UI/SimulatorUIVeynVersion.cs	113	translate	P1	Success Q2		成功 Q2	
-0c88886506	Artisan/UI/SimulatorUIVeynVersion.cs	114	translate	P1	Success Q3		成功 Q3	
-6cc111899b	Artisan/UI/SimulatorUIVeynVersion.cs	116	translate	P1	Success Max Quality	Quality=品質#Addon:216:0	成功 最高品質	
-17c6a3cbda	Artisan/UI/SimulatorUIVeynVersion.cs	122	translate	P1	Average yield: {0:f3}	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均產出：{0:f3}	
-65bfd4ae95	Artisan/UI/SimulatorUIVeynVersion.cs	124	translate	P1	Average quality: {0}%	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均品質：{0}%	
-8e379e4680	Artisan/UI/SimulatorUIVeynVersion.cs	127	preserve	-	{0}: {1} ({2:f2}%)			
-46d0c26172	Artisan/UI/SimulatorUIVeynVersion.cs	131	translate	P1	Simulator		模擬器	
-347f048f73	Artisan/UI/SimulatorUIVeynVersion.cs	149	translate	P1	Stop Running		停止執行	
-66dd7f068b	Artisan/UI/SimulatorUIVeynVersion.cs	157	translate	P1	Restart!		重新開始！	
-066252457f	Artisan/UI/SimulatorUIVeynVersion.cs	162	translate	P1	Restart and solve		重新開始並求解	
-449cbc7299	Artisan/UI/SimulatorUIVeynVersion.cs	168	translate	P1	Restart and solve until...		重新開始並求解直到……	
-d96b3827b8	Artisan/UI/SimulatorUIVeynVersion.cs	171	internal-id	-	SolveUntil			
-a10bcd14f3	Artisan/UI/SimulatorUIVeynVersion.cs	174	translate	P1	Restart with seed:		以種子碼重新開始：	
-0370b1c88b	Artisan/UI/SimulatorUIVeynVersion.cs	179	internal-id	-				
-bfaaf74144	Artisan/UI/SimulatorUIVeynVersion.cs	181	preserve	-	SolveUntil			
-f7226df9ea	Artisan/UI/SimulatorUIVeynVersion.cs	185	translate	P1	Solver error	solver=求解器#glossary	求解器錯誤	glossary: solver=求解器
-cab659ee13	Artisan/UI/SimulatorUIVeynVersion.cs	190	translate	P1	Failure due to durability running out	Failure=失敗#Addon:3204:0	因耐久耗盡而失敗	
-c1f292a540	Artisan/UI/SimulatorUIVeynVersion.cs	195	translate	P1	Failure due to lack of quality	Failure=失敗#Addon:3204:0	因品質不足而失敗	
-fa7aa2030a	Artisan/UI/SimulatorUIVeynVersion.cs	200	translate	P1	Breakpoint 1 success	breakpoint=品質門檻#glossary	達成第 1 品質門檻	glossary: breakpoint=品質門檻
-92e305cabe	Artisan/UI/SimulatorUIVeynVersion.cs	205	translate	P1	Breakpoint 2 success	breakpoint=品質門檻#glossary	達成第 2 品質門檻	glossary: breakpoint=品質門檻
-08339d445e	Artisan/UI/SimulatorUIVeynVersion.cs	210	translate	P1	Breakpoint 3 success	breakpoint=品質門檻#glossary	達成第 3 品質門檻	glossary: breakpoint=品質門檻
-7e7e521861	Artisan/UI/SimulatorUIVeynVersion.cs	215	translate	P1	Max quality		最高品質	
-612e51dc0e	Artisan/UI/SimulatorUIVeynVersion.cs	220	translate	P1	Success, some quality		成功，部分品質	
-ea49e340e3	Artisan/UI/SimulatorUIVeynVersion.cs	231	translate	P1	Solve next		求解下一步	
-71ba0047db	Artisan/UI/SimulatorUIVeynVersion.cs	234	translate	P1	Solve all		全部求解	
-37ed80bcdf	Artisan/UI/SimulatorUIVeynVersion.cs	237	preserve	-	Manual...			
-1b1ccfdae6	Artisan/UI/SimulatorUIVeynVersion.cs	238	internal-id	-	Manual			
-3804dbe82b	Artisan/UI/SimulatorUIVeynVersion.cs	243	translate	P1	Status: {0}, Suggestion: {1} ({2})		狀態：{0}，建議：{1}（{2}）	
-b9618fec56	Artisan/UI/SimulatorUIVeynVersion.cs	245	translate	P1	Manual		手動	
-77cbb7031e	Artisan/UI/SimulatorUIVeynVersion.cs	254	translate	P1	{0} ({1}cp, {2}dur)		{0}（{1} CP，{2} 耐久）	
-298554cce7	Artisan/UI/SimulatorUIVeynVersion.cs	259	translate	P1	manual		手動	
-b57085ec31	Artisan/UI/SimulatorUIVeynVersion.cs	260	preserve	-				
-2b88e08e2d	Artisan/UI/SimulatorUIVeynVersion.cs	275	preserve	-	>			
-efb8a22f24	Artisan/UI/SimulatorUIVeynVersion.cs	287	preserve	-	{0}; {1}			
-483e2f81ba	Artisan/UI/SimulatorUIVeynVersion.cs	289	translate	P1	; used {0}{1} ({2})		；使用了 {0}{1}（{2}）	
-d3fbb4d0ad	Artisan/UI/SimulatorUIVeynVersion.cs	289	translate	P1	 (fail)		（失敗）	
-60c831e209	Artisan/UI/SimulatorUIVeynVersion.cs	289	preserve	-				
-a1836e61ef	Artisan/UI/SimulatorUIVeynVersion.cs	302	preserve	-	{0:f2}% ({1}/{2})			
-2fa83da648	Artisan/UI/SimulatorUIVeynVersion.cs	419	preserve	-				
-83d8df81fe	Artisan/UI/SimulatorUIVeynVersion.cs	456	preserve	-				
+382b3d4a37	Artisan/UI/SimulatorUI.cs	311	translate	P1	Condition: {0} -> {1}	Condition=狀態#Addon:215:0	狀態：{0} -> {1}	
+ffa6828ac2	Artisan/UI/SimulatorUI.cs	322	preserve	-	{0}.			
+7954666cbe	Artisan/UI/SimulatorUI.cs	326	preserve	-	{0}.			
+bf71592142	Artisan/UI/SimulatorUI.cs	343	preserve	-				
+129d59a5cc	Artisan/UI/SimulatorUI.cs	354	preserve	-				
+1964e2e10c	Artisan/UI/SimulatorUI.cs	359	preserve	-				
+d694aa98d9	Artisan/UI/SimulatorUI.cs	366	preserve	-	{0:f2}% ({1}/{2})			
+cf013c2ddc	Artisan/UI/SimulatorUI.cs	374	internal-id	-	{0}			
+7038f58940	Artisan/UI/SimulatorUI.cs	374	preserve	-	{0}			
+29a18a0d44	Artisan/UI/SimulatorUI.cs	380	translate	P1	Progress Actions	Actions=技能#Addon:4997:0;Progress=進展#Addon:213:0	進展技能	
+3fefd95f32	Artisan/UI/SimulatorUI.cs	391	translate	P1	Quality Actions	Quality=品質#Addon:216:0;Actions=技能#Addon:4997:0	品質技能	
+2f0b666ce3	Artisan/UI/SimulatorUI.cs	407	translate	P1	Buff Actions	Actions=技能#Addon:4997:0	增益技能	
+71f6305dc5	Artisan/UI/SimulatorUI.cs	421	translate	P1	Repair	Repair=修理#Addon:902:0	修理	
+00e7ddf4e6	Artisan/UI/SimulatorUI.cs	429	translate	P1	Other		其他	
+7cd4b859a7	Artisan/UI/SimulatorUI.cs	453	translate	P1	{0} - {1} CP		{0} - {1} CP	
+93e6ffb95f	Artisan/UI/SimulatorUI.cs	454	preserve	-	{0}			
+b71f431cf7	Artisan/UI/SimulatorUI.cs	468	preserve	-				
+880de867e5	Artisan/UI/SimulatorUI.cs	486	translate	P0	Cannot use {0}.		無法使用 {0}。	
+d271b66903	Artisan/UI/SimulatorUI.cs	490	translate	P0	{0} has failed		{0} 失敗	
+f282e05f5a	Artisan/UI/SimulatorUI.cs	500	preserve	-				
+19f2b9048f	Artisan/UI/SimulatorUI.cs	504	translate	P0	Cannot use {0}.		無法使用 {0}。	
+7c8cce4a94	Artisan/UI/SimulatorUI.cs	508	translate	P0	{0} has failed		{0} 失敗	
+ff74e367a2	Artisan/UI/SimulatorUI.cs	513	preserve	-				
+5e20965f18	Artisan/UI/SimulatorUI.cs	521	translate	P0	Cannot use {0}.		無法使用 {0}。	
+52b4a05b1d	Artisan/UI/SimulatorUI.cs	525	translate	P0	{0} has failed		{0} 失敗	
+8e1538db13	Artisan/UI/SimulatorUI.cs	530	preserve	-				
+7d41bc23ee	Artisan/UI/SimulatorUI.cs	543	translate	P1	Please have a gearset selected from above to use this feature.	Gear Set=套裝#Addon:756:0	請先在上方選擇一組套裝以使用此功能。	
+27a522f2a3	Artisan/UI/SimulatorUI.cs	555	translate	P1	Run Simulated Solver	solver=求解器#glossary	執行模擬求解器	glossary: solver=求解器
+21dba3d938	Artisan/UI/SimulatorUI.cs	563	translate	P1	Assume Normal Condition only	Condition=狀態#Addon:215:0;Normal=通常#Addon:226:0	假設僅出現通常狀態	
+295837a9f0	Artisan/UI/SimulatorUI.cs	587	preserve	-	{0}. {1}			
+25565f44c7	Artisan/UI/SimulatorUI.cs	588	translate	P1	P: {0} / {1} ({2}%)	P=進展#Addon:213:0	進展：{0} / {1}（{2}%）	
+a8f4749727	Artisan/UI/SimulatorUI.cs	589	translate	P1	Q: {0} / {1} ({2}%)	Q=品質#Addon:216:0	品質：{0} / {1}（{2}%）	
+6d79ef1309	Artisan/UI/SimulatorUI.cs	590	translate	P1	D: {0} / {1} ({2}%)	D=耐久#Addon:214:0	耐久：{0} / {1}（{2}%）	
+e71ba6c142	Artisan/UI/SimulatorUI.cs	591	translate	P1	CP: {0} / {1} ({2}%)		CP：{0} / {1}（{2}%）	
+d746b39c12	Artisan/UI/SimulatorUI.cs	593	translate	P1	Condition: {0} -> {1}	Condition=狀態#Addon:215:0	狀態：{0} -> {1}	
+a6a680d44a	Artisan/UI/SimulatorUI.cs	596	preserve	-	{0}			
+d489ecf3f2	Artisan/UI/SimulatorUI.cs	634	internal-id	-	SimResults			
+87ba580a0d	Artisan/UI/SimulatorUI.cs	634	translate	P1	Simulator Result - {0}		模擬器結果 - {0}	
+74d47a0031	Artisan/UI/SimulatorUI.cs	636	translate	P1	Quality (IQ: {0})	Quality=品質#Addon:216:0	品質（內靜：{0}）	
+82cf2cdd40	Artisan/UI/SimulatorUI.cs	640	translate	P1	Progress	Progress=進展#Addon:213:0	進展	
+917e1a972e	Artisan/UI/SimulatorUI.cs	644	preserve	-	CP			kept in English
+7e1c820c3b	Artisan/UI/SimulatorUI.cs	648	translate	P1	Durability	Durability=耐久#Addon:214:0	耐久	
+769cc7c673	Artisan/UI/SimulatorUI.cs	652	preserve	-	{0}: {1}			
+bd77d496df	Artisan/UI/SimulatorUI.cs	653	preserve	-	{0}: {1}			
+9df960cac8	Artisan/UI/SimulatorUI.cs	655	preserve	-	{0}: {1}			
+24210ca43d	Artisan/UI/SimulatorUI.cs	656	preserve	-	{0}: {1}			
+8fd15175bf	Artisan/UI/SimulatorUI.cs	658	preserve	-	{0}: {1}			
+bef989ece8	Artisan/UI/SimulatorUI.cs	659	preserve	-	{0}: {1}			
+a67bb63a50	Artisan/UI/SimulatorUI.cs	661	preserve	-	{0}: {1}			
+3ff559ac26	Artisan/UI/SimulatorUI.cs	662	preserve	-	{0}: {1}			
+79aa65f548	Artisan/UI/SimulatorUI.cs	678	preserve	-				
+9c9ebd1c58	Artisan/UI/SimulatorUI.cs	715	translate	P1	Select Solver	solver=求解器#glossary	選擇求解器	glossary: solver=求解器
+e00270f981	Artisan/UI/SimulatorUI.cs	718	internal-id	-				
+17df672c2b	Artisan/UI/SimulatorUI.cs	718	preserve	-				
+e6dbadfb43	Artisan/UI/SimulatorUI.cs	718	preserve	-	{0}			
+49b21aaf4d	Artisan/UI/SimulatorUI.cs	743	translate	P1	Select Food	!Food=飽腹度#Addon:15209:0	選擇食品	
+f3afeb6eef	Artisan/UI/SimulatorUI.cs	746	internal-id	-				
+6cf46b659b	Artisan/UI/SimulatorUI.cs	746	preserve	-				
+61b0acb265	Artisan/UI/SimulatorUI.cs	746	preserve	-	{0} {1} ({2})			
+19f6d5c12e	Artisan/UI/SimulatorUI.cs	746	preserve	-	 			
+0520486740	Artisan/UI/SimulatorUI.cs	746	preserve	-				
+811068b909	Artisan/UI/SimulatorUI.cs	750	preserve	-				
+970cbd9743	Artisan/UI/SimulatorUI.cs	757	preserve	-	{0} ({1})			
+dc3a448e7f	Artisan/UI/SimulatorUI.cs	770	preserve	-	 {0} ({1})			
+61e4de6025	Artisan/UI/SimulatorUI.cs	783	translate	P1	Select Medicine	Medicine=藥品#ItemUICategory:44:0	選擇藥品	
+ad4abb31be	Artisan/UI/SimulatorUI.cs	786	internal-id	-				
+a4f694a60d	Artisan/UI/SimulatorUI.cs	786	preserve	-				
+e247128014	Artisan/UI/SimulatorUI.cs	786	preserve	-	{0} {1} ({2})			
+ccd7be23db	Artisan/UI/SimulatorUI.cs	786	preserve	-	 			
+1ed5c63cb5	Artisan/UI/SimulatorUI.cs	786	preserve	-				
+f933529233	Artisan/UI/SimulatorUI.cs	790	preserve	-				
+5f834e6565	Artisan/UI/SimulatorUI.cs	801	preserve	-	{0} ({1})			
+ae2da5b19c	Artisan/UI/SimulatorUI.cs	814	preserve	-	 {0} ({1})			
+72142420bf	Artisan/UI/SimulatorUI.cs	829	internal-id	-	SimulatorStats			
+9886251c70	Artisan/UI/SimulatorUI.cs	829	translate	P1	Crafter Stats	Crafter=能工巧匠#Addon:1294:0	能工巧匠屬性	
+8d13c10328	Artisan/UI/SimulatorUI.cs	837	translate	P1	Craftsmanship: {0} ({1} + {2})	Craftsmanship=作業精度#Addon:274:0	作業精度：{0}（{1} + {2}）	
+f8de1feaa0	Artisan/UI/SimulatorUI.cs	839	translate	P1	Control: {0} ({1} + {2})	Control=加工精度#Addon:275:0	加工精度：{0}（{1} + {2}）	
+c4bbda59a1	Artisan/UI/SimulatorUI.cs	841	translate	P1	CP: {0} ({1} + {2})		CP：{0}（{1} + {2}）	
+b9bb8fc857	Artisan/UI/SimulatorUI.cs	843	translate	P1	Splendorous/Cosmic Tool: {0}		卓越／宇宙工具：{0}	
+aefeb5be8a	Artisan/UI/SimulatorUI.cs	845	translate	P1	Specialist: {0}	!Specialist=專家技能#Addon:8570:0	專家：{0}	
+a598244145	Artisan/UI/SimulatorUI.cs	847	translate	P1	Manipulation Unlocked: {0}	Manipulation=掌握#Action:278:0	已解鎖掌握：{0}	
+d7b99a07cc	Artisan/UI/SimulatorUI.cs	868	translate	P1	Switch to Custom Stat Mode		切換至自訂屬性模式	
+69545cdf2f	Artisan/UI/SimulatorUI.cs	873	translate	P1	Switch to Gearset Mode	Gear Set=套裝#Addon:756:0	切換至套裝模式	
+7094536589	Artisan/UI/SimulatorUI.cs	883	translate	P1	Please add a gearset for {0}	Gear Set=套裝#Addon:756:0	請為 {0} 新增套裝	
+544994960e	Artisan/UI/SimulatorUI.cs	893	translate	P1	Gearset	Gear Set=套裝#Addon:756:0	套裝	
+e354e86943	Artisan/UI/SimulatorUI.cs	896	translate	P1	{0} (ilvl {1}){2}		{0}（品級 {1}）{2}	
+ee0b5db865	Artisan/UI/SimulatorUI.cs	896	translate	P1	 Warning: Detected Materia difference. Please update gearset	Materia=魔晶石#Addon:481:0;Gear Set=套裝#Addon:756:0	 警告：偵測到魔晶石差異。請更新套裝	
+f8515bf57e	Artisan/UI/SimulatorUI.cs	896	preserve	-				
+e554c777e1	Artisan/UI/SimulatorUI.cs	901	translate	P1	Select Gearset	Gear Set=套裝#Addon:756:0	選擇套裝	
+c5a5de14de	Artisan/UI/SimulatorUI.cs	904	internal-id	-				
+952e7557cb	Artisan/UI/SimulatorUI.cs	904	preserve	-				
+231dedb78c	Artisan/UI/SimulatorUI.cs	908	preserve	-				
+27ccc8068a	Artisan/UI/SimulatorUI.cs	921	translate	P1	{0} (ilvl {1}){2}		{0}（品級 {1}）{2}	
+eb6d765f3a	Artisan/UI/SimulatorUI.cs	921	translate	P1	 Warning: Detected Materia difference. Please update gearset	Materia=魔晶石#Addon:481:0;Gear Set=套裝#Addon:756:0	 警告：偵測到魔晶石差異。請更新套裝	
+fb6edb4681	Artisan/UI/SimulatorUI.cs	921	preserve	-				
+4bd1235288	Artisan/UI/SimulatorUI.cs	934	translate	P1	Level:		等級：	
+af8d2e0301	Artisan/UI/SimulatorUI.cs	936	translate	P1	Craftsmanship:	Craftsmanship=作業精度#Addon:274:0	作業精度：	
+285d30b303	Artisan/UI/SimulatorUI.cs	938	translate	P1	Control:	Control=加工精度#Addon:275:0	加工精度：	
+6f0b32d02a	Artisan/UI/SimulatorUI.cs	940	translate	P1	CP:		CP：	
+24aa4aa5c2	Artisan/UI/SimulatorUI.cs	943	translate	P1	Splendorous/Cosmic:		卓越／宇宙：	
+8edfded773	Artisan/UI/SimulatorUI.cs	945	translate	P1	Specialist:	!Specialist=專家技能#Addon:8570:0	專家：	
+3aecb6604c	Artisan/UI/SimulatorUI.cs	947	translate	P1	Manipulation Unlocked:	Manipulation=掌握#Action:278:0	已解鎖掌握：	
+e585f23334	Artisan/UI/SimulatorUI.cs	974	internal-id	-	StartingQuality			
+73d33d520a	Artisan/UI/SimulatorUI.cs	976	translate	P1	Starting Quality: {0} / {1} ({2}% HQ chance, {3}% quality)	Quality=初期品質#Addon:1432:0;HQ=優質率#Addon:217:0	初期品質：{0} / {1}（{2}% 優質率，{3}% 品質）	
+9620f9b26d	Artisan/UI/SimulatorUI.cs	976	preserve	-	N0			
+5b6a2d4638	Artisan/UI/SimulatorUI.cs	978	internal-id	-	ExpertInfo			
+f34702ed74	Artisan/UI/SimulatorUI.cs	980	preserve	-	{0}			
+83fcdbc78a	Artisan/UI/SimulatorUI.cs	980	translate	P1	Expert Recipe	Expert Recipe=高難度配方#Addon:1452:0	高難度配方	
+6a54bd0715	Artisan/UI/SimulatorUI.cs	980	translate	P1	Master Recipe	!Master=公會長#Addon:2622:0;!Master=管理員#Addon:2811:0;!Master=會長#Addon:12952:0;Master Recipes=秘笈#Addon:14212:0	秘笈配方	
+2ccc3b9677	Artisan/UI/SimulatorUI.cs	980	translate	P1	Normal Recipe		一般配方	
+990076efc6	Artisan/UI/SimulatorUI.cs	999	internal-id	-				
+60e9912e4a	Artisan/UI/SimulatorUI.cs	999	translate	P1	Ingredient Layouts		材料配置	
+f817987cce	Artisan/UI/SimulatorUI.cs	1000	internal-id	-				
+788928e436	Artisan/UI/SimulatorUI.cs	1004	translate	P1	Material	!Material=必要素材#Addon:10372:0	素材	
+e4248aff51	Artisan/UI/SimulatorUI.cs	1005	translate	P1	NQ	NQ=普通#Addon:1434:0	普通	
+4df2a8ef78	Artisan/UI/SimulatorUI.cs	1006	translate	P1	HQ	HQ=優質#Addon:493:0	優質	
+01f0125b36	Artisan/UI/SimulatorUI.cs	1020	preserve	-	{0}			
+b6c3ca2434	Artisan/UI/SimulatorUI.cs	1025	internal-id	-				
+7357c36419	Artisan/UI/SimulatorUI.cs	1038	preserve	-	{0}			
+a3f59ee823	Artisan/UI/SimulatorUI.cs	1044	internal-id	-				
+0269e37a16	Artisan/UI/SimulatorUI.cs	1057	preserve	-	{0}			
+2a48361a3f	Artisan/UI/SimulatorUI.cs	1087	preserve	-	{0} ({1})			
+c3ca14f97b	Artisan/UI/SimulatorUI.cs	1089	translate	P1	Select Recipe		選擇配方	
+bb21928ba6	Artisan/UI/SimulatorUI.cs	1092	internal-id	-				
+4618e24864	Artisan/UI/SimulatorUI.cs	1096	translate	P1	Search		搜尋	
+90b9dfce02	Artisan/UI/SimulatorUI.cs	1098	internal-id	-				
+f6ee5864b8	Artisan/UI/SimulatorUI.cs	1108	internal-id	-				
+dce4da5c4c	Artisan/UI/SimulatorUI.cs	1109	preserve	-	{0} ({1} {2})			
+51f0bea2b5	Artisan/UI/SimulatorUIVeynVersion.cs	59	translate	P1	Please select a recipe to use simulator		請選擇配方以使用模擬器	
+247cd839cb	Artisan/UI/SimulatorUIVeynVersion.cs	70	translate	P1	Recipe: #{0} {1} '{2}', solver: {3}	solver=求解器#glossary	配方：#{0} {1}「{2}」，求解器：{3}	glossary: solver=求解器
+15f5307e67	Artisan/UI/SimulatorUIVeynVersion.cs	74	translate	P1	Refresh stats		重新整理屬性	
+fad9080af5	Artisan/UI/SimulatorUIVeynVersion.cs	76	translate	P1	Starting quality percent		初期品質百分比	
+ad582b8cb8	Artisan/UI/SimulatorUIVeynVersion.cs	78	translate	P1	Transition probability to {0}		轉移至 {0} 的機率	
+d51ee5fc1d	Artisan/UI/SimulatorUIVeynVersion.cs	83	translate	P1	Statistics		統計	
+10bec3500d	Artisan/UI/SimulatorUIVeynVersion.cs	87	translate	P1	Num iterations		迭代次數	
+34e94d279c	Artisan/UI/SimulatorUIVeynVersion.cs	92	translate	P1	Please wait...		請稍候……	
+5bd0e6fc32	Artisan/UI/SimulatorUIVeynVersion.cs	94	translate	P1	Run!		執行！	
+f6be52562c	Artisan/UI/SimulatorUIVeynVersion.cs	108	translate	P1	Execution errors		執行錯誤	
+4893f38437	Artisan/UI/SimulatorUIVeynVersion.cs	109	translate	P1	Fails (durability)		失敗（耐久）	
+4dee174c50	Artisan/UI/SimulatorUIVeynVersion.cs	110	translate	P1	Fails (quality)		失敗（品質）	
+5d8b976c87	Artisan/UI/SimulatorUIVeynVersion.cs	113	translate	P1	Success Q1		成功 Q1	
+98083a1a01	Artisan/UI/SimulatorUIVeynVersion.cs	114	translate	P1	Success Q2		成功 Q2	
+0c88886506	Artisan/UI/SimulatorUIVeynVersion.cs	115	translate	P1	Success Q3		成功 Q3	
+6cc111899b	Artisan/UI/SimulatorUIVeynVersion.cs	117	translate	P1	Success Max Quality	Quality=品質#Addon:216:0	成功 最高品質	
+17c6a3cbda	Artisan/UI/SimulatorUIVeynVersion.cs	123	translate	P1	Average yield: {0:f3}	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均產出：{0:f3}	
+65bfd4ae95	Artisan/UI/SimulatorUIVeynVersion.cs	125	translate	P1	Average quality: {0}%	!Average=中型#Addon:3844:0;!Average=一般#Addon:12484:0;!Average=一般尺寸#Addon:13619:0;!Average=普普通通#Addon:15179:0	平均品質：{0}%	
+8e379e4680	Artisan/UI/SimulatorUIVeynVersion.cs	128	preserve	-	{0}: {1} ({2:f2}%)			
+46d0c26172	Artisan/UI/SimulatorUIVeynVersion.cs	132	translate	P1	Simulator		模擬器	
+347f048f73	Artisan/UI/SimulatorUIVeynVersion.cs	150	translate	P1	Stop Running		停止執行	
+66dd7f068b	Artisan/UI/SimulatorUIVeynVersion.cs	158	translate	P1	Restart!		重新開始！	
+066252457f	Artisan/UI/SimulatorUIVeynVersion.cs	163	translate	P1	Restart and solve		重新開始並求解	
+449cbc7299	Artisan/UI/SimulatorUIVeynVersion.cs	169	translate	P1	Restart and solve until...		重新開始並求解直到……	
+d96b3827b8	Artisan/UI/SimulatorUIVeynVersion.cs	172	internal-id	-	SolveUntil			
+a10bcd14f3	Artisan/UI/SimulatorUIVeynVersion.cs	175	translate	P1	Restart with seed:		以種子碼重新開始：	
+0370b1c88b	Artisan/UI/SimulatorUIVeynVersion.cs	180	internal-id	-				
+bfaaf74144	Artisan/UI/SimulatorUIVeynVersion.cs	182	preserve	-	SolveUntil			
+f7226df9ea	Artisan/UI/SimulatorUIVeynVersion.cs	186	translate	P1	Solver error	solver=求解器#glossary	求解器錯誤	glossary: solver=求解器
+cab659ee13	Artisan/UI/SimulatorUIVeynVersion.cs	191	translate	P1	Failure due to durability running out	Failure=失敗#Addon:3204:0	因耐久耗盡而失敗	
+c1f292a540	Artisan/UI/SimulatorUIVeynVersion.cs	196	translate	P1	Failure due to lack of quality	Failure=失敗#Addon:3204:0	因品質不足而失敗	
+fa7aa2030a	Artisan/UI/SimulatorUIVeynVersion.cs	201	translate	P1	Breakpoint 1 success	breakpoint=品質門檻#glossary	達成第 1 品質門檻	glossary: breakpoint=品質門檻
+92e305cabe	Artisan/UI/SimulatorUIVeynVersion.cs	206	translate	P1	Breakpoint 2 success	breakpoint=品質門檻#glossary	達成第 2 品質門檻	glossary: breakpoint=品質門檻
+08339d445e	Artisan/UI/SimulatorUIVeynVersion.cs	211	translate	P1	Breakpoint 3 success	breakpoint=品質門檻#glossary	達成第 3 品質門檻	glossary: breakpoint=品質門檻
+7e7e521861	Artisan/UI/SimulatorUIVeynVersion.cs	216	translate	P1	Max quality		最高品質	
+612e51dc0e	Artisan/UI/SimulatorUIVeynVersion.cs	221	translate	P1	Success, some quality		成功，部分品質	
+ea49e340e3	Artisan/UI/SimulatorUIVeynVersion.cs	232	translate	P1	Solve next		求解下一步	
+71ba0047db	Artisan/UI/SimulatorUIVeynVersion.cs	235	translate	P1	Solve all		全部求解	
+37ed80bcdf	Artisan/UI/SimulatorUIVeynVersion.cs	238	translate	P1	Manual...		手動…	
+b57085ec31	Artisan/UI/SimulatorUIVeynVersion.cs	238	preserve	-				
+1b1ccfdae6	Artisan/UI/SimulatorUIVeynVersion.cs	239	internal-id	-	Manual			Shared ID for opening and drawing the manual-action popup.
+3804dbe82b	Artisan/UI/SimulatorUIVeynVersion.cs	245	translate	P1	Status: {0}, Suggestion: {1} ({2})		狀態：{0}，建議：{1}（{2}）	
+b9618fec56	Artisan/UI/SimulatorUIVeynVersion.cs	248	internal-id	-	Manual			Shared ID for opening and drawing the manual-action popup.
+77cbb7031e	Artisan/UI/SimulatorUIVeynVersion.cs	257	translate	P1	{0} ({1}cp, {2}dur)		{0}（{1} CP，{2} 耐久）	
+298554cce7	Artisan/UI/SimulatorUIVeynVersion.cs	262	translate	P1	manual		手動	
+ed05208289	Artisan/UI/SimulatorUIVeynVersion.cs	263	preserve	-				
+256d9a9729	Artisan/UI/SimulatorUIVeynVersion.cs	276	translate	P1	None		無	
+2b88e08e2d	Artisan/UI/SimulatorUIVeynVersion.cs	286	preserve	-	>			
+efb8a22f24	Artisan/UI/SimulatorUIVeynVersion.cs	299	preserve	-	{0}; {1}			
+483e2f81ba	Artisan/UI/SimulatorUIVeynVersion.cs	301	translate	P1	; used {0}{1} ({2})		；使用了 {0}{1}（{2}）	
+d3fbb4d0ad	Artisan/UI/SimulatorUIVeynVersion.cs	301	translate	P1	 (fail)		（失敗）	
+60c831e209	Artisan/UI/SimulatorUIVeynVersion.cs	301	preserve	-				
+a1836e61ef	Artisan/UI/SimulatorUIVeynVersion.cs	314	preserve	-	{0:f2}% ({1}/{2})			
+2fa83da648	Artisan/UI/SimulatorUIVeynVersion.cs	431	preserve	-				
+83d8df81fe	Artisan/UI/SimulatorUIVeynVersion.cs	468	preserve	-				
 3f30923b34	Artisan/UI/Tables/IngredientTable.cs	42	preserve	-	ID	ID=編號#Addon:1897:0		kept in English
 1b048ee8b5	Artisan/UI/Tables/IngredientTable.cs	43	translate	P1	Item Name	item name=道具名#Addon:3635:0	道具名	
 3c16f34558	Artisan/UI/Tables/IngredientTable.cs	44	translate	P1	Required		需求	

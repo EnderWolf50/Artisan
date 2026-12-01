@@ -10,6 +10,8 @@
 
 ## Changes
 
+- Localize simulator progress, quality and durability hover text and the Veyn simulator's manual-action control and status using the `tw` catalog and game sheets. The opening and drawing calls share the manual-action popup's ID.
+
 - `Artisan/GameInterop/Crafting.cs`: `BuildStepState` sets `ExpedienceLeft` from whether the Expedience status is present instead of from its `Param`. The reference fork reports that the Taiwan client can show Expedience with `Param` 0, which kept the solver from recommending Daring Touch. Only `ExpedienceLeft > 0` is ever tested and the simulator itself sets it to 1 or 0, so other clients behave as before. Ported from the reference's `e432692`, that line only.
 - `Artisan/QuestSync/QuestList.cs` (`ab66714`): `GetSayQuestString` gains a `TraditionalChinese` case for each of its nine quests, so the say-quest helper offers a phrase on the Taiwan client instead of nothing. Each phrase is the one the quest's Taiwan text tells the player to type (`在「說話」頻道下輸入「…」`, row 24 or 25 of the quest sheet in `.local/tw_strings.tsv`): 2295 有咕波果哦, 3909 啦哩吼, 4700 夢想加倍, 1497 乘風而起, 3104 大鯰魚保佑, 1515 翱翔天際, 1507 展翅高飛, 1501 不屈之翼, 1568 追夢無限. Neither the reference fork nor the Simplified Chinese fork MeowZWR/Artisan (branch `cn`) has these.
 - `Artisan/IPC/IPC.cs`, `Artisan/CraftingLogic/RecipeConfig.cs`, `Artisan/CraftingLogic/CraftingProcessor.cs`, `Artisan/GameInterop/Crafting.cs`, `Artisan/CraftingLogic/Solvers/RaphaelSolver.cs`: the `Artisan.ChangeSolver` and `Artisan.SetTempSolverBackToNormal` IPC from upstream `ec34db6` (2025-12-26, after the base). ICE 1.0.0.7 (the `api13-latest` branch of `Ices-Cosmic-Exploration`) sets each recipe's solver through them, and without them every cosmic recipe falls back to Artisan's own choice, which never picks Raphael. `RecipeConfig` gains the unsaved `TempSolverType` and `TempSolverFlavour`, and solver selection, Raphael generation at craft start and the Raphael dropdown read `CurrentSolverType`. Two later upstream fixes are included: `ChangeSolver` stores a newly created config, and solver selection reads `CurrentSolverFlavour`, as upstream main does. `SetTempSolverBackToNormal` is upstream main's. The expert and Material Miracle `Change*` IPC are left to the next entry.
@@ -53,6 +55,8 @@ The reference fork ships `Version` 4.0.4.28 at its `api13-tw` tip, so a client w
 Signature scan against the Taiwan `ffxiv_dx11.exe` (`scripts/sigscan.py` in the home repo): 6 patterns, 5 match once each (`Artisan/GameInterop/Crafting.cs`, `Artisan/GameInterop/PreCrafting.cs` three, `Artisan/RawInformation/Character/CharacterInfo.cs`). The one without a match, `StaticRetainerContainer` in `Artisan/Tasks/TaskSelectRetainer.cs`, is never scanned: the `SeAddressBase` constructor returns before calling `GetStaticAddressFromSig`.
 
 ## Runtime verification
+
+- With Dalamud language `tw`, open Simulator and inspect a crafting step tooltip. Select the Veyn simulator, open Manual, and verify the action popup opens with Taiwan game names, that an available action can be selected, and that the status and condition use Chinese. Check the same controls after switching Dalamud to English.
 
 Confirmed in game: none.
 

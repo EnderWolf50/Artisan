@@ -13,6 +13,8 @@ internal static class Loc
     private static IReadOnlyDictionary<string, string>? catalog;
     private static volatile bool active;
 
+    public static bool IsTraditionalChinese => active;
+
     public static void Init(IDalamudPluginInterface pluginInterface)
     {
         Dispose();
