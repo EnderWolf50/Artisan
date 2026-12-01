@@ -1471,7 +1471,10 @@ internal class ListFolders : ItemSelector<NewCraftingList>
     {
         return Filter.Length != 0 && !Items[idx].Name.Contains(
                    Filter,
-                   StringComparison.InvariantCultureIgnoreCase);
+                   StringComparison.InvariantCultureIgnoreCase)
+               && !(Loc.IsTraditionalChinese && Items[idx].DisplayName().Contains(
+                   Filter,
+                   StringComparison.InvariantCultureIgnoreCase));
     }
 
     protected override bool OnAdd(string name)

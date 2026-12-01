@@ -178,9 +178,9 @@ cc73024610	Artisan/ContextMenus/CraftingListContextMenu.cs	235	parser	-	ItemSear
 a3d31207e6	Artisan/ContextMenus/CraftingListContextMenu.cs	267	preserve	-	SatisfactionSupply			
 3a2ab1d614	Artisan/ContextMenus/CraftingListContextMenu.cs	281	internal-id	-	HWDSupply			agent name
 af9e47c7b9	Artisan/ContextMenus/CraftingListContextMenu.cs	333	parser	-	###{0}			
-aab74550b0	Artisan/CraftingList/CraftingList.cs	106	parser	-	^GC Supply List \\((.+)\\)$			
-ec70271f92	Artisan/CraftingList/CraftingList.cs	107	parser	-	^(.+) - Part (.+) x(\\d+)$			
-5feb5ec852	Artisan/CraftingList/CraftingList.cs	108	parser	-	^(.+) - (.+), Phase (\\d+) x(\\d+)$			
+e802550a26	Artisan/CraftingList/CraftingList.cs	106	parser	-	^GC Supply List \\((\\d+(?:[^\\d()]{1,3}\\d+){2}[^\\d()]?)\\)\\z			
+d4f46d3ba4	Artisan/CraftingList/CraftingList.cs	107	parser	-	^(.+) - Part (.+) x(\\d+)\\z			
+141f1ce2a9	Artisan/CraftingList/CraftingList.cs	108	parser	-	^(.+) - (.+), Phase (\\d+) x(\\d+)\\z			
 ef24e85c92	Artisan/CraftingList/CraftingList.cs	112	preserve	-				
 2ca290420b	Artisan/CraftingList/CraftingList.cs	118	translate	P1	GC Supply List ({0})	GC=軍隊#Addon:295:0;Supply=籌備軍需品#Addon:4572:0;Supply=目前市場需求#Addon:15169:0	軍隊籌備軍需品清單（{0}）	
 3658566f62	Artisan/CraftingList/CraftingList.cs	122	translate	P1	{0} - {1}, Phase {2} x{3}	Phase=工程#Addon:6638:0	{0} - {1}，工程 {2} x{3}	
@@ -1637,7 +1637,7 @@ e8bb761be7	Artisan/UI/ListEditor.cs	1437	translate	P1	Right click to {0} this re
 f014b759eb	Artisan/UI/ListEditor.cs	1437	translate	P1	enable		啟用	
 65d506f9f6	Artisan/UI/ListEditor.cs	1437	translate	P1	skip		略過	
 88e49f395e	Artisan/UI/ListEditor.cs	1467	translate	P1	Permanently delete this crafting list.\nHold Ctrl + Click.\nThis cannot be undone.	Hold=按住#Addon:7793:0	永久刪除此製作清單。\n請按住 Ctrl 並點擊。\n此操作無法復原。	
-131c3dd313	Artisan/UI/ListEditor.cs	1510	translate	P1	{0} (ID: {1})	!ID=編號#Addon:1897:0	{0}（ID：{1}）	
+131c3dd313	Artisan/UI/ListEditor.cs	1513	translate	P1	{0} (ID: {1})	!ID=編號#Addon:1897:0	{0}（ID：{1}）	
 f49913e6f2	Artisan/UI/MacroEditor.cs	23	preserve	-				
 e6eb562215	Artisan/UI/MacroEditor.cs	29	translate	P0	Macro Editor	macro=巨集#glossary	巨集編輯器	glossary: macro=巨集
 0b74819cc0	Artisan/UI/MacroEditor.cs	75	translate	P1	Selected Macro: {0}	macro=巨集#glossary	已選擇巨集：{0}	glossary: macro=巨集

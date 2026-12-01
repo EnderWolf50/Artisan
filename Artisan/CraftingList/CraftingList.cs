@@ -103,9 +103,9 @@ namespace Artisan.CraftingLists
 
         public static TimeSpan ListEndTime = default(TimeSpan);
 
-        private static readonly Regex GcSupplyListNameRegex = new(@"^GC Supply List \((.+)\)$", RegexOptions.Compiled);
-        private static readonly Regex WorkshopPartListNameRegex = new(@"^(.+) - Part (.+) x(\d+)$", RegexOptions.Compiled);
-        private static readonly Regex WorkshopPhaseListNameRegex = new(@"^(.+) - (.+), Phase (\d+) x(\d+)$", RegexOptions.Compiled);
+        private static readonly Regex GcSupplyListNameRegex = new(@"^GC Supply List \((\d+(?:[^\d()]{1,3}\d+){2}[^\d()]?)\)\z", RegexOptions.Compiled);
+        private static readonly Regex WorkshopPartListNameRegex = new(@"^(.+) - Part (.+) x(\d+)\z", RegexOptions.Compiled);
+        private static readonly Regex WorkshopPhaseListNameRegex = new(@"^(.+) - (.+), Phase (\d+) x(\d+)\z", RegexOptions.Compiled);
 
         public static string DisplayName(this NewCraftingList list)
         {
