@@ -269,19 +269,19 @@ public class RecipeConfig
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         var solver = CraftingProcessor.GetSolverForRecipe(this, craft);
-        if (ImGui.BeginCombo("##solver", Loc.T(solver.Name)))
+        if (ImGui.BeginCombo("##solver", Loc.SolverName(solver.Name)))
         {
             foreach (var opt in CraftingProcessor.GetAvailableSolversForRecipe(craft, true))
             {
                 if (opt == default) continue;
                 if (opt.UnsupportedReason.Length > 0)
                 {
-                    ImGui.Text(Loc.F("{0} is unsupported - {1}", Loc.T(opt.Name), opt.UnsupportedReason));
+                    ImGui.Text(Loc.F("{0} is unsupported - {1}", Loc.SolverName(opt.Name), opt.UnsupportedReason));
                 }
                 else
                 {
                     bool selected = opt.Def == solver.Def && opt.Flavour == solver.Flavour;
-                    if (ImGui.Selectable(Loc.Label(opt.Name), selected))
+                    if (ImGui.Selectable(Loc.SolverLabel(opt.Name), selected))
                     {
                         SolverType = opt.Def.GetType().FullName!;
                         SolverFlavour = opt.Flavour;

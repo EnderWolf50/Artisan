@@ -134,7 +134,7 @@ namespace Artisan.UI
 
             if (CraftingProcessor.ActiveSolver)
             {
-                var text = Loc.F("Using {0}", Loc.T(CraftingProcessor.ActiveSolver.Name));
+                var text = Loc.F("Using {0}", Loc.SolverName(CraftingProcessor.ActiveSolver.Name));
                 if (CraftingProcessor.NextRec.Comment.Length > 0)
                     text += $" ({CraftingProcessor.NextRec.Comment})";
                 ImGuiEx.TextWrapped(text.Replace("%", ""));

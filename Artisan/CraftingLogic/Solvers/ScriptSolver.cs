@@ -18,7 +18,7 @@ public class ScriptSolverDefinition : ISolverDefinition
                 ScriptSolverSettings.CompilationState.Failed => Loc.T("Compilation error"),
                 _ => Loc.T("Compilation in progress...")
             };
-            yield return new(this, s.ID, 0, Loc.F("Script: {0}", Path.GetFileNameWithoutExtension(s.SourcePath)), failReason);
+            yield return new(this, s.ID, 0, $"Script: {Path.GetFileNameWithoutExtension(s.SourcePath)}", failReason);
         }
     }
 

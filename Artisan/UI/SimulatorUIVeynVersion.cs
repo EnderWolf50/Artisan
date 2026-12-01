@@ -67,7 +67,7 @@ internal static class SimulatorUIVeynVersion
 
     private static void DrawRecipeInfo(Recipe r, CraftState craft)
     {
-        using var n = ImRaii.TreeNode(Loc.F("Recipe: #{0} {1} '{2}', solver: {3}###recipe", r.RowId, Job.CRP.Add(r.CraftType.RowId), r.ItemResult.Value.Name.ToDalamudString(), Loc.T(_selectedSolver.Name)));
+        using var n = ImRaii.TreeNode(Loc.F("Recipe: #{0} {1} '{2}', solver: {3}###recipe", r.RowId, Job.CRP.Add(r.CraftType.RowId), r.ItemResult.Value.Name.ToDalamudString(), Loc.SolverName(_selectedSolver.Name)));
         if (!n)
             return;
 

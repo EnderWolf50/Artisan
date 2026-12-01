@@ -69,5 +69,22 @@ internal static class Loc
     public static string F(string englishTemplate, params object?[] args) =>
         string.Format(CultureInfo.CurrentCulture, T(englishTemplate), args);
 
+    // A solver's Name stays English because the Artisan.ChangeSolver IPC matches it (ICE sends "Macro: <name>").
+    // Macro and script names carry the user's own name after the prefix, so only the prefix is translated.
+    public static string SolverName(string name)
+    {
+        if (name.StartsWith("Macro: ", StringComparison.Ordinal))
+            return F("Macro: {0}", name["Macro: ".Length..]);
+        if (name.StartsWith("Script: ", StringComparison.Ordinal))
+            return F("Script: {0}", name["Script: ".Length..]);
+        return T(name);
+    }
+
+    public static string SolverLabel(string name)
+    {
+        var translated = SolverName(name);
+        return translated == name ? name : translated + "###" + name;
+    }
+
     private static void OnLanguageChanged(string language) => active = language == "tw";
 }

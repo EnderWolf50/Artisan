@@ -589,7 +589,7 @@ c19270fde1	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	120	translate	P
 6987c47a1a	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	122	translate	P1	Minimum steps to execute before trying {0}		嘗試使用 {0} 前的最少執行步數	
 f108e68eaf	Artisan/CraftingLogic/Solvers/ExpertSolverSettings.cs	123	translate	P1	Reset Expert Solver Settings To Default	solver=求解器#glossary	將高難度求解器設定重設為預設值	glossary: solver=求解器
 bcff1d0599	Artisan/CraftingLogic/Solvers/MacroSolver.cs	13	translate	P1	This is the equivalent of an in-game macro, with less restrictions.	macro=巨集#glossary	此功能等同於遊戲內巨集，但限制更少。	glossary: macro=巨集
-0415c08a8c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	Macro: {0}	macro=巨集#glossary	巨集：{0}	glossary: macro=巨集
+0415c08a8c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	Macro: {0}	macro=巨集#glossary	巨集：{0}	glossary: macro=巨集; wrapped at use: Loc.SolverName in Loc.cs; the Name stays English because the Artisan.ChangeSolver IPC matches it
 499316ca14	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	preserve	-				
 dd8ff29e08	Artisan/CraftingLogic/Solvers/MacroSolver.cs	22	translate	P1	You do not meet the minimum stats for this macro	!You=自己#Addon:1227:0;!You=自己拿著花束#Addon:1522:0;macro=巨集#glossary	您未達到此巨集的最低屬性要求	glossary: macro=巨集
 cb1565159c	Artisan/CraftingLogic/Solvers/MacroSolver.cs	120	preserve	-	{0}/{1}			
@@ -686,7 +686,7 @@ aedc607633	Artisan/CraftingLogic/Solvers/RaphaelSolver.cs	517	translate	P1	If a 
 8af478c490	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	17	preserve	-				
 446fa9acc6	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	18	translate	P1	Compilation error		編譯錯誤	
 010a7cc7a0	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	19	translate	P1	Compilation in progress...		編譯中……	
-1c38208a7e	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	21	translate	P1	Script: {0}		腳本：{0}	
+1c38208a7e	Artisan/CraftingLogic/Solvers/ScriptSolver.cs	21	translate	P1	Script: {0}		腳本：{0}	wrapped at use: Loc.SolverName in Loc.cs; the Name stays English because the Artisan.ChangeSolver IPC matches it
 015d6471b5	Artisan/CraftingLogic/Solvers/ScriptSolverCompiler.cs	43	preserve	-				
 b7f8b521eb	Artisan/CraftingLogic/Solvers/ScriptSolverCompiler.cs	60	log	-	[ArtisanScript] Failed to dequeue script to compile, please report this error to the developer.			
 b217a92862	Artisan/CraftingLogic/Solvers/ScriptSolverCompiler.cs	61	log	-	Failed to dequeue a script for compilation			
