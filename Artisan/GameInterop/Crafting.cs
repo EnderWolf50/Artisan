@@ -430,6 +430,9 @@ public static unsafe class Crafting
         {
             // action was executed, but we might not have correct statuses yet
             var step = BuildStepState(synthWindow, _predictedNextStep, CurCraft);
+            // Material Miracle ends on a timer, not after a number of steps, so its expiry cannot be predicted.
+            if (_predictedNextStep.MaterialMiracleActive && !step.MaterialMiracleActive && _predictedNextStep.PrevComboAction != Skills.MaterialMiracle)
+                _predictedNextStep.MaterialMiracleActive = false;
             if (step != _predictedNextStep)
             {
                 if (DateTime.Now <= _predictionDeadline)
