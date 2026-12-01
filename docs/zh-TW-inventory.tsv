@@ -2237,22 +2237,22 @@ fa7aa2030a	Artisan/UI/SimulatorUIVeynVersion.cs	201	translate	P1	Breakpoint 1 su
 ea49e340e3	Artisan/UI/SimulatorUIVeynVersion.cs	232	translate	P1	Solve next		求解下一步	
 71ba0047db	Artisan/UI/SimulatorUIVeynVersion.cs	235	translate	P1	Solve all		全部求解	
 37ed80bcdf	Artisan/UI/SimulatorUIVeynVersion.cs	238	translate	P1	Manual...		手動…	
-b57085ec31	Artisan/UI/SimulatorUIVeynVersion.cs	238	preserve	-				
 1b1ccfdae6	Artisan/UI/SimulatorUIVeynVersion.cs	239	internal-id	-	Manual			Shared ID for opening and drawing the manual-action popup.
 3804dbe82b	Artisan/UI/SimulatorUIVeynVersion.cs	245	translate	P1	Status: {0}, Suggestion: {1} ({2})		狀態：{0}，建議：{1}（{2}）	
 b9618fec56	Artisan/UI/SimulatorUIVeynVersion.cs	248	internal-id	-	Manual			Shared ID for opening and drawing the manual-action popup.
 77cbb7031e	Artisan/UI/SimulatorUIVeynVersion.cs	257	translate	P1	{0} ({1}cp, {2}dur)		{0}（{1} CP，{2} 耐久）	
-298554cce7	Artisan/UI/SimulatorUIVeynVersion.cs	262	translate	P1	manual		手動	
-ed05208289	Artisan/UI/SimulatorUIVeynVersion.cs	263	preserve	-				
-256d9a9729	Artisan/UI/SimulatorUIVeynVersion.cs	276	translate	P1	None		無	
-2b88e08e2d	Artisan/UI/SimulatorUIVeynVersion.cs	286	preserve	-	>			
-efb8a22f24	Artisan/UI/SimulatorUIVeynVersion.cs	299	preserve	-	{0}; {1}			
-483e2f81ba	Artisan/UI/SimulatorUIVeynVersion.cs	301	translate	P1	; used {0}{1} ({2})		；使用了 {0}{1}（{2}）	
-d3fbb4d0ad	Artisan/UI/SimulatorUIVeynVersion.cs	301	translate	P1	 (fail)		（失敗）	
-60c831e209	Artisan/UI/SimulatorUIVeynVersion.cs	301	preserve	-				
-a1836e61ef	Artisan/UI/SimulatorUIVeynVersion.cs	314	preserve	-	{0:f2}% ({1}/{2})			
-2fa83da648	Artisan/UI/SimulatorUIVeynVersion.cs	431	preserve	-				
-83d8df81fe	Artisan/UI/SimulatorUIVeynVersion.cs	468	preserve	-				
+3c9336206d	Artisan/UI/SimulatorUIVeynVersion.cs	259	internal-id	-	###{0}			
+298554cce7	Artisan/UI/SimulatorUIVeynVersion.cs	265	translate	P1	manual		手動	
+b57085ec31	Artisan/UI/SimulatorUIVeynVersion.cs	266	preserve	-				
+256d9a9729	Artisan/UI/SimulatorUIVeynVersion.cs	279	translate	P1	None		無	
+2b88e08e2d	Artisan/UI/SimulatorUIVeynVersion.cs	289	preserve	-	>			
+efb8a22f24	Artisan/UI/SimulatorUIVeynVersion.cs	302	preserve	-	{0}; {1}			
+483e2f81ba	Artisan/UI/SimulatorUIVeynVersion.cs	304	translate	P1	; used {0}{1} ({2})		；使用了 {0}{1}（{2}）	
+d3fbb4d0ad	Artisan/UI/SimulatorUIVeynVersion.cs	304	translate	P1	 (fail)		（失敗）	
+60c831e209	Artisan/UI/SimulatorUIVeynVersion.cs	304	preserve	-				
+a1836e61ef	Artisan/UI/SimulatorUIVeynVersion.cs	317	preserve	-	{0:f2}% ({1}/{2})			
+2fa83da648	Artisan/UI/SimulatorUIVeynVersion.cs	434	preserve	-				
+83d8df81fe	Artisan/UI/SimulatorUIVeynVersion.cs	471	preserve	-				
 3f30923b34	Artisan/UI/Tables/IngredientTable.cs	42	preserve	-	ID	ID=編號#Addon:1897:0		kept in English
 1b048ee8b5	Artisan/UI/Tables/IngredientTable.cs	43	translate	P1	Item Name	item name=道具名#Addon:3635:0	道具名	
 3c16f34558	Artisan/UI/Tables/IngredientTable.cs	44	translate	P1	Required		需求	

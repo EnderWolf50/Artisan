@@ -235,7 +235,7 @@ internal static class SimulatorUIVeynVersion
         if (ImGui.Button(Loc.T("Solve all")))
             SolveRestSimulator(craft);
         ImGui.SameLine();
-        if (ImGui.Button(Loc.T("Manual...") + "###ManualButton"))
+        if (ImGui.Button(Loc.Label("Manual...")))
             ImGui.OpenPopup("Manual");
         ImGui.SameLine();
 
@@ -254,7 +254,10 @@ internal static class SimulatorUIVeynVersion
                 if (opt == Skills.None)
                     continue;
 
-                if (ImGui.MenuItem(Loc.F("{0} ({1}cp, {2}dur)", SkillLabel(opt), Simulator.GetCPCost(step, opt), Simulator.GetDurabilityCost(step, opt)), Simulator.CanUseAction(craft, step, opt)))
+                string actionLabel = Loc.F("{0} ({1}cp, {2}dur)", SkillLabel(opt), Simulator.GetCPCost(step, opt), Simulator.GetDurabilityCost(step, opt));
+                if (Loc.IsTraditionalChinese)
+                    actionLabel += $"###{opt}";
+                if (ImGui.MenuItem(actionLabel, Simulator.CanUseAction(craft, step, opt)))
                 {
                     var (res, next) = Simulator.Execute(craft, step, opt, _simRngForSim.NextSingle(), _simRngForSim.NextSingle());
                     if (res != Simulator.ExecuteResult.CantUse)
